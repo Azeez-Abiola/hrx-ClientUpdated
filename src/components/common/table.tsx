@@ -11,21 +11,22 @@ import {
 import profilePicture from "@/assets/images/avatar-1.png"
 import fileType from "@/assets/images/file-type-icon.png"
 import { LuArrowRight } from "react-icons/lu"
+import PaginationList from "./pagination-list"
 
 export const TableData = () => {
   return (
-    <>
+    <Box mx={10} rounded={"4xl"}>
       <Table.Root
         size={"lg"}
-        rounded={"4xl"}
-        mx={10}
+        roundedTop={"lg"}
         borderWidth={"thin"}
         color={"black"}
-        bg={"red"}
+        shadow={"lg"}
         striped
+        overflow={"hidden"}
       >
-        <Table.Header rounded={"2xl"}>
-          <Table.Row rounded={"2xl"}>
+        <Table.Header>
+          <Table.Row>
             <Table.ColumnHeader>
               <Checkbox.Root>
                 <Checkbox.HiddenInput />
@@ -97,6 +98,7 @@ export const TableData = () => {
           </Table.Row>
         </Table.Body>
       </Table.Root>
-    </>
+      <PaginationList />
+    </Box>
   )
 }

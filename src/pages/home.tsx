@@ -3,7 +3,6 @@ import type { Staff } from "@/utils/model"
 import Avatar from "@/assets/images/avatar.png"
 import { TableData } from "@/components/common/table"
 import BasicCard from "@/components/common/cards/basic-card"
-import PaginationList from "@/components/common/pagination-list"
 
 function Home() {
   return (
@@ -11,7 +10,6 @@ function Home() {
       <SettingsCards staff={staff} />
       <TableData />
       <BasicCard />
-      <PaginationList />
     </>
   )
 }
