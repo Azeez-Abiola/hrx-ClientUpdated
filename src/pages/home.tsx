@@ -1,10 +1,13 @@
+import BasicCard from "@/components/common/cards/basic-card"
+import PaginationList from "@/components/common/pagination-list"
 
 
 function Home() {
 
   return (
     <>
-    home
+    <BasicCard/>
+    <PaginationList/>
     </>
   )
 }
