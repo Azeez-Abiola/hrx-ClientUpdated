@@ -1,5 +1,7 @@
 import { Outlet,useLocation } from "react-router"
 import { useEffect } from "react";
+import Navbar from "@/components/common/navbar";
+import { Footer } from "@/components/common/footer";
 
 function Layout (){
     const { pathname } = useLocation();
@@ -8,7 +10,9 @@ function Layout (){
     }, [pathname]);
     return(
         <>
-        <Outlet />
+        <Navbar/>
+            <Outlet />
+        <Footer/>
         </>
     )
 
