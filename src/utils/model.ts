@@ -31,3 +31,10 @@ export type Applicant = {
   dueDate: string
   caseStudy: string
 }
+
+export interface Card{
+    icon:string;
+    title:string;
+    number:string;
+    images:string;
+}
