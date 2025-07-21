@@ -5,7 +5,7 @@ import {
   PaginationItem,
   PaginationLink,
 } from "./pagination"
-import { Box, Button, Flex } from "@chakra-ui/react"
+import { Box, Button, Flex, Image } from "@chakra-ui/react"
 
 const TOTAL_PAGES = 10
 
@@ -38,11 +38,14 @@ const PaginationList = () => {
         <Button
           variant="solid"
           border="1px solid #D0D5DD"
-          h="26px"
+          h="36px"
+          w="111px"
+          borderRadius="8px"
           onClick={handlePrevious}
           disabled={currentPage === 1}
         >
-          ← Previous
+          <Image src="/icons/arrow-left.svg"/>
+         Previous
         </Button>
 
         <Pagination>
@@ -70,11 +73,14 @@ const PaginationList = () => {
         <Button
           variant="solid"
           border="1px solid #D0D5DD"
-          h="26px"
+          h="36px"
+          w="84px"
+          borderRadius="8px"
           onClick={handleNext}
           disabled={currentPage === TOTAL_PAGES}
         >
-          Next →
+          Next
+          <Image src="/icons/arrow-right.svg"/>
         </Button>
       </Flex>
     </Box>
