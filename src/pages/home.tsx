@@ -24,7 +24,7 @@ function Home() {
 
       <DataTable columns={columns} data={data} />
 
-      <BasicCard cardData={cardData} />
+      <BasicCard />
       <HiringRequests />
     </Stack>
   )
