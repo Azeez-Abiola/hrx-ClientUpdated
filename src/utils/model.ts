@@ -5,3 +5,22 @@ export interface Staff{
     email:string;
     phoneNumber:string;
 }
+
+export type Column<T = any> = {
+  header: string | (()=> React.ReactNode);
+  accessorKey?: keyof T;
+  cell?: (row: T) => React.ReactNode;
+}
+
+export type Columns = Column[]
+
+export type Applicant = {
+  image: string
+  name: string
+  email: string
+  role: string
+  recruiter: string
+  duration: string
+  dueDate: string
+  caseStudy: string
+}
