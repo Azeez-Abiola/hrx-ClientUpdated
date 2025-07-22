@@ -55,7 +55,16 @@ export const useColumns = (): Columns => [
   {
     accessorKey: "role",
     header: "Role",
-    cell: (row: any) => `${row.role}`,
+    cell: (row: any) => (
+      <Text
+        maxW={"163px"}
+        overflow="hidden"
+        textOverflow="ellipsis"
+        whiteSpace="nowrap"
+      >
+        {row.role}
+      </Text>
+    ),
   },
   {
     accessorKey: "recruiter",
@@ -78,7 +87,7 @@ export const useColumns = (): Columns => [
     cell: (row) => (
       <HStack bg={"#EAECF0"} px={"12px"} py={"4px"} rounded={"16px"} gap={2}>
         <Image src={FileType} boxSize="20px" />
-        <Text>{row.caseStudy}</Text>
+        <Text fontSize={"12px"}>{row.caseStudy}</Text>
       </HStack>
     ),
   },

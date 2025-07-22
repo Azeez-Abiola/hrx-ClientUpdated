@@ -24,7 +24,7 @@ export default function DataTable<T extends object>({
   const totalPages = Math.ceil(data.length / pageSize)
 
   return (
-    <Box mx={5}>
+    <Box>
       <Table.Root striped border={"1px solid #EAECF0"} rounded={"lg"} size="lg">
         <Table.Header
           bg={"white"}
@@ -46,15 +46,15 @@ export default function DataTable<T extends object>({
           {pageData.map((row, i) => (
             <Table.Row key={i}>
               {columns.map((col) => (
-                <Table.Cell>
-                  <Text>
+                <Table.Cell maxW="200px">
+                  <Box>
                     {" "}
                     {col.cell
                       ? col.cell(row)
                       : col.accessorKey
                       ? (row as any)[col.accessorKey]
                       : null}
-                  </Text>
+                  </Box>
                 </Table.Cell>
               ))}
             </Table.Row>
