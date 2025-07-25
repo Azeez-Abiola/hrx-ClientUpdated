@@ -21,11 +21,8 @@ function Home() {
       </Flex>
 
       <SettingsCards staff={staff} />
-
-      <DataTable columns={columns} data={data} />
-
       <BasicCard />
-      <HiringRequests />
+      <DataTable columns={columns} data={data} />
     </Stack>
   )
 }
