@@ -1,4 +1,3 @@
-import { useState } from "react"
 import {
   Pagination,
   PaginationContent,
@@ -7,38 +6,35 @@ import {
 } from "./pagination"
 import { Box, Button, Flex } from "@chakra-ui/react"
 
-const TOTAL_PAGES = 10
+type Props = {
+  totalPages: number
+  currentPage: number
+  onPageChange: (page: number) => void
+}
 
-const PaginationList = () => {
-  const [currentPage, setCurrentPage] = useState(1)
-
+const PaginationList = ({ totalPages, currentPage, onPageChange }: Props) => {
   const handlePrevious = () => {
     if (currentPage > 1) {
-      setCurrentPage(currentPage - 1)
+      onPageChange(currentPage - 1)
     }
   }
 
   const handleNext = () => {
-    if (currentPage < TOTAL_PAGES) {
-      setCurrentPage(currentPage + 1)
+    if (currentPage < totalPages) {
+      onPageChange(currentPage + 1)
     }
   }
 
   return (
-    <Box
-      className="w-full"
-      border="1px solid #EAECF0"
-      bg="white"
-      borderRadius="md"
-      px={4}
-      py={4}
-      boxShadow="sm"
-    >
+    <Box className="w-full" border="1px solid #EAECF0" bg="white" px={4} py={4}>
       <Flex justify="space-between" align="center">
         <Button
           variant="solid"
           border="1px solid #D0D5DD"
-          h="26px"
+          h="36px"
+          rounded={"8px"}
+          bg="white"
+          color={"#344054"}
           onClick={handlePrevious}
           disabled={currentPage === 1}
         >
@@ -47,16 +43,16 @@ const PaginationList = () => {
 
         <Pagination>
           <PaginationContent className="gap-1 text-gray-600">
-            {Array.from({ length: TOTAL_PAGES }, (_, i) => {
+            {Array.from({ length: totalPages }, (_, i) => {
               const page = i + 1
               const isActive = currentPage === page
               return (
                 <PaginationItem key={page}>
                   <PaginationLink
-                    onClick={() => setCurrentPage(page)}
+                    onClick={() => onPageChange(page)}
                     isActive={isActive}
                     className={`h-9 w-9 rounded-md text-sm font-medium ${
-                      isActive ? "shadow-sm" : ""
+                      isActive ? "bg-[#EAECF0]" : ""
                     }`}
                   >
                     {page}
@@ -70,9 +66,12 @@ const PaginationList = () => {
         <Button
           variant="solid"
           border="1px solid #D0D5DD"
-          h="26px"
+          h="36px"
+          rounded={"8px"}
+          bg="white"
+          color={"#344054"}
           onClick={handleNext}
-          disabled={currentPage === TOTAL_PAGES}
+          disabled={currentPage === totalPages}
         >
           Next →
         </Button>
