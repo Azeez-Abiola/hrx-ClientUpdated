@@ -33,4 +33,4 @@ const staff: Staff = {
   phoneNumber: "+234 903 242 9938",
 }
 
-export default Home
+export default Home;
