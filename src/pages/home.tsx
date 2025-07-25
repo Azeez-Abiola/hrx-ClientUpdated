@@ -20,8 +20,8 @@ function Home() {
       </Flex>
 
       <SettingsCards staff={staff} />
-      <DataTable columns={columns} data={data} />
       <BasicCard />
+      <DataTable columns={columns} data={data} />
     </Stack>
   )
 }
