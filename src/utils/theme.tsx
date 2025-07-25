@@ -1,4 +1,4 @@
-import { createSystem, defaultConfig } from "@chakra-ui/react"
+import { createSystem, defaultConfig } from "@chakra-ui/react";
 
 const system = createSystem(defaultConfig, {
   theme: {
@@ -9,7 +9,18 @@ const system = createSystem(defaultConfig, {
         },
       },
     },
-  },
-})
 
-export default system
+    keyframes: {
+      "fade-in": {
+        from: { opacity: 0 },
+        to: { opacity: 1 },
+      },
+      "fade-out": {
+        from: { opacity: 1 },
+        to: { opacity: 0 },
+      },
+    },
+  },
+});
+
+export default system;

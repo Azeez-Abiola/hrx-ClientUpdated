@@ -7,6 +7,7 @@ import Performance from "@/pages/admin/performance";
 import Leave from "@/pages/admin/leave";
 import Exits from "@/pages/admin/exits";
 import Reports from "@/pages/admin/reports";
+import { NotFound } from "@/pages/not-found";
 
 const routes: RouteObject[]=[
     {
@@ -15,8 +16,9 @@ const routes: RouteObject[]=[
         children:[
             { index: true, element: <Home /> },
             { 
-                path: 'admin', 
+                path: 'admin',
                 children: [
+                    { path: 'dashboard', element: <Home /> },
                     { path: 'job-applications', element: <Applications/> },
                     { path: 'employees', element: <Employees/>},
                     { path: 'performance', element: <Performance/>},
@@ -26,7 +28,9 @@ const routes: RouteObject[]=[
                 ]
             }
         ]
-    }
+    },
+    { path: "*", element: <NotFound /> },
+
 ]
 
 export default routes;
