@@ -1,4 +1,4 @@
-import { Table, Box, Text } from "@chakra-ui/react"
+import { Table, Box } from "@chakra-ui/react"
 import { useMemo, useState } from "react"
 import PaginationList from "../pagination-list"
 import type { Column } from "@/utils/model"
