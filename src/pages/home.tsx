@@ -21,7 +21,7 @@ function Home() {
       </Flex>
 
       <SettingsCards staff={staff} />
-      <BasicCard />
+      <BasicCard cardData={cardData} />
       <DataTable columns={columns} data={data} />
       <Button className="bg-red-600" variant="primary" size="lg">
         Kill
@@ -36,5 +36,42 @@ const staff: Staff = {
   email: "recruitment@uacnplc.com",
   phoneNumber: "+234 903 242 9938",
 }
+const users = [
+  "/images/admin.png",
+  "/images/anthony.png",
+  "/images/boss.png",
+  "/images/debira.png",
+  "/images/jerry.png",
+  "/images/micheal.png",
+  "/images/moshoud.png",
+  "/images/saturday.png",
+  "/images/taiwo.png",
+  "/images/temara.png",
+  "/images/teni.png",
+]
 
+const cardData = [
+  {
+    icon: "/icons/complatedinterviewicon.svg",
+    title: "Completed Interviews",
+    number: 18,
+  },
+  {
+    icon: "/icons/candidateassesmentsicon.svg",
+    title: "Candidate Assessments",
+    number: 12,
+    button: true,
+  },
+  {
+    icon: "/icons/topsourceapplicantsicon.svg",
+    title: "Top Source of Applicants",
+    number: 8,
+  },
+  {
+    icon: "/icons/recentusericon.svg",
+    title: "Recent Hires",
+    number: 10,
+    users,
+  },
+]
 export default Home
