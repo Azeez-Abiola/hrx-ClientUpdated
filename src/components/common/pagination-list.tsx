@@ -38,8 +38,8 @@ const PaginationList = ({ totalPages, currentPage, onPageChange }: Props) => {
           onClick={handlePrevious}
           disabled={currentPage === 1}
         >
-          <Image src="/icons/arrow-left.svg"/>
-         Previous
+          <Image src="/icons/arrow-left.svg" />
+          Previous
         </Button>
 
         <Pagination>
@@ -75,11 +75,11 @@ const PaginationList = ({ totalPages, currentPage, onPageChange }: Props) => {
           disabled={currentPage === totalPages}
         >
           Next
-          <Image src="/icons/arrow-right.svg"/>
+          <Image src="/icons/arrow-right.svg" />
         </Button>
       </Flex>
     </Box>
   )
 }
 
-export default PaginationList;
+export default PaginationList

@@ -1,10 +1,13 @@
-import { createSystem, defaultConfig } from "@chakra-ui/react";
+import { createSystem, defaultConfig } from "@chakra-ui/react"
 
 const system = createSystem(defaultConfig, {
   theme: {
     tokens: {
       colors: {
         dark: {
+          700: { value: "#475467" },
+        },
+        gray: {
           700: { value: "#475467" },
         },
       },
@@ -21,6 +24,6 @@ const system = createSystem(defaultConfig, {
       },
     },
   },
-});
+})
 
-export default system;
+export default system
