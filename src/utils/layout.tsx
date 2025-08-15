@@ -9,14 +9,15 @@ function Layout() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [pathname]);
+
   return (
-    <>
+    <Box>
       <Navbar />
-      <Box px={12} py={6}>
+      <Box bg="#FCFCFD">
         <Outlet />
       </Box>
       <Footer />
-    </>
+    </Box>
   );
 }
 

@@ -9,7 +9,7 @@ import Reports from "@/pages/admin/reports"
 import { NotFound } from "@/pages/not-found"
 import Login from "@/pages/auth/login"
 import ForgotPassword from "@/pages/auth/forgot-password"
-import Home from "@/pages/home"
+import AdminDashboard from "@/pages/admin-dashboard"
 
 const routes: RouteObject[] = [
   {
@@ -20,7 +20,7 @@ const routes: RouteObject[] = [
       {
         path: "admin",
         children: [
-          { path: "dashboard", element: <Home /> },
+          { path: "dashboard", element: <AdminDashboard /> },
           { path: "job-applications", element: <Applications /> },
           { path: "employees", element: <Employees /> },
           { path: "performance", element: <Performance /> },

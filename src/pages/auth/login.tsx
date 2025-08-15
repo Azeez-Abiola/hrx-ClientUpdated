@@ -59,7 +59,7 @@ const Login = () => {
                       Forgot Password
                     </Link>
                   </HStack>
-                  <Button fullWidth onClick={() => navigate("/admin/dashboard")} children={"Sign in"} />
+                  <Button fullWidth={true} onClick={() => navigate("/admin/dashboard")} children={"Sign in"} />
                 </Fieldset.Content>
               </Fieldset.Root>
             </Box>

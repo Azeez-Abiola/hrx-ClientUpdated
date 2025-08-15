@@ -1,13 +1,13 @@
 import { useState } from "react";
-import { Center, Tabs } from "@chakra-ui/react";
+import { Tabs } from "@chakra-ui/react";
 import { PageTitle } from "@/components/common/page-title";
 import { GradientTab } from "@/components/common/gradient-tab";
 import { AnimatedTabContent } from "@/components/common/animated-tab-content";
+import Dashboard from "./dashboard";
 
 const Applications = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
   return (
-    <>
       <Tabs.Root
         value={activeTab}
         onValueChange={(activeTab) => setActiveTab(activeTab.value)}
@@ -15,8 +15,7 @@ const Applications = () => {
         unmountOnExit
         variant="line"
       >
-        <Center>
-          <Tabs.List className="gap-x-2 pt-2" bg="white">
+          <Tabs.List className="!flex !justify-center !p-4" bg="white" w="100vw">
             <GradientTab value="dashboard" activeTab={activeTab}>
               Dashboard
             </GradientTab>
@@ -39,10 +38,9 @@ const Applications = () => {
               Documents
             </GradientTab>
           </Tabs.List>
-        </Center>
 
         <AnimatedTabContent value="dashboard">
-          <PageTitle title="Dashboard" />
+          <Dashboard/>
         </AnimatedTabContent>
 
         <AnimatedTabContent value="applications">
@@ -65,7 +63,6 @@ const Applications = () => {
           <PageTitle title="Documents" />
         </AnimatedTabContent>
       </Tabs.Root>
-    </>
   );
 };
 
