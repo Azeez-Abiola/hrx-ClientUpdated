@@ -5,7 +5,7 @@ export const GradientTab: React.FC<{ value: string; children: React.ReactNode; a
     value={value}
     position="relative"
     p={activeTab ? 4 : 6}
-    color={activeTab === value ? "dark" : "#344054"}
+    color={activeTab === value ? "black" : "#344054"}
     fontWeight="semibold"
     bg={activeTab === value ? "gray.50" : "transparent"}
     borderTopRadius="md"

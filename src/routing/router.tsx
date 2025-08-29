@@ -9,7 +9,7 @@ import Reports from "@/pages/admin/reports"
 import { NotFound } from "@/pages/not-found"
 import Login from "@/pages/auth/login"
 import ForgotPassword from "@/pages/auth/forgot-password"
-import AdminDashboard from "@/pages/admin-dashboard"
+import AdminDashboard from "@/pages/admin/admin-dashboard"
 
 const routes: RouteObject[] = [
   {
