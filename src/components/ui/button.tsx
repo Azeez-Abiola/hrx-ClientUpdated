@@ -1,5 +1,5 @@
 import { IconButton } from "@chakra-ui/react"
-import { CgSpinner } from "react-icons/cg"
+import { CgChevronRight, CgSpinner } from "react-icons/cg"
 import { IoMdMore } from "react-icons/io"
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "ghost"
@@ -53,34 +53,40 @@ export const Button = ({
     .filter(Boolean)
     .join(" ")
 
-    return (
-      <button
-        type={props.type ?? "button"}
-        className={combinedClassName}
-        {...props}
-      >
-        {loading ? (
-          <>
-            <CgSpinner size={12} className="mr-2 h-4 w-4 animate-spin" />
-            {loadingText}
-          </>
-        ) : (
-          <>
-            {icon && iconPosition === "left" && (
-              <span className="!mr-2">{icon}</span>
-            )}
-            {children}
-            {icon && iconPosition === "right" && (
-              <span className="ml-2">{icon}</span>
-            )}
-          </>
-        )}
-      </button>
-    )
+  return (
+    <button
+      type={props.type ?? "button"}
+      className={combinedClassName}
+      {...props}
+    >
+      {loading ? (
+        <>
+          <CgSpinner size={12} className="mr-2 h-4 w-4 animate-spin" />
+          {loadingText}
+        </>
+      ) : (
+        <>
+          {icon && iconPosition === "left" && (
+            <span className="!mr-2">{icon}</span>
+          )}
+          {children}
+          {icon && iconPosition === "right" && (
+            <span className="ml-2">{icon}</span>
+          )}
+        </>
+      )}
+    </button>
+  )
 };
 
-export const MoreButton = ({ bg = "#F9FAFB"} : {bg?: string}) => (
-  <IconButton bg={bg} color='#98A2B3' rounded="lg">
+export const MoreButton = ({ bg = "#F9FAFB" }: { bg?: string }, h?: string) => (
+  <IconButton bg={bg} color='#98A2B3' rounded="lg" h={h}>
     <IoMdMore />
+  </IconButton>
+);
+
+export const RightButton = ({ bg = "#F9FAFB" }: { bg?: string }) => (
+  <IconButton bg={bg} color='#98A2B3' rounded="lg">
+    <CgChevronRight />
   </IconButton>
 );
