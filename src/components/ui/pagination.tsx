@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { LuEllipsisVertical, LuChevronLeft, LuChevronRight } from 'react-icons/lu';
 
-import { cn } from '@/lib/utils';
+import { cn } from '@/utils/lib';
 
 const Pagination = ({ className, ...props }: React.ComponentProps<'nav'>) => (
   <nav
@@ -98,5 +98,4 @@ export {
   PaginationPrevious,
   PaginationNext,
   PaginationEllipsis,
-  
 };

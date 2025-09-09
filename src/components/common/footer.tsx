@@ -3,7 +3,7 @@ import { Box, Flex, HStack, Separator } from "@chakra-ui/react";
 
 export const Footer = () => {
   return (
-    <Box px={12} mt={8}>
+    <Box px={12} pt={8} bg="#FCFCFD" maxW="1440px" margin="auto">
       <Separator orientation="horizontal" size="md" />
       <Flex justify="space-between" className="text-gray-400" py={8}>
         <span>&copy; {new Date().getFullYear()} 1879 Tech Hub. All rights reserved.</span>

@@ -1,5 +1,4 @@
-import type { RouteObject } from "react-router"
-import Layout from "../pages/layout"
+import { Navigate, Outlet, type RouteObject } from "react-router"
 import Applications from "@/pages/admin/applications"
 import Employees from "@/pages/admin/employees"
 import Performance from "@/pages/admin/performance"
@@ -7,19 +6,21 @@ import Leave from "@/pages/admin/leave"
 import Exits from "@/pages/admin/exits"
 import Reports from "@/pages/admin/reports"
 import { NotFound } from "@/pages/not-found"
-import { Login } from "@/pages/auth/login"
-import Home from "@/pages/home"
+import Login from "@/pages/auth/login"
+import ForgotPassword from "@/pages/auth/forgot-password"
+import AdminDashboard from "@/pages/admin/admin-dashboard"
+import Layout from "@/pages/layout"
 
 const routes: RouteObject[] = [
   {
     path: "/",
     element: <Layout />,
     children: [
-      { index: true, element: <Login /> },
+        { index: true, element: <Navigate to="/auth/login" replace /> },
       {
         path: "admin",
         children: [
-          { path: "dashboard", element: <Home /> },
+          { path: "dashboard", element: <AdminDashboard /> },
           { path: "job-applications", element: <Applications /> },
           { path: "employees", element: <Employees /> },
           { path: "performance", element: <Performance /> },
@@ -31,6 +32,22 @@ const routes: RouteObject[] = [
       { path: "*", element: <NotFound /> },
     ],
   },
+  {
+    path: "/auth",
+    element: <Outlet />,
+    children: [
+      { index: true, element: <Navigate to="/auth/login" replace /> },
+      {
+        path: "login",
+        element: <Login />,
+      },
+      {
+        path: "forgot-password",
+        element: <ForgotPassword />,
+      },
+    ]
+},
+  { path: "*", element: <NotFound /> },
 ]
 
-export default routes
+export default routes;

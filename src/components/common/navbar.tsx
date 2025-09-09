@@ -12,7 +12,7 @@ const Navbar = () => {
   }
 
   return (
-    <Box>
+    <Box bg="white">
       <Flex justify="space-between" pt={8} pb={4} px={10}>
         <HStack>
           <Image src={logo} alt="logo" onClick={handleLogoClick} cursor='pointer'/>
