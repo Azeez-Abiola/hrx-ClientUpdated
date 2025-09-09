@@ -94,8 +94,9 @@ export const Login = () => {
               </Flex>
               <Button
                 onClick={() => navigate("/admin/dashboard")}
-                children={"Sign in"}
-              />
+              >
+                Sign in
+              </Button>
             </Fieldset.Content>
           </Fieldset.Root>
         </Flex>

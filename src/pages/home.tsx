@@ -7,7 +7,6 @@ import { useColumns } from "@/components/common/table/columns"
 import { data } from "@/utils/data"
 import { Flex, Stack } from "@chakra-ui/react"
 import { PageTitle } from "@/components/common/page-title"
-import { Button } from "@/components/ui/button"
 
 function Home() {
   const columns = useColumns()
@@ -23,9 +22,6 @@ function Home() {
       <SettingsCards staff={staff} />
       <BasicCard cardData={cardData} />
       <DataTable columns={columns} data={data} />
-      <Button className="bg-red-600" variant="primary" size="lg">
-        Kill
-      </Button>
     </Stack>
   )
 }

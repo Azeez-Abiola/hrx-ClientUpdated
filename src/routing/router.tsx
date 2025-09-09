@@ -1,5 +1,5 @@
 import type { RouteObject } from "react-router"
-import Layout from "../utils/layout"
+import Layout from "../pages/layout"
 import Applications from "@/pages/admin/applications"
 import Employees from "@/pages/admin/employees"
 import Performance from "@/pages/admin/performance"
@@ -28,9 +28,9 @@ const routes: RouteObject[] = [
           { path: "reports", element: <Reports /> },
         ],
       },
+      { path: "*", element: <NotFound /> },
     ],
   },
-  { path: "*", element: <NotFound /> },
 ]
 
 export default routes

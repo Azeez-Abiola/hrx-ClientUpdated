@@ -36,7 +36,7 @@ export const Button = ({
   ...props
 }: ButtonProps) => {
   const base =
-    "inline-flex items-center text-sm font-bold justify-center rounded-[4px] tracking-tight transition-colors duration-200 focus:outline-none focus:ring-0 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed"
+    "cursor-pointer inline-flex items-center text-sm font-bold justify-center rounded-[4px] tracking-tight transition-colors duration-200 focus:outline-none focus:ring-0 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed"
 
   const combinedClassName = [
     base,
