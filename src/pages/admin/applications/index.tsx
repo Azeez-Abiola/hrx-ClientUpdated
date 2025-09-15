@@ -5,6 +5,7 @@ import { GradientTab } from "@/components/common/gradient-tab";
 import { AnimatedTabContent } from "@/components/common/animated-tab-content";
 import Dashboard from "./dashboard";
 import JobApplications from "./job-applications";
+import NewApplications from "./new-applications";
 
 const Applications = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -45,7 +46,8 @@ const Applications = () => {
       </AnimatedTabContent>
 
       <AnimatedTabContent value="applications">
-        <JobApplications />
+        {// <JobApplications />
+        }<NewApplications />
       </AnimatedTabContent>
 
       <AnimatedTabContent value="interviews">
