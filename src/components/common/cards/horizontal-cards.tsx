@@ -6,6 +6,7 @@ import { Button, MoreButton, RightButton } from "@/components/ui/button"
 import { FiDownloadCloud } from "react-icons/fi"
 import { GoRows, GoColumns } from "react-icons/go"
 import { useState } from "react"
+import { useNavigate } from "react-router"
 
 interface CardProps {
     title: string
@@ -19,6 +20,7 @@ interface HorizontalCardsProps {
 
 export const HorizontalCards = ({ cardData }: HorizontalCardsProps) => {
     const [verticalCard, setVerticalCard] = useState(false)
+    const navigate = useNavigate()
     return (
         <Stack color={'black'}>
             <Flex justify="space-between" mb={4} my={2} py={10} borderBottom={'1px solid #EAECF0'} >
@@ -36,7 +38,7 @@ export const HorizontalCards = ({ cardData }: HorizontalCardsProps) => {
                     <Button variant="ghost" icon={<FiDownloadCloud />}>
                         Download CSV
                     </Button>
-                    <Button icon={<FaPlus />}>
+                    <Button onClick={() => navigate('/admin/job-applications/new-application')} icon={<FaPlus />}>
                         Create Application
                     </Button>
                     <MoreButton />
