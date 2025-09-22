@@ -58,7 +58,7 @@ export const useColumns = (): ColumnDef<Applicant, unknown>[] => {
             accessorKey: 'resume',
             header: 'Resume/CV',
             cell: (row: any) => (
-                <HStack bg={"#EAECF0"} px={"5px"} w={'157px'} py={"4px"} rounded={"16px"} gap={2}>
+                <HStack bg={"#EAECF0"} px={"5px"} w={'157px'} py={"6px"} rounded={"16px"} gap={2}>
                     <Image src={FileType} boxSize="20px" />
                     <Text color={'dark.700'} fontSize={"12px"}>{row.getValue('resume')}</Text>
                 </HStack>
