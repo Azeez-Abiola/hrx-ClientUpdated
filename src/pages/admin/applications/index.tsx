@@ -19,25 +19,25 @@ const Applications = () => {
       variant="line"
     >
       <Tabs.List className="!flex !justify-center !p-4" bg="white" w="100vw">
-        <GradientTab variant='primary' value="dashboard" activeTab={activeTab}>
+        <GradientTab value="dashboard" activeTab={activeTab}>
           Dashboard
         </GradientTab>
-        <GradientTab variant='primary' value="applications" activeTab={activeTab}>
+        <GradientTab value="applications" activeTab={activeTab}>
           Job Applications
         </GradientTab>
-        <GradientTab variant='primary' value="interviews" activeTab={activeTab}>
+        <GradientTab value="interviews" activeTab={activeTab}>
           Interviews
         </GradientTab>
-        <GradientTab variant='primary' value="case-study" activeTab={activeTab}>
+        <GradientTab value="case-study" activeTab={activeTab}>
           Case Study
         </GradientTab>
-        <GradientTab variant='primary' value="settings" activeTab={activeTab}>
+        <GradientTab value="settings" activeTab={activeTab}>
           Settings
         </GradientTab>
-        <GradientTab variant='primary' value="assessments" activeTab={activeTab}>
+        <GradientTab value="assessments" activeTab={activeTab}>
           Assessments
         </GradientTab>
-        <GradientTab variant='primary' value="documents" activeTab={activeTab}>
+        <GradientTab value="documents" activeTab={activeTab}>
           Documents
         </GradientTab>
       </Tabs.List>
@@ -47,9 +47,7 @@ const Applications = () => {
       </AnimatedTabContent>
 
       <AnimatedTabContent value="applications">
-        {// <JobApplications />
-          //<NewApplications />
-        }<JobOpening />
+        <PageTitle title="Job Applications" />
       </AnimatedTabContent>
 
       <AnimatedTabContent value="interviews">
