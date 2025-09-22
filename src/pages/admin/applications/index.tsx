@@ -6,6 +6,7 @@ import { AnimatedTabContent } from "@/components/common/animated-tab-content";
 import Dashboard from "./dashboard";
 import JobApplications from "./job-applications";
 import NewApplications from "./new-applications";
+import JobOpening from "./job-opening";
 
 const Applications = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -18,25 +19,25 @@ const Applications = () => {
       variant="line"
     >
       <Tabs.List className="!flex !justify-center !p-4" bg="white" w="100vw">
-        <GradientTab value="dashboard" activeTab={activeTab}>
+        <GradientTab variant='primary' value="dashboard" activeTab={activeTab}>
           Dashboard
         </GradientTab>
-        <GradientTab value="applications" activeTab={activeTab}>
+        <GradientTab variant='primary' value="applications" activeTab={activeTab}>
           Job Applications
         </GradientTab>
-        <GradientTab value="interviews" activeTab={activeTab}>
+        <GradientTab variant='primary' value="interviews" activeTab={activeTab}>
           Interviews
         </GradientTab>
-        <GradientTab value="case-study" activeTab={activeTab}>
+        <GradientTab variant='primary' value="case-study" activeTab={activeTab}>
           Case Study
         </GradientTab>
-        <GradientTab value="settings" activeTab={activeTab}>
+        <GradientTab variant='primary' value="settings" activeTab={activeTab}>
           Settings
         </GradientTab>
-        <GradientTab value="assessments" activeTab={activeTab}>
+        <GradientTab variant='primary' value="assessments" activeTab={activeTab}>
           Assessments
         </GradientTab>
-        <GradientTab value="documents" activeTab={activeTab}>
+        <GradientTab variant='primary' value="documents" activeTab={activeTab}>
           Documents
         </GradientTab>
       </Tabs.List>
@@ -47,7 +48,8 @@ const Applications = () => {
 
       <AnimatedTabContent value="applications">
         {// <JobApplications />
-        }<NewApplications />
+          //<NewApplications />
+        }<JobOpening />
       </AnimatedTabContent>
 
       <AnimatedTabContent value="interviews">

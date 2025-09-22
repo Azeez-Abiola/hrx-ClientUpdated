@@ -13,6 +13,12 @@ export const data: Applicant[] = [
     duration: "24hrs",
     dueDate: "20th June, 2025 - 12:00pm",
     caseStudy: "Assessment text.pdf",
+    phoneNumber: '09032439938',
+    gender: 'Male',
+    qualification: 'BSc of Science',
+    resume: 'Kareem CV.pdf',
+    status: 'Selected',
+    age: 32
   },
   {
     image: olayemiOgunkoya,
@@ -23,6 +29,12 @@ export const data: Applicant[] = [
     duration: "24hrs",
     dueDate: "20th June, 2025 - 12:00pm",
     caseStudy: "Assessment text.pdf",
+    phoneNumber: '09032439938',
+    gender: 'Male',
+    qualification: 'BSc of Science',
+    resume: 'Olayemi CV.pdf',
+    status: 'Invited',
+    age: 32
   },
   {
     image: confidenceLilian,
@@ -33,6 +45,12 @@ export const data: Applicant[] = [
     duration: "24hrs",
     dueDate: "20th June, 2025 - 12:00pm",
     caseStudy: "Assessment text.pdf",
+    phoneNumber: '09032439938',
+    gender: 'Female',
+    qualification: 'BSc of Science',
+    resume: 'Confidence CV.pdf',
+    status: 'Invited',
+    age: 21
   },
   {
     image: kareemAdetula,
@@ -43,6 +61,12 @@ export const data: Applicant[] = [
     duration: "24hrs",
     dueDate: "20th June, 2025 - 12:00pm",
     caseStudy: "Assessment text.pdf",
+    phoneNumber: '09032439938',
+    gender: 'Male',
+    qualification: 'BSc of Science',
+    resume: 'Kareem CV.pdf',
+    status: 'Withheld',
+    age: 32
   },
   {
     image: olayemiOgunkoya,
@@ -53,6 +77,12 @@ export const data: Applicant[] = [
     duration: "24hrs",
     dueDate: "20th June, 2025 - 12:00pm",
     caseStudy: "Assessment text.pdf",
+    phoneNumber: '09032439938',
+    gender: 'Male',
+    qualification: 'BSc of Science',
+    resume: 'Olayemi CV.pdf',
+    status: 'Invited',
+    age: 29
   },
   {
     image: confidenceLilian,
@@ -63,6 +93,12 @@ export const data: Applicant[] = [
     duration: "24hrs",
     dueDate: "20th June, 2025 - 12:00pm",
     caseStudy: "Assessment text.pdf",
+    phoneNumber: '09032439938',
+    gender: 'Female',
+    qualification: 'BSc of Science',
+    resume: 'Confidence CV.pdf',
+    status: 'Selected',
+    age: 21
   },
   {
     image: kareemAdetula,
@@ -73,6 +109,12 @@ export const data: Applicant[] = [
     duration: "24hrs",
     dueDate: "20th June, 2025 - 12:00pm",
     caseStudy: "Assessment text.pdf",
+    phoneNumber: '09032439938',
+    gender: 'Male',
+    qualification: 'BSc of Science',
+    resume: 'Kareem CV.pdf ',
+    status: 'Withheld',
+    age: 32
   },
   {
     image: olayemiOgunkoya,
@@ -83,6 +125,12 @@ export const data: Applicant[] = [
     duration: "24hrs",
     dueDate: "20th June, 2025 - 12:00pm",
     caseStudy: "Assessment text.pdf",
+    phoneNumber: '09032439938',
+    gender: 'Male',
+    qualification: 'BSc of Science',
+    resume: 'Olayemi CV.pdf',
+    status: 'Selected',
+    age: 29
   },
   {
     image: confidenceLilian,
@@ -93,6 +141,12 @@ export const data: Applicant[] = [
     duration: "24hrs",
     dueDate: "20th June, 2025 - 12:00pm",
     caseStudy: "Assessment text.pdf",
+    phoneNumber: '09032439938',
+    gender: 'Female',
+    qualification: 'BSc of Science',
+    resume: 'Confidence CV.pdf',
+    status: 'Withheld',
+    age: 21
   },
   {
     image: kareemAdetula,
@@ -103,6 +157,12 @@ export const data: Applicant[] = [
     duration: "24hrs",
     dueDate: "20th June, 2025 - 12:00pm",
     caseStudy: "Assessment text.pdf",
+    phoneNumber: '09032439938',
+    gender: 'Male',
+    qualification: 'BSc of Science',
+    resume: 'Kareem CV.pdf ',
+    status: 'Invited',
+    age: 32
   },
   {
     image: olayemiOgunkoya,
@@ -113,6 +173,12 @@ export const data: Applicant[] = [
     duration: "24hrs",
     dueDate: "20th June, 2025 - 12:00pm",
     caseStudy: "Assessment text.pdf",
+    phoneNumber: '09032439938',
+    gender: 'Male',
+    qualification: 'BSc of Science',
+    resume: 'Olayemi CV.pdf',
+    status: 'Invited',
+    age: 29
   },
   {
     image: confidenceLilian,
@@ -123,5 +189,11 @@ export const data: Applicant[] = [
     duration: "24hrs",
     dueDate: "20th June, 2025 - 12:00pm",
     caseStudy: "Assessment text.pdf",
+    phoneNumber: '09032439938',
+    gender: 'Female',
+    qualification: 'BSc of Science',
+    resume: 'Confidence CV.pdf',
+    status: 'Withheld',
+    age: 21
   },
 ];
