@@ -1,0 +1,255 @@
+import * as React from "react";
+import { Control, FieldPath, FieldValues, Controller, useController } from "react-hook-form";
+import { Field, Select, Portal, Text, Input, NumberInput, Textarea } from "@chakra-ui/react";
+
+type BaseProps<T extends FieldValues> = {
+  name: FieldPath<T>;
+  control: Control<T>;
+  label: string;
+  placeholder?: string;
+  disabled?: boolean;
+  fieldProps?: React.ComponentProps<typeof Field.Root>;
+  trimOnBlur?: boolean;
+};
+
+type Option = { label: string; value: string } & Record<string, any>;
+
+type RHFSelectProps<T extends FieldValues> = BaseProps<T> & {
+  collection: any;
+  isLoading?: boolean;
+  multiple?: boolean;
+  arrayValue?: boolean;
+  renderItem?: (item: Option) => React.ReactNode;
+  triggerHeight?: string;
+  errorTextFallback?: string;
+};
+
+type InputProps<T extends FieldValues> = BaseProps<T> & {
+  type?: React.InputHTMLAttributes<HTMLInputElement>["type"];
+  inputProps?: Omit<React.ComponentProps<typeof Input>, "name" | "value" | "onChange" | "onBlur" | "ref">;
+  height?: string | number;
+};
+
+type TextareaProps<T extends FieldValues> = BaseProps<T> & {
+  textareaProps?: Omit<React.ComponentProps<typeof Textarea>, "name" | "value" | "onChange" | "onBlur" | "ref">;
+  minH?: string | number;
+};
+
+type NumberInputProps<T extends FieldValues> = BaseProps<T> & {
+  min?: number;
+  max?: number;
+  step?: number;
+  width?: string | number;
+  height?: string | number;
+  parseAsNumber?: boolean;
+};
+
+export function RHFSelect<T extends FieldValues>({
+  name,
+  control,
+  label,
+  collection,
+  placeholder,
+  isLoading = false,
+  multiple = false,
+  arrayValue = true,
+  disabled = false,
+  renderItem,
+  triggerHeight = "3rem",
+  fieldProps,
+  errorTextFallback,
+}: RHFSelectProps<T>) {
+  return (
+    <Controller
+      name={name}
+      control={control}
+      render={({ field, fieldState }) => {
+        const errorMsg = (fieldState.error?.message as string | undefined) ?? errorTextFallback;
+
+        const valueForSelect = multiple ? field.value ?? [] : arrayValue ? field.value ?? [] : [field.value ?? ""];
+
+        return (
+          <Field.Root invalid={!!fieldState.error} {...fieldProps}>
+            <Field.Label color="black">{label}</Field.Label>
+
+            <Select.Root
+              multiple={multiple}
+              collection={collection}
+              name={field.name}
+              value={valueForSelect}
+              disabled={disabled}
+              onInteractOutside={() => field.onBlur()}
+              onValueChange={(event) => {
+                if (multiple) {
+                  field.onChange(event.value);
+                } else {
+                  const v = event.value[0] ?? "";
+                  field.onChange(arrayValue ? [v] : v);
+                }
+              }}
+            >
+              {multiple && <Select.HiddenSelect />}
+
+              <Select.Control>
+                <Select.Trigger h={triggerHeight}>
+                  {isLoading ? (
+                    <Text>Loading...</Text>
+                  ) : (
+                    <Select.ValueText placeholder={placeholder} p={2} color="black" />
+                  )}
+                </Select.Trigger>
+                <Select.IndicatorGroup>
+                  <Select.Indicator />
+                </Select.IndicatorGroup>
+              </Select.Control>
+
+              <Portal>
+                <Select.Positioner>
+                  <Select.Content p={2} zIndex="9999" bg="white">
+                    {collection.items.map((item: Option) => (
+                      <Select.Item item={item as any} key={item.value ?? item.label} p={1} mb={1} color="black">
+                        {renderItem ? renderItem(item) : item.label}
+                        <Select.ItemIndicator />
+                      </Select.Item>
+                    ))}
+                  </Select.Content>
+                </Select.Positioner>
+              </Portal>
+            </Select.Root>
+            {errorMsg && <Field.ErrorText>{errorMsg}</Field.ErrorText>}
+          </Field.Root>
+        );
+      }}
+    />
+  );
+}
+
+export function RHFInput<T extends FieldValues>({
+  name,
+  control,
+  label,
+  placeholder,
+  disabled,
+  fieldProps,
+  trimOnBlur,
+  type = "text",
+  inputProps,
+  height = "3rem",
+}: InputProps<T>) {
+  const { field, fieldState } = useController({ name, control });
+  return (
+    <Field.Root invalid={!!fieldState.error} {...fieldProps}>
+      <Field.Label color="black">{label}</Field.Label>
+      <Input
+        {...inputProps}
+        type={type}
+        name={field.name}
+        ref={field.ref}
+        value={field.value ?? ""}
+        onChange={(e) => field.onChange(e.target.value)}
+        onBlur={(e) => {
+          if (trimOnBlur) {
+            const v = (e.target.value ?? "").trim();
+            if (v !== field.value) field.onChange(v);
+          }
+          field.onBlur();
+        }}
+        disabled={disabled}
+        placeholder={placeholder}
+        color="black"
+        p={3}
+        h={height}
+        border={"1px solid #D0D5DD"}
+        rounded={"8px"}
+        shadow={"xs"}
+        _active={{
+          border: "",
+        }}
+      />
+      {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
+    </Field.Root>
+  );
+}
+
+export function RHFTextarea<T extends FieldValues>({
+  name,
+  control,
+  label,
+  placeholder,
+  disabled,
+  fieldProps,
+  trimOnBlur,
+  textareaProps,
+  minH = "100px",
+}: TextareaProps<T>) {
+  const { field, fieldState } = useController({ name, control });
+  return (
+    <Field.Root invalid={!!fieldState.error} {...fieldProps}>
+      <Field.Label color="black">{label}</Field.Label>
+      <Textarea
+        {...textareaProps}
+        name={field.name}
+        ref={field.ref}
+        value={field.value ?? ""}
+        onChange={(e) => field.onChange(e.target.value)}
+        onBlur={(e) => {
+          if (trimOnBlur) {
+            const v = (e.target.value ?? "").trim();
+            if (v !== field.value) field.onChange(v);
+          }
+          field.onBlur();
+        }}
+        disabled={disabled}
+        placeholder={placeholder}
+        color="black"
+        p={2}
+        minH={minH}
+        size="sm"
+      />
+      {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
+    </Field.Root>
+  );
+}
+
+export function RHFNumberInput<T extends FieldValues>({
+  name,
+  control,
+  label,
+  min,
+  max,
+  parseAsNumber = false,
+  fieldProps,
+  height = "3rem",
+  width = "6rem",
+  step = 1,
+}: NumberInputProps<T>) {
+  const { field, fieldState } = useController({ name, control });
+  const stringValue = field.value === undefined || field.value === null ? "" : String(field.value);
+  return (
+    <Field.Root invalid={!!fieldState.error} {...fieldProps}>
+      <Field.Label color="black">{label}</Field.Label>
+      <NumberInput.Root
+        defaultValue="1"
+        min={min}
+        max={max}
+        step={step}
+        value={stringValue}
+        onValueChange={(e: any) => {
+          const v = typeof e === "string" ? e : e?.value ?? "";
+          field.onChange(parseAsNumber ? (v === "" ? "" : Number(v)) : v);
+        }}
+      >
+        <NumberInput.Control />
+        <NumberInput.Input
+          ref={field.ref}
+          color="black"
+          p={2}
+          h={height}
+          w={width}
+          onChange={(e) => field.onChange(e.target.value)}
+        />
+      </NumberInput.Root>
+      {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
+    </Field.Root>
+  );
+}

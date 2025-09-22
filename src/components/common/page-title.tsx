@@ -19,7 +19,7 @@ export const PageTitle = ({
 }: PageTitleProps) => {
   return (
     <Stack gap={spacing}>
-      <Heading fontSize={fontSize} fontWeight={fontWeight}>
+      <Heading fontSize={fontSize} fontWeight={fontWeight} color="black">
         {title}
       </Heading>
       {subText && (
