@@ -26,7 +26,7 @@ const TableBody = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <tbody ref={ref} className={cn('[&_tr:last-child]:border-0', className)} {...props} />
+  <tbody ref={ref} className={cn('[&_tr:last-child]:border-0 !my-10', className)} {...props} />
 ));
 TableBody.displayName = 'TableBody';
 
@@ -46,8 +46,9 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
   ({ className, ...props }, ref) => (
     <tr
       ref={ref}
+
       className={cn(
-        'data-[state=selected]:bg-muted border-b border-b-[#F0F1F4] transition-colors hover:bg-transparent',
+        'data-[state=selected]:bg-muted !border-b   !border-b-[#F0F1F4] !transition-colors hover:bg-transparent',
         className
       )}
       {...props}
@@ -62,8 +63,9 @@ const TableHead = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <th
     ref={ref}
+    style={{ color: '#475467', fontWeight: '500' }}
     className={cn(
-      'h-10 text-nowrap px-4 py-3 text-left align-middle text-[14px] font-bold leading-3 text-[#070A2C] lg:text-sm lg:leading-[18px] [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]',
+      'h-10 text-nowrap !px-4 !py-3 text-left align-middle !text-[14px] font-bold leading-3 text-[#070A2C] lg:text-sm lg:leading-[18px] [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]',
       className
     )}
     {...props}
@@ -77,8 +79,9 @@ const TableCell = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <td
     ref={ref}
+    style={{ color: '#475467' }}
     className={cn(
-      'text-nowrap px-4 py-6 align-middle text-[8px] font-medium leading-5 tracking-tight text-[#6A6C88] lg:h-[60px] lg:text-sm [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]',
+      '!text-nowrap !px-4 !py-3  !align-middle !text-[16px] font-medium leading-5 !tracking-tight text-[#6A6C88] lg:h-[60px] lg:text-sm [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]',
       className
     )}
     {...props}
@@ -98,7 +101,7 @@ const TableEmpty = React.forwardRef<
   HTMLTableCellElement,
   React.TdHTMLAttributes<HTMLTableCellElement>
 >(({ className, colSpan = 1, children, ...props }, ref) => (
-  <TableRow>
+  <TableRow >
     <TableCell
       ref={ref}
       className={cn(

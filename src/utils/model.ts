@@ -1,20 +1,20 @@
 
 export interface Staff {
-  profilePicture:string;
-  name:string;
-  email:string;
-  phoneNumber:string;
+  profilePicture: string;
+  name: string;
+  email: string;
+  phoneNumber: string;
 }
 
 export interface Card {
-  icon:string;
-  title:string;
-  number:string;
-  images:string;
+  icon: string;
+  title: string;
+  number: string;
+  images: string;
 }
 
 export type Column<T = any> = {
-  header: string | (()=> React.ReactNode);
+  header: string | (() => React.ReactNode);
   accessorKey?: keyof T;
   cell?: (row: T) => React.ReactNode;
 }
@@ -30,11 +30,17 @@ export type Applicant = {
   duration: string
   dueDate: string
   caseStudy: string
+  phoneNumber: string,
+  status: string,
+  gender: string,
+  age: number,
+  qualification: string
+  resume: string
 }
 
-export interface Card{
-    icon:string;
-    title:string;
-    number:string;
-    images:string;
+export interface Card {
+  icon: string;
+  title: string;
+  number: string;
+  images: string;
 }
