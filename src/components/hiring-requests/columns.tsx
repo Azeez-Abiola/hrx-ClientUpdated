@@ -24,21 +24,25 @@ export const useColumns = (): ColumnDef<Applicant, unknown>[] => {
     {
       accessorKey: "name",
       header: "Applicant Name",
-      cell: (row: any) => (
-        <Flex>
-          <Center mr={2}>
-            <Image boxSize="40px" src={row.getValue("image")} />
-          </Center>
-          <Box>
-            <Text color={"#101828"} fontWeight="medium">
-              {row.getValue("name")}
-            </Text>
-            <Text fontSize="sm" color="gray.500">
-              ID- 0345
-            </Text>
-          </Box>
-        </Flex>
-      ),
+      cell: ({ row }) => {
+        const applicant = row.original
+        return (
+          <Flex>
+            <Center mr={2}>
+              <Image boxSize="40px" src={applicant.image} />
+            </Center>
+            <Box>
+              <Text color={"#101828"} fontWeight="medium">
+                {applicant.name}
+              </Text>
+              <Text fontSize="sm" color="gray.500">
+                ID- 0345
+              </Text>
+            </Box>
+          </Flex>
+        )
+      }
+
     },
     {
       accessorKey: "email",

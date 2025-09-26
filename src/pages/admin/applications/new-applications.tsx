@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Breadcrumb, createListCollection, Field, Flex, HStack, Input, Portal, Select, Text } from "@chakra-ui/react"
 import { BsHouse } from "react-icons/bs"
 import { useForm, Controller } from 'react-hook-form'
-import type { ApplicationFormData } from "@/components/schemas"
+import type { ApplicationFormData } from "@/schemas/index"
 import { useState } from "react"
 
 const NewApplications = () => {
