@@ -10,7 +10,6 @@ import { SearchInput } from "../ui/search-input";
 
 const HiringRequestsTable = () => {
   const columns = useColumns();
-
   return (
     <Box bg="white" border="1px solid #EAECF0" rounded="16px" px={6} py={4}>
       <Flex justify="space-between" mb={4}>
@@ -21,17 +20,17 @@ const HiringRequestsTable = () => {
         />
 
         <HStack gap={3} align="center">
-          <SearchInput/>
+          <SearchInput />
           <Button variant="ghost" icon={<FiDownloadCloud />}>
             Download CSV
           </Button>
           <Button icon={<FaPlus />}>
             Create Application
           </Button>
-         <MoreButton/>
+          <MoreButton />
         </HStack>
       </Flex>
-      <Box bg="white" border="1px solid #EAECF0" rounded="16px" p={6}>
+      <Box bg="white">
         <DataTable columns={columns} data={data} />
       </Box>
     </Box>

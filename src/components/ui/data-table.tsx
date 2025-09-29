@@ -92,7 +92,7 @@ export function DataTable<TData, TValue>({
 
   return (
     <>
-      <div className="h-full w-full rounded-md border border-[#CED3DD] p-4 sm:rounded-xl">
+      <div style={{ height: '100%', width: '100%', borderRadius: '10px', border: '1px solid #F0F1F4' }} className="h-full w-full !my-10 rounded-md border border-[#CED3DD] !py-4 !sm:rounded-xl">
         <Table>
           <TableHeader>
             {getHeaderGroups().map((headerGroup) => (
@@ -150,7 +150,7 @@ export function DataTable<TData, TValue>({
                       )}
                     >
                       {row.getVisibleCells().map((cell) => (
-                        <TableCell key={cell.id}>
+                        <TableCell key={cell.id} color='gray.500'>
                           {flexRender(cell.column.columnDef.cell, cell.getContext())}
                         </TableCell>
                       ))}

@@ -1,12 +1,20 @@
 import { useNavigate } from "react-router";
+import { useForm } from "react-hook-form";
 import { Flex, Image, Box, Heading, VStack, Text, Field, Input, Stack } from "@chakra-ui/react";
 import { Button } from "@/components/ui/button";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 import heroImage from "@/assets/images/login-image.png";
 import patternBg from "@/assets/bgs/auth-bg.png";
 import logo from "@/assets/images/logo.svg";
+import { RHFInput } from "@/components/ui/rhf-fields";
+import { ForgotPasswordFormData, forgotPasswordSchema } from "@/schemas";
 
 const ForgotPassword = () => {
+  const { control, register, handleSubmit, watch, reset } = useForm<ForgotPasswordFormData>({
+      resolver: zodResolver(forgotPasswordSchema),
+    });
+
   const navigate = useNavigate();
   return (
     <Flex className="relative" align="center">
@@ -23,27 +31,14 @@ const ForgotPassword = () => {
         />
         <Flex justifyContent="center" alignItems="center">
           <Box w={"360px"} h="full">
-            <VStack mb={4}>
+            <VStack mb={3}>
               <Image src={logo} />
-              <Heading>Reset Password</Heading>
+              <Heading color="black">Reset Password</Heading>
               <Text color={"gray.700"}>Enter your email to reset your password</Text>
             </VStack>
 
             <Stack gap={4}>
-              <Field.Root mb={0}>
-                <Field.Label>Email</Field.Label>
-                <Input
-                  type="email"
-                  border={"1px solid #D0D5DD"}
-                  rounded={"8px"}
-                  shadow={"xs"}
-                  _active={{
-                    border: "",
-                  }}
-                  placeholder="Enter your email"
-                />
-              </Field.Root>
-
+            <RHFInput name="email" type="email" control={control} label="Email" placeholder="Enter your email" />
               <Button variant="primary" fullWidth onClick={() => navigate("/admin/dashboard")} children={"Submit"} />
             </Stack>
           </Box>

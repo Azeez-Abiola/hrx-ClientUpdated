@@ -10,18 +10,23 @@ import Login from "@/pages/auth/login"
 import ForgotPassword from "@/pages/auth/forgot-password"
 import AdminDashboard from "@/pages/admin/admin-dashboard"
 import Layout from "@/pages/layout"
+import NewApplications from "@/pages/admin/applications/new-applications"
 
 const routes: RouteObject[] = [
   {
     path: "/",
     element: <Layout />,
     children: [
-        { index: true, element: <Navigate to="/auth/login" replace /> },
+      { index: true, element: <Navigate to="/auth/login" replace /> },
       {
         path: "admin",
         children: [
           { path: "dashboard", element: <AdminDashboard /> },
-          { path: "job-applications", element: <Applications /> },
+          {
+            path: "job-applications", element: <Applications />, children: [
+              { path: 'new-application', element: <NewApplications /> }
+            ]
+          },
           { path: "employees", element: <Employees /> },
           { path: "performance", element: <Performance /> },
           { path: "leave", element: <Leave /> },
@@ -46,7 +51,7 @@ const routes: RouteObject[] = [
         element: <ForgotPassword />,
       },
     ]
-},
+  },
   { path: "*", element: <NotFound /> },
 ]
 
