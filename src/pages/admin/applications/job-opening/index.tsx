@@ -16,7 +16,7 @@ const JobOpening = () => {
             variant="line"
         >
             <PageTitle title="Maintainance Supervisor" />
-            <Tabs.List className="!flex !justify-between !p-2 !mt-4" rounded={'4px'} border={'1px solid #EAECF0'} bg="white" w="90vw">
+            <Tabs.List className="flex justify-between p-2 mt-4" rounded={'4px'} border={'1px solid #EAECF0'} bg="white" w="90vw">
                 <GradientTab variant='secondary' value="job-details" activeTab={activeTab}>
                     Job Details
                 </GradientTab>

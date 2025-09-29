@@ -17,7 +17,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: "bg-[linear-gradient(94.46deg,#406771_-14.12%,#B35661_18.02%,#B34417_43.62%,#8A29E7_72.78%,#CCA2F5_109.68%)] text-white border-[#7F56D9] h-[48px]",
+  primary: "bg-[linear-gradient(94.46deg,#406771_-14.12%,#B35661_18.02%,#B34417_43.62%,#8A29E7_72.78%,#CCA2F5_109.68%)] text-white border-[#7F56D9]",
   secondary: "bg-gray-900 border-[#D0D5DD] text-white",
   outline: "bg-white border-[#D0D5DD] text-[#344054] shadow-xs",
   ghost: "bg-transparent border-[#D0D5DD] text-[#344054] shadow-xs",
