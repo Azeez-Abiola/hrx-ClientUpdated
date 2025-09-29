@@ -54,9 +54,9 @@ const cardData = [
     },
 ];
 
-const roleData = [
+export const roleData = [
     {
-        title: 'Frontend Developer',
+        title: 'Maintenance Supervisor (Electrical)',
         description: 'Carry out maintenance of all electrical and automated equipments and their controls while ensuring high equipment relaibility, high product quality, zero safety.',
         number: 12,
         users

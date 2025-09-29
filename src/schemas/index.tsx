@@ -26,6 +26,7 @@ export const NewApplicationSchema = z.object({
   status: selectArrayField('true')
 })
 
+
 export type ApplicationFormData = z.infer<typeof NewApplicationSchema>
 
 export type LoginFormData = z.infer<typeof loginSchema>;

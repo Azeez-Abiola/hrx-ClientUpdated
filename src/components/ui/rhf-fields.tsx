@@ -28,6 +28,8 @@ type InputProps<T extends FieldValues> = BaseProps<T> & {
   type?: React.InputHTMLAttributes<HTMLInputElement>["type"];
   inputProps?: Omit<React.ComponentProps<typeof Input>, "name" | "value" | "onChange" | "onBlur" | "ref">;
   height?: string | number;
+  readOnly?: boolean;
+  value?: string;
 };
 
 type TextareaProps<T extends FieldValues> = BaseProps<T> & {
@@ -135,17 +137,21 @@ export function RHFInput<T extends FieldValues>({
   type = "text",
   inputProps,
   height = "3rem",
+  readOnly,
+  value
+
 }: InputProps<T>) {
   const { field, fieldState } = useController({ name, control });
   return (
-    <Field.Root invalid={!!fieldState.error} {...fieldProps}>
-      <Field.Label color="black">{label}</Field.Label>
+    <Field.Root display={"flex"} border={'1px solid red'} invalid={!!fieldState.error} {...fieldProps}>
+      <Field.Label display={"inline"} border={'1px solid red'} color="black">{label}</Field.Label>
       <Input
         {...inputProps}
         type={type}
         name={field.name}
         ref={field.ref}
-        value={field.value ?? ""}
+        value={field.value ?? value}
+        display={"inline"}
         onChange={(e) => field.onChange(e.target.value)}
         onBlur={(e) => {
           if (trimOnBlur) {
@@ -155,16 +161,19 @@ export function RHFInput<T extends FieldValues>({
           field.onBlur();
         }}
         disabled={disabled}
+        readOnly={readOnly}
         placeholder={placeholder}
         color="black"
         p={3}
         h={height}
+        bg={readOnly ? "#EAECF0" : "white"}
         border={"1px solid #D0D5DD"}
         rounded={"8px"}
-        shadow={"xs"}
+        shadow={readOnly ? "none" : "xs"}
         _active={{
           border: "",
         }}
+
       />
       {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
     </Field.Root>
