@@ -188,6 +188,7 @@ export function RHFInput<T extends FieldValues>({
         bg={readOnly ? "#EAECF0" : "white"}
         border={"1px solid #D0D5DD"}
         rounded={"8px"}
+        fontSize={"14px"}
         _active={{
           border: "",
         }}

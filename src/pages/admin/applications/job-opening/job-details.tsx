@@ -2,7 +2,10 @@ import { PageTitle } from "@/components/common/page-title"
 import { RHFInput } from "@/components/ui/rhf-fields"
 import type { ApplicationFormData } from "@/schemas"
 import { useForm } from "react-hook-form"
-import { Stack } from "@chakra-ui/react"
+import { Flex, HStack, Stack } from "@chakra-ui/react"
+import { FiEdit } from "react-icons/fi"
+import { Button } from "@/components/ui/button"
+import { LuTrash2 } from "react-icons/lu"
 
 export const JobDetails = () => {
     const {
@@ -11,7 +14,15 @@ export const JobDetails = () => {
     })
     return (
         <>
-            <PageTitle title="Job Details" />
+            <Flex justifyContent={'space-between'} alignContent={'center'} borderBlock={'1px solid #EAECF0'} py={'1rem'}>
+                <PageTitle title="Job Details" fontSize={'18px'} />
+                <HStack>
+                    <Button variant="ghost" icon={<FiEdit />} >
+                        Edit
+                    </Button>
+                    <Button variant="ghost" icon={<LuTrash2 />} children='Delete' />
+                </HStack>
+            </Flex>
             <Stack gap={4} my={4}>
                 <RHFInput name="jobTitle" control={control} readOnly value={roles.title} label="Job Title" />
                 <RHFInput name="department" control={control} readOnly value={roles.department} label="Department" />

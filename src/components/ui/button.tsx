@@ -79,7 +79,7 @@ export const Button = ({
   )
 };
 
-export const MoreButton = ({ bg = "#F9FAFB" }: { bg?: string }, h?: string) => (
+export const MoreButton = ({ bg = "#F9FAFB", h }: { bg?: string, h?: string }) => (
   <IconButton bg={bg} color='#98A2B3' rounded="lg" h={h}>
     <IoMdMore />
   </IconButton>

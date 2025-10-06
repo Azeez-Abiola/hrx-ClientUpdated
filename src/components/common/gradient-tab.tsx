@@ -10,7 +10,6 @@ export const GradientTab: React.FC<{ value: string; children: React.ReactNode; a
     bg={activeTab === value ? variant === "secondary" ? "linear-gradient(to right, #406771, #B35661, #B34417, #8A29E7, #CCA2F5)" : "gray.50" : "transparent"}
     borderTopRadius="md"
     borderBottomRadius={variant === "secondary" ? "md" : "none"}
-
   >
     {children}
     {activeTab === value && variant !== "secondary" && (

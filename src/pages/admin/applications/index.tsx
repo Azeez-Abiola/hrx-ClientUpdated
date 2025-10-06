@@ -7,6 +7,7 @@ import Dashboard from "./dashboard";
 import JobApplications from "./job-applications";
 import NewApplications from "./new-applications";
 import JobOpening from "./job-opening";
+import { Interviews } from "./interviews";
 
 const Applications = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -47,11 +48,11 @@ const Applications = () => {
       </AnimatedTabContent>
 
       <AnimatedTabContent value="applications">
-        <JobApplications />
+        <JobOpening />
       </AnimatedTabContent>
 
       <AnimatedTabContent value="interviews">
-        <PageTitle title="Interviews" />
+        <Interviews />
       </AnimatedTabContent>
       <AnimatedTabContent value="case-study">
         <PageTitle title="Case Studies" />
