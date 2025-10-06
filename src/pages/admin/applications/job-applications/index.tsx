@@ -1,17 +1,48 @@
 import { HorizontalCards } from "@/components/common/cards/horizontal-cards";
 import MetricCard from "@/components/common/cards/metric-card"
 import { PageTitle } from "@/components/common/page-title";
-import { Box, HStack } from "@chakra-ui/react";
+import { Button, MoreButton } from "@/components/ui/button";
+import { SearchInput } from "@/components/ui/search-input";
+import { Box, Flex, HStack, IconButton } from "@chakra-ui/react";
+import { useState } from "react";
+import { FaPlus } from "react-icons/fa6";
+import { FiDownloadCloud } from "react-icons/fi";
+import { GoColumns, GoRows } from "react-icons/go";
+import { useNavigate } from "react-router";
 
 
 const JobApplications = () => {
+    const navigate = useNavigate()
+    const [verticalCard, setVerticalCard] = useState(false)
     return (
         <Box>
             <PageTitle title="Job Applications" />
             <HStack mt={'24px'} w={"full"}>
                 <MetricCard cardData={cardData} />
             </HStack>
-            <HorizontalCards cardData={roleData} />
+            <Flex justify="space-between" mb={4} my={2} py={10} borderBottom={'1px solid #EAECF0'} >
+                <PageTitle
+                    title="Job Openings"
+                    fontSize="20px"
+                />
+
+                <HStack gap={3} align="center">
+                    <SearchInput />
+                    <Flex>
+                        <IconButton onClick={() => setVerticalCard(false)} bg={verticalCard ? 'white' : '#EAECF0'}><GoRows /></IconButton>
+                        <IconButton onClick={() => setVerticalCard(true)} bg={!verticalCard ? 'white' : '#EAECF0'}><GoColumns /></IconButton>
+                    </Flex>
+                    <Button variant="ghost" icon={<FiDownloadCloud />}>
+                        Download CSV
+                    </Button>
+                    <Button onClick={() => navigate('/admin/new-application')} icon={<FaPlus />}>
+                        Create Application
+                    </Button>
+                    <MoreButton />
+                </HStack>
+            </Flex>
+
+            <HorizontalCards cardData={roleData} verticalCard={verticalCard} />
         </Box>
     )
 }
