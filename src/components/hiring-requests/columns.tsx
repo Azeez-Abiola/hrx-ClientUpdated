@@ -91,8 +91,8 @@ export const useColumns = (): ColumnDef<Applicant, unknown>[] => {
     },
     {
       accessorKey: "arrow",
-      header: () => <BsArrowRight size={"15px"} />,
-      cell: () => <BsArrowRight size={"15px"} />,
+      header: "",
+      cell: () => <BsArrowRight cursor={'pointer'} size={"15px"} />,
     },
   ];
 }

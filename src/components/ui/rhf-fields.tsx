@@ -11,6 +11,7 @@ type BaseProps<T extends FieldValues> = {
   fieldProps?: React.ComponentProps<typeof Field.Root>;
   trimOnBlur?: boolean;
   description?: string;
+  readonly?: boolean;
 };
 
 type Option = { label: string; value: string } & Record<string, any>;
@@ -38,6 +39,7 @@ type TextareaProps<T extends FieldValues> = BaseProps<T> & {
   textareaProps?: Omit<React.ComponentProps<typeof Textarea>, "name" | "value" | "onChange" | "onBlur" | "ref">;
   minH?: string | number;
   description?: string;
+  readonly?: boolean;
 };
 
 type NumberInputProps<T extends FieldValues> = BaseProps<T> & {
@@ -77,18 +79,19 @@ export function RHFSelect<T extends FieldValues>({
 
         return (
           <Field.Root orientation={'horizontal'} pb={'18px'} borderBottom={'1px solid #D0D5DD'} invalid={!!fieldState.error} {...fieldProps}>
-            <Box>
-              <Field.Label m={2} pb={5} w={'fit'} color="#344054" display={'flex'} alignItems={'flex-start'} border={'1px solid red'} flexDirection={'column'}>
-                <Text border={'1px solid red'}>{label}</Text>
-                <Text border={'1px solid red'} fontWeight={'normal'} fontSize={'14px'} color={'#475467'}>{description}</Text></Field.Label>
+            <Box w={'380px'}>
+              <Field.Label m={2} pb={5} w={'fit'} color="#344054" display={'flex'} alignItems={'flex-start'} flexDirection={'column'}>
+                <Text>{label}</Text>
+                <Text fontWeight={'normal'} fontSize={'14px'} color={'#475467'}>{description}</Text></Field.Label>
             </Box>
             <Select.Root
               multiple={multiple}
               collection={collection}
               name={field.name}
-              ml={24}
+              ml={16}
               value={valueForSelect}
               border={'1px solid #D0D5DD'}
+              rounded={'md'}
               disabled={disabled}
               w={'100%'}
               onInteractOutside={() => field.onBlur()}
@@ -149,19 +152,24 @@ export function RHFInput<T extends FieldValues>({
   inputProps,
   height = "3rem",
   readOnly,
-  value
+  value,
+  description
 
 }: InputProps<T>) {
   const { field, fieldState } = useController({ name, control });
   return (
     <Field.Root orientation={'horizontal'} pb={'18px'} borderBottom={'1px solid #D0D5DD'} invalid={!!fieldState.error} {...fieldProps}>
-      <Field.Label m={2} pb={5} color="#344054">{label}</Field.Label>
+      <Box w={'380px'}>
+        <Field.Label m={2} pb={5} w={'full'} color="#344054" display={'flex'} alignItems={'flex-start'} flexDirection={'column'}>
+          <Text>{label}</Text>
+          <Text fontWeight={'normal'} w={'full'} fontSize={'14px'} color={'#475467'}>{description}</Text></Field.Label>
+      </Box>
       <Input
         {...inputProps}
         type={type}
         name={field.name}
         ref={field.ref}
-        ml={24}
+        ml={16}
         value={field.value ?? value}
         onChange={(e) => field.onChange(e.target.value)}
         onBlur={(e) => {
@@ -180,7 +188,6 @@ export function RHFInput<T extends FieldValues>({
         bg={readOnly ? "#EAECF0" : "white"}
         border={"1px solid #D0D5DD"}
         rounded={"8px"}
-        shadow={readOnly ? "none" : "xs"}
         _active={{
           border: "",
         }}
@@ -201,11 +208,17 @@ export function RHFTextarea<T extends FieldValues>({
   trimOnBlur,
   textareaProps,
   minH = "100px",
+  description,
+  readonly
 }: TextareaProps<T>) {
   const { field, fieldState } = useController({ name, control });
   return (
-    <Field.Root invalid={!!fieldState.error} {...fieldProps}>
-      <Field.Label color="black">{label}</Field.Label>
+    <Field.Root orientation={'horizontal'} pb={'18px'} borderBottom={'1px solid #D0D5DD'} invalid={!!fieldState.error} {...fieldProps}>
+      <Box w={'380px'}>
+        <Field.Label m={2} pb={5} w={'fit'} color="#344054" display={'flex'} alignItems={'flex-start'} flexDirection={'column'}>
+          <Text>{label}</Text>
+          <Text fontWeight={'normal'} fontSize={'14px'} color={'#475467'}>{description}</Text></Field.Label>
+      </Box>
       <Textarea
         {...textareaProps}
         name={field.name}
@@ -221,8 +234,13 @@ export function RHFTextarea<T extends FieldValues>({
         }}
         disabled={disabled}
         placeholder={placeholder}
-        color="black"
-        p={2}
+        p={3}
+        mt={2}
+        ml={16}
+        color={readonly ? '#475467' : "black"}
+        bg={readonly ? "#EAECF0" : "white"}
+        border={"1px solid #D0D5DD"}
+        rounded={"8px"}
         minH={minH}
         size="sm"
       />

@@ -4,7 +4,7 @@ import { Breadcrumb, createListCollection, Flex, HStack } from "@chakra-ui/react
 import { BsHouse } from "react-icons/bs"
 import { useForm } from 'react-hook-form'
 import type { ApplicationFormData } from "@/schemas/index"
-import { RHFInput, RHFSelect } from "@/components/ui/rhf-fields"
+import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields"
 
 const NewApplications = () => {
     const {
@@ -20,7 +20,7 @@ const NewApplications = () => {
             <Breadcrumb.List>
                 <Breadcrumb.Item><Breadcrumb.Link><BsHouse /></Breadcrumb.Link></Breadcrumb.Item>
                 <Breadcrumb.Separator />
-                <Breadcrumb.Item><Breadcrumb.Link>Job Applications</Breadcrumb.Link></Breadcrumb.Item>
+                <Breadcrumb.Item><Breadcrumb.Link href="/admin/job-applications">Job Applications</Breadcrumb.Link></Breadcrumb.Item>
                 <Breadcrumb.Separator />
                 <Breadcrumb.Item><Breadcrumb.CurrentLink fontWeight={"semibold"}>New Applications</Breadcrumb.CurrentLink></Breadcrumb.Item>
             </Breadcrumb.List>
@@ -35,9 +35,20 @@ const NewApplications = () => {
         </Flex>
         <form >
             <RHFSelect name="jobTitle" control={control} collection={jobRequest} placeholder="Select" label="Job Title" description="Select from the requirement requests" />
-            <RHFInput name="department" control={control} label="Department" value={jobRequest.items.} />
+            <RHFInput name="department" control={control} label="Department" value={jobRequest.items[0].department} />
+            <RHFTextarea name="jobDescription" control={control} label="Description" placeholder="Select" description="A quick description of the job role." />
+            <RHFInput name="experienceLevel" control={control} label="Experience Level" placeholder="Select" />
+            <RHFInput name="qualification" control={control} label="Qualification of applicant" placeholder="Select" />
+            <RHFInput name="location" control={control} label="Location" placeholder="Select" />
+            <RHFSelect name="gender" collection={gender} control={control} label="Gender" placeholder="Select" />
+            <RHFInput name="vacancies" control={control} label="Vacancies" placeholder="Select" />
+            <RHFInput name="status" control={control} label="Status" placeholder="Select" />
 
         </form>
+        <HStack className=" place-self-end  py-4">
+            <Button variant="ghost" disabled children='Cancel' />
+            <Button variant="primary" children='Submit' />
+        </HStack>
 
     </Flex>)
 }
@@ -46,9 +57,17 @@ export default NewApplications
 
 const jobRequest = createListCollection({
     items: [
-        { label: 'Maintance Supervisor', value: 'Maintance Supervisor', department: 'Electrical' },
-        { label: 'Mill Electrical Engineer', value: 'Mill Electrical Engineer', department: 'Electrical' },
-        { label: 'Area Sales Representative, Ikeja', value: 'Area Sales Representative, Ikeja', department: 'Sales' },
-    ]
+        { label: 'Maintance Supervisor', value: 'Maintance Supervisor', department: 'Electrical', status: 'Open', location: 'Kano', gender: 'Both' },
+        { label: 'Mill Electrical Engineer', value: 'Mill Electrical Engineer', department: 'Electrical', status: 'Open', location: 'Kano', gender: 'Both' },
+        { label: 'Area Sales Representative, Ikeja', value: 'Area Sales Representative, Ikeja', department: 'Sales', status: 'Open', location: 'Kano', gender: 'Both' },
+    ],
+})
 
+
+const gender = createListCollection({
+    items: [
+        { label: 'Male', value: 'Male' },
+        { label: 'Female', value: 'Female' },
+        { label: 'Both', value: 'Both' },
+    ]
 })
