@@ -3,6 +3,8 @@ import kareemAdetula from "@/assets/images/avatar-1.png";
 import olayemiOgunkoya from "@/assets/images/avatar-2.png";
 import confidenceLilian from "@/assets/images/avatar-3.png";
 
+
+
 export const data: Applicant[] = [
   {
     image: kareemAdetula,

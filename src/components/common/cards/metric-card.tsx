@@ -16,7 +16,7 @@ interface MetricCardProps {
 
 const MetricCard = ({ cardData }: MetricCardProps) => {
   return (
-    <Flex gap={4}>
+    <Flex w={'full'} gap={4}>
       {cardData.map((card, index) => {
         const displayUsers = card.users?.slice(0, 5) || [];
         const extraCount = (card.users?.length || 0) - 5;
@@ -52,7 +52,7 @@ const MetricCard = ({ cardData }: MetricCardProps) => {
                         <Image src={user} alt={`User ${i + 1}`} />
                       </Box>
                     ))}
-                    
+
                     {extraCount > 0 && (
                       <Flex
                         align="center"
@@ -72,13 +72,13 @@ const MetricCard = ({ cardData }: MetricCardProps) => {
                   </Flex>
                 )}
 
-              {card.button && (
-                <Button variant="outline">Create New</Button>
-              )}
+                {card.button && (
+                  <Button variant="outline">Create New</Button>
+                )}
 
-              {card.badge && (
-                <Badge/>
-              )}
+                {card.badge && (
+                  <Badge />
+                )}
 
               </HStack>
             </Stack>
