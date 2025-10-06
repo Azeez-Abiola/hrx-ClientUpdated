@@ -1,8 +1,8 @@
 import { Outlet, useLocation } from "react-router";
 import { useEffect } from "react";
-import Navbar from "@/components/common/navbar";
-import { Footer } from "@/components/common/footer";
+import AdminNavbar from "@/components/common/nav/admin/main-navbar";
 import { Box } from "@chakra-ui/react";
+import { Footer } from "@/components/common/footer";
 
 function Layout() {
   const { pathname } = useLocation();
@@ -12,13 +12,13 @@ function Layout() {
 
   return (
     <Box>
-      <Navbar />
+      <AdminNavbar />
       <Box bg="#FCFCFD">
         <Outlet />
       </Box>
       <Footer />
     </Box>
-  );
+  )
 }
 
 export default Layout;

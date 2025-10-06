@@ -4,7 +4,7 @@ import { FiBell, FiSearch } from "react-icons/fi";
 import { TbSettings } from "react-icons/tb";
 import logo from "@/assets/images/logo.png";
 
-const Navbar = () => {
+const AdminNavbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const handleLogoClick = () => {
@@ -71,4 +71,4 @@ const navLinks = [
   { label: "Reports", url: "/admin/reports" },
 ];
 
-export default Navbar;
+export default AdminNavbar;
