@@ -47,7 +47,7 @@ const Applications = () => {
       </AnimatedTabContent>
 
       <AnimatedTabContent value="applications">
-        <JobOpening />
+        <JobApplications />
       </AnimatedTabContent>
 
       <AnimatedTabContent value="interviews">

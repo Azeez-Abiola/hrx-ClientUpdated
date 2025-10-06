@@ -8,7 +8,7 @@ const JobApplications = () => {
     return (
         <Box>
             <PageTitle title="Job Applications" />
-            <HStack>
+            <HStack w={"full"}>
                 <MetricCard cardData={cardData} />
             </HStack>
             <HorizontalCards cardData={roleData} />

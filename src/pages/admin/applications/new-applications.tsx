@@ -1,23 +1,21 @@
 import { PageTitle } from "@/components/common/page-title"
 import { Button } from "@/components/ui/button"
-import { Breadcrumb, createListCollection, Field, Flex, HStack, Input, Portal, Select, Text } from "@chakra-ui/react"
+import { Breadcrumb, createListCollection, Flex, HStack } from "@chakra-ui/react"
 import { BsHouse } from "react-icons/bs"
-import { useForm, Controller } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import type { ApplicationFormData } from "@/schemas/index"
-import { useState } from "react"
+import { RHFInput, RHFSelect } from "@/components/ui/rhf-fields"
 
 const NewApplications = () => {
     const {
         control,
-        register,
     } = useForm<ApplicationFormData>({
         defaultValues: {
             gender: []
         }
     })
-    const [department, setDepartment] = useState('')
 
-    return (<>
+    return (<Flex flexDirection={'column'} p={'2rem'}>
         <Breadcrumb.Root>
             <Breadcrumb.List>
                 <Breadcrumb.Item><Breadcrumb.Link><BsHouse /></Breadcrumb.Link></Breadcrumb.Item>
@@ -36,46 +34,12 @@ const NewApplications = () => {
             </HStack>
         </Flex>
         <form >
-            <Controller
-                control={control}
-                name="jobTitle"
-                render={({ field }) => (
-                    <HStack> <Text >Job Title
-                        <Text>Select from the requirement requests</Text>
-                    </Text>
-                        <Select.Root {...register('jobTitle')} bg={'#fff'} display={'flex'} collection={jobRequest}>
-                            <Select.HiddenSelect />
-                            <Select.Control>
-                                <Select.Trigger>
-                                    <Select.ValueText placeholder="Select" />
-                                </Select.Trigger>
-                                <Select.IndicatorGroup>
-                                    <Select.Indicator />
-                                </Select.IndicatorGroup>
-                            </Select.Control>
-                            <Portal>
-                                <Select.Positioner>
-                                    <Select.Content bg={'white'}>
-                                        {jobRequest.items.map((item) => (
-                                            <Select.Item item={item} key={item.value} >
-                                                <Select.ItemText onClick={() => setDepartment(item.department)}>{item.label}</Select.ItemText>
-                                                <Select.ItemIndicator />
-                                            </Select.Item>
-                                        ))}
-                                    </Select.Content>
-                                </Select.Positioner>
-                            </Portal>
-                        </Select.Root>
-                    </HStack>
-                )}
-            />
-            <Field.Root >
-                <Field.Label>Department<Input {...register('department')} value={department} /></Field.Label>
+            <RHFSelect name="jobTitle" control={control} collection={jobRequest} placeholder="Select" label="Job Title" description="Select from the requirement requests" />
+            <RHFInput name="department" control={control} label="Department" value={jobRequest.items.} />
 
-            </Field.Root>
         </form>
 
-    </>)
+    </Flex>)
 }
 
 export default NewApplications

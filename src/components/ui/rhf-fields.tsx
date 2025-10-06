@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Control, FieldPath, FieldValues, Controller, useController } from "react-hook-form";
-import { Field, Select, Portal, Text, Input, NumberInput, Textarea } from "@chakra-ui/react";
+import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box } from "@chakra-ui/react";
 
 type BaseProps<T extends FieldValues> = {
   name: FieldPath<T>;
@@ -10,6 +10,7 @@ type BaseProps<T extends FieldValues> = {
   disabled?: boolean;
   fieldProps?: React.ComponentProps<typeof Field.Root>;
   trimOnBlur?: boolean;
+  description?: string;
 };
 
 type Option = { label: string; value: string } & Record<string, any>;
@@ -30,11 +31,13 @@ type InputProps<T extends FieldValues> = BaseProps<T> & {
   height?: string | number;
   readOnly?: boolean;
   value?: string;
+  description?: string;
 };
 
 type TextareaProps<T extends FieldValues> = BaseProps<T> & {
   textareaProps?: Omit<React.ComponentProps<typeof Textarea>, "name" | "value" | "onChange" | "onBlur" | "ref">;
   minH?: string | number;
+  description?: string;
 };
 
 type NumberInputProps<T extends FieldValues> = BaseProps<T> & {
@@ -44,6 +47,7 @@ type NumberInputProps<T extends FieldValues> = BaseProps<T> & {
   width?: string | number;
   height?: string | number;
   parseAsNumber?: boolean;
+  description?: string;
 };
 
 export function RHFSelect<T extends FieldValues>({
@@ -60,6 +64,7 @@ export function RHFSelect<T extends FieldValues>({
   triggerHeight = "3rem",
   fieldProps,
   errorTextFallback,
+  description
 }: RHFSelectProps<T>) {
   return (
     <Controller
@@ -71,15 +76,21 @@ export function RHFSelect<T extends FieldValues>({
         const valueForSelect = multiple ? field.value ?? [] : arrayValue ? field.value ?? [] : [field.value ?? ""];
 
         return (
-          <Field.Root invalid={!!fieldState.error} {...fieldProps}>
-            <Field.Label color="black">{label}</Field.Label>
-
+          <Field.Root orientation={'horizontal'} pb={'18px'} borderBottom={'1px solid #D0D5DD'} invalid={!!fieldState.error} {...fieldProps}>
+            <Box>
+              <Field.Label m={2} pb={5} w={'fit'} color="#344054" display={'flex'} alignItems={'flex-start'} border={'1px solid red'} flexDirection={'column'}>
+                <Text border={'1px solid red'}>{label}</Text>
+                <Text border={'1px solid red'} fontWeight={'normal'} fontSize={'14px'} color={'#475467'}>{description}</Text></Field.Label>
+            </Box>
             <Select.Root
               multiple={multiple}
               collection={collection}
               name={field.name}
+              ml={24}
               value={valueForSelect}
+              border={'1px solid #D0D5DD'}
               disabled={disabled}
+              w={'100%'}
               onInteractOutside={() => field.onBlur()}
               onValueChange={(event) => {
                 if (multiple) {
@@ -143,15 +154,15 @@ export function RHFInput<T extends FieldValues>({
 }: InputProps<T>) {
   const { field, fieldState } = useController({ name, control });
   return (
-    <Field.Root display={"flex"} border={'1px solid red'} invalid={!!fieldState.error} {...fieldProps}>
-      <Field.Label display={"inline"} border={'1px solid red'} color="black">{label}</Field.Label>
+    <Field.Root orientation={'horizontal'} pb={'18px'} borderBottom={'1px solid #D0D5DD'} invalid={!!fieldState.error} {...fieldProps}>
+      <Field.Label m={2} pb={5} color="#344054">{label}</Field.Label>
       <Input
         {...inputProps}
         type={type}
         name={field.name}
         ref={field.ref}
+        ml={24}
         value={field.value ?? value}
-        display={"inline"}
         onChange={(e) => field.onChange(e.target.value)}
         onBlur={(e) => {
           if (trimOnBlur) {
@@ -163,7 +174,7 @@ export function RHFInput<T extends FieldValues>({
         disabled={disabled}
         readOnly={readOnly}
         placeholder={placeholder}
-        color="black"
+        color={readOnly ? '#475467' : "black"}
         p={3}
         h={height}
         bg={readOnly ? "#EAECF0" : "white"}
