@@ -26,6 +26,10 @@ export const NewApplicationSchema = z.object({
   status: selectArrayField('true')
 })
 
+export const NewInterviews = z.object({
+
+})
+
 
 export type ApplicationFormData = z.infer<typeof NewApplicationSchema>
 

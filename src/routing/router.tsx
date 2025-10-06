@@ -12,11 +12,12 @@ import JobApplications from "@/pages/admin/applications/job-applications"
 import NewApplications from "@/pages/admin/applications/job-applications/new-application"
 import { NotFound } from "@/pages/not-found"
 import Dashboard from "@/pages/admin/applications/dashboard"
-import Interviews from "@/pages/admin/applications/interviews"
+import { Interviews } from "@/pages/admin/applications/interviews"
 import Documents from "@/pages/admin/applications/documents"
 import CaseStudy from "@/pages/admin/applications/case-study"
 import Assessments from "@/pages/admin/applications/assessments"
 import Settings from "@/pages/admin/applications/settings"
+import { NewInterviews } from "@/pages/admin/applications/interviews/interviews"
 
 const routes: RouteObject[] = [
   {
@@ -28,13 +29,20 @@ const routes: RouteObject[] = [
         path: "admin",
         children: [
           { path: "dashboard", element: <AdminDashboard /> },
-          { 
-            path: "applications", 
+          {
+            path: "applications",
             children: [
               { index: true, element: <Dashboard /> },
               { path: "new", element: <NewApplications /> },
               { path: "jobs", element: <JobApplications /> },
-              { path: "interviews", element: <Interviews /> },
+              {
+                path: "interviews",
+                children:
+                  [
+                    { index: true, element: <Interviews /> },
+                    { path: "new", element: <NewInterviews /> },
+                  ]
+              },
               { path: "documents", element: <Documents /> },
               { path: "case-study", element: <CaseStudy /> },
               { path: "assessments", element: <Assessments /> },
