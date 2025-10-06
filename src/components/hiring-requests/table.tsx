@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import { Box, Flex, HStack } from "@chakra-ui/react";
 import { DataTable } from "../ui/data-table";
 import { useColumns } from "./columns";
@@ -10,6 +11,8 @@ import { SearchInput } from "../ui/search-input";
 
 const HiringRequestsTable = () => {
   const columns = useColumns();
+  const navigate = useNavigate();
+
   return (
     <Box bg="white" border="1px solid #EAECF0" rounded="16px" px={6} py={4}>
       <Flex justify="space-between" mb={4}>
@@ -24,7 +27,7 @@ const HiringRequestsTable = () => {
           <Button variant="ghost" icon={<FiDownloadCloud />}>
             Download CSV
           </Button>
-          <Button icon={<FaPlus />}>
+          <Button icon={<FaPlus />} onClick={() => navigate("/admin/applications/new")} iconColor="white">
             Create Application
           </Button>
           <MoreButton />

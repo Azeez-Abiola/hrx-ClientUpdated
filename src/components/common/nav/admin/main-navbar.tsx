@@ -3,6 +3,8 @@ import { Avatar, Box, Flex, HStack, Image } from "@chakra-ui/react";
 import { FiBell, FiSearch } from "react-icons/fi";
 import { TbSettings } from "react-icons/tb";
 import logo from "@/assets/images/logo.png";
+import { Button } from "@/components/ui/button";
+import { FaRegClock } from "react-icons/fa6";
 
 const AdminNavbar = () => {
   const navigate = useNavigate();
@@ -43,9 +45,10 @@ const AdminNavbar = () => {
         </HStack>
 
         <HStack color="gray.500" gap={6}>
-          <FiSearch size={20} cursor='pointer' />
-          <TbSettings size={20} cursor='pointer' />
-          <FiBell size={20} cursor='pointer' />
+          <FiSearch size={20} cursor='pointer' color='#667085'/>
+          <TbSettings size={20} cursor='pointer' color='#667085'/>
+          <FiBell size={20} cursor='pointer' color='#667085'/>
+          <Button variant="ghost" icon={<FaRegClock />} iconPosition="right">Clock in</Button>
           <Avatar.Root>
             <Avatar.Fallback name="Taiwo Famaks" />
             <Avatar.Image src="images/anthony.png" />

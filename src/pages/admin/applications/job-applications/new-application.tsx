@@ -15,7 +15,8 @@ const NewApplications = () => {
         }
     })
 
-    return (<Flex flexDirection={'column'} p={'2rem'}>
+    return (
+    <Flex flexDirection={'column'} p={'2rem'}>
         <Breadcrumb.Root>
             <Breadcrumb.List>
                 <Breadcrumb.Item><Breadcrumb.Link><BsHouse /></Breadcrumb.Link></Breadcrumb.Item>
@@ -50,7 +51,8 @@ const NewApplications = () => {
             <Button variant="primary" children='Submit' />
         </HStack>
 
-    </Flex>)
+    </Flex>
+    )
 }
 
 export default NewApplications

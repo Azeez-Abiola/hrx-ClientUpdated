@@ -1,16 +1,24 @@
 import { Box, Tabs } from "@chakra-ui/react";
 
-export const GradientTab: React.FC<{ value: string; children: React.ReactNode; activeTab: string, variant: string }> = ({ value, children, activeTab, variant }) => (
+type GradientTabProps = {
+  value?: string;
+  children: React.ReactNode;
+  activeTab?: string;
+  variant: "primary" | "secondary";
+  onClick?: () => void;
+};
+
+export const GradientTab: React.FC<GradientTabProps> = ({ value, children, activeTab, variant, onClick }) => (
   <Tabs.Trigger
-    value={value}
+    value={value ?? ""}
+    onClick={onClick}
     position="relative"
-    p={activeTab ? 4 : 6}
+    p={activeTab === value ? 4 : 6}
     color={activeTab === value ? variant === "secondary" ? 'white' : "black" : "#344054"}
     fontWeight="semibold"
     bg={activeTab === value ? variant === "secondary" ? "linear-gradient(to right, #406771, #B35661, #B34417, #8A29E7, #CCA2F5)" : "gray.50" : "transparent"}
     borderTopRadius="md"
     borderBottomRadius={variant === "secondary" ? "md" : "none"}
-
   >
     {children}
     {activeTab === value && variant !== "secondary" && (

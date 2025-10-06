@@ -46,7 +46,7 @@ const modules = [
     title: "Application Management System",
     subText: "Innovation through access",
     bg: "/bgs/ats.png",
-    url: "/job-applications",
+    url: "/applications",
   },
   {
     icon: "/icons/employee-module.svg",

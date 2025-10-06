@@ -13,6 +13,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   loading?: boolean
   loadingText?: string
   icon?: React.ReactNode
+  iconColor?: string
   iconPosition?: "left" | "right"
 }
 
@@ -20,7 +21,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   primary: "bg-[linear-gradient(94.46deg,#406771_-14.12%,#B35661_18.02%,#B34417_43.62%,#8A29E7_72.78%,#CCA2F5_109.68%)] text-white border-[#7F56D9]",
   secondary: "bg-gray-900 border-[#D0D5DD] text-white",
   outline: "bg-white border-[#D0D5DD] text-[#344054] shadow-xs",
-  ghost: "bg-transparent border-[#D0D5DD] text-[#344054] shadow-xs",
+  ghost: "bg-[#F9FAFB] border-[#D0D5DD] text-[#344054] shadow-xs",
 }
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -35,6 +36,7 @@ export const Button = ({
   variant = "primary",
   size = "auto",
   icon,
+  iconColor,
   iconPosition = "left",
   loading,
   loadingText,
@@ -53,6 +55,8 @@ export const Button = ({
     .filter(Boolean)
     .join(" ")
 
+  const iconStyle = iconColor ? { color: iconColor } : undefined
+
   return (
     <button
       type={props.type ?? "button"}
@@ -67,11 +71,11 @@ export const Button = ({
       ) : (
         <>
           {icon && iconPosition === "left" && (
-            <span className="mr-2">{icon}</span>
+            <span className="mr-2" style={iconStyle}>{icon}</span>
           )}
           {children}
           {icon && iconPosition === "right" && (
-            <span className="ml-2">{icon}</span>
+            <span className="ml-2" style={iconStyle}>{icon}</span>
           )}
         </>
       )}
@@ -79,14 +83,16 @@ export const Button = ({
   )
 };
 
-export const MoreButton = ({ bg = "#F9FAFB" }: { bg?: string }, h?: string) => (
-  <IconButton bg={bg} color='#98A2B3' rounded="lg" h={h}>
+type IconBtnProps = { bg?: string; h?: string; color?: string }
+
+export const MoreButton = ({ bg = "#F9FAFB", h, color = "#98A2B3" }: IconBtnProps) => (
+  <IconButton bg={bg} color={color} rounded="lg" h={h}>
     <IoMdMore />
   </IconButton>
 );
 
-export const RightButton = ({ bg = "#F9FAFB" }: { bg?: string }) => (
-  <IconButton bg={bg} color='#98A2B3' rounded="lg">
+export const RightButton = ({ bg = "#F9FAFB", h, color = "#98A2B3" }: IconBtnProps) => (
+  <IconButton bg={bg} color={color} rounded="lg" h={h}>
     <CgChevronRight />
   </IconButton>
 );

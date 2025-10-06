@@ -38,7 +38,7 @@ export const HorizontalCards = ({ cardData }: HorizontalCardsProps) => {
                     <Button variant="ghost" icon={<FiDownloadCloud />}>
                         Download CSV
                     </Button>
-                    <Button onClick={() => navigate('/admin/new-application')} icon={<FaPlus />}>
+                    <Button onClick={() => navigate("/admin/applications/new")} icon={<FaPlus />} iconColor="white">
                         Create Application
                     </Button>
                     <MoreButton />
