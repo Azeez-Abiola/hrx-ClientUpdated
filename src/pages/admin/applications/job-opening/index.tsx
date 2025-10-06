@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { Tabs } from "@chakra-ui/react";
+import { Breadcrumb, Tabs } from "@chakra-ui/react";
 import { PageTitle } from "@/components/common/page-title";
 import { GradientTab } from "@/components/common/gradient-tab";
 import { AnimatedTabContent } from "@/components/common/animated-tab-content";
 import AllApplicantsTable from "./all-applicants";
+import { JobDetails } from "./job-details";
+import { BsHouse } from "react-icons/bs";
 
 const JobOpening = () => {
     const [activeTab, setActiveTab] = useState("job-details");
@@ -15,6 +17,15 @@ const JobOpening = () => {
             unmountOnExit
             variant="line"
         >
+            <Breadcrumb.Root my={4}>
+                <Breadcrumb.List>
+                    <Breadcrumb.Item><Breadcrumb.Link><BsHouse /></Breadcrumb.Link></Breadcrumb.Item>
+                    <Breadcrumb.Separator />
+                    <Breadcrumb.Item><Breadcrumb.Link>Job Applications</Breadcrumb.Link></Breadcrumb.Item>
+                    <Breadcrumb.Separator />
+                    <Breadcrumb.Item><Breadcrumb.CurrentLink fontWeight={"semibold"}>Maintainance Supervisor (Electrical)</Breadcrumb.CurrentLink></Breadcrumb.Item>
+                </Breadcrumb.List>
+            </Breadcrumb.Root>
             <PageTitle title="Maintainance Supervisor" />
             <Tabs.List className="flex justify-between p-2 mt-4" rounded={'4px'} border={'1px solid #EAECF0'} bg="white" w="90vw">
                 <GradientTab variant='secondary' value="job-details" activeTab={activeTab}>
@@ -41,7 +52,7 @@ const JobOpening = () => {
             </Tabs.List>
 
             <AnimatedTabContent value="job-details">
-                <PageTitle title="Job Details" />
+                <JobDetails />
             </AnimatedTabContent>
 
             <AnimatedTabContent value="all-applicants">

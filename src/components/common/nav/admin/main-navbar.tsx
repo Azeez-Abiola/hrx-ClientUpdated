@@ -15,7 +15,7 @@ const AdminNavbar = () => {
     <Box bg="white">
       <Flex justify="space-between" pt={8} pb={4} px={10}>
         <HStack>
-          <Image src={logo} alt="logo" onClick={handleLogoClick} cursor='pointer'/>
+          <Image src={logo} alt="logo" onClick={handleLogoClick} cursor='pointer' />
           <HStack gap={8}>
             {navLinks.map((link) => (
               <Link
@@ -24,10 +24,10 @@ const AdminNavbar = () => {
                 style={{
                   fontWeight: "600",
                   color: location.pathname.includes(link.url)
-                    ? "white" 
+                    ? "white"
                     : "#344054",
                   padding: location.pathname.includes(link.url)
-                    ? "0.4rem 0.6rem" 
+                    ? "0.4rem 0.6rem"
                     : "0.3rem",
                   borderRadius: "6px",
                   background: location.pathname.includes(link.url)
@@ -43,9 +43,9 @@ const AdminNavbar = () => {
         </HStack>
 
         <HStack color="gray.500" gap={6}>
-          <FiSearch size={20} cursor='pointer'/>
-          <TbSettings size={20} cursor='pointer'/>
-          <FiBell size={20} cursor='pointer'/>
+          <FiSearch size={20} cursor='pointer' />
+          <TbSettings size={20} cursor='pointer' />
+          <FiBell size={20} cursor='pointer' />
           <Avatar.Root>
             <Avatar.Fallback name="Taiwo Famaks" />
             <Avatar.Image src="images/anthony.png" />
@@ -53,8 +53,8 @@ const AdminNavbar = () => {
         </HStack>
       </Flex>
 
-      <Box 
-        height="2px" 
+      <Box
+        height="2px"
         w='full'
         bg="linear-gradient(to right, #406771, #B35661, #B34417, #8A29E7, #CCA2F5)"
       />
@@ -63,7 +63,7 @@ const AdminNavbar = () => {
 };
 
 const navLinks = [
-  { label: "Applications", url: "/admin/job-applications" },
+  { label: "Applications", url: "/admin/applications" },
   { label: "Employee DB", url: "/admin/employees" },
   { label: "Performance", url: "/admin/performance" },
   { label: "Leave", url: "/admin/leave" },

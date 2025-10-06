@@ -23,10 +23,9 @@ const routes: RouteObject[] = [
         children: [
           { path: "dashboard", element: <AdminDashboard /> },
           {
-            path: "job-applications", element: <Applications />, children: [
-              { path: 'new-application', element: <NewApplications /> }
-            ]
+            path: "applications", element: <Applications />,
           },
+          { path: 'new-application', element: <NewApplications /> },
           { path: "employees", element: <Employees /> },
           { path: "performance", element: <Performance /> },
           { path: "leave", element: <Leave /> },

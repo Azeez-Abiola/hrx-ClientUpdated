@@ -22,7 +22,7 @@ export const HorizontalCards = ({ cardData }: HorizontalCardsProps) => {
     const [verticalCard, setVerticalCard] = useState(false)
     const navigate = useNavigate()
     return (
-        <Stack color={'black'}>
+        <Stack color={'black'} w={'100%'}>
             <Flex justify="space-between" mb={4} my={2} py={10} borderBottom={'1px solid #EAECF0'} >
                 <PageTitle
                     title="Job Openings"
@@ -38,7 +38,7 @@ export const HorizontalCards = ({ cardData }: HorizontalCardsProps) => {
                     <Button variant="ghost" icon={<FiDownloadCloud />}>
                         Download CSV
                     </Button>
-                    <Button onClick={() => navigate('/admin/job-applications/new-application')} icon={<FaPlus />}>
+                    <Button onClick={() => navigate('/admin/new-application')} icon={<FaPlus />}>
                         Create Application
                     </Button>
                     <MoreButton />
@@ -48,17 +48,17 @@ export const HorizontalCards = ({ cardData }: HorizontalCardsProps) => {
                 const displayUsers = card.users?.slice(0, 5) || [];
                 const extraCount = (card.users?.length || 0) - 5;
                 return (
-                    <Flex key={index} direction={verticalCard ? "column" : "row"} bg="white" border={'1px solid #EAECF0'} borderRadius="12px" justifyContent={'space-between'} p="24px">
-                        <Stack gap={4} w={verticalCard ? '100%' : '55rem'}>
+                    <Flex key={index} w={'full'} direction={verticalCard ? "column" : "row"} bg="white" border={'1px solid #EAECF0'} borderRadius="12px" justifyContent={'space-between'} p="24px">
+                        <Stack gap={4} w={verticalCard ? '100%' : '50rem'}>
                             <Text fontSize="xl" fontWeight="bold" color="gray.600">
                                 {card.title}
                             </Text>
-                            <Text fontSize="14px" color="gray.600">
+                            <Text fontSize="14px" w={verticalCard ? '100%' : '50rem'} overflow={'ellipsis'} color="gray.600">
                                 {card.description}
                             </Text>
                         </Stack>
                         <HStack mt={5}>
-                            <Flex bg={'#F9FAFB'} color={'#475467'} rounded={'8px'} px={6} alignItems={'center'} h={'55px'} justifyContent={'space-between'}>
+                            <Flex bg={'#F9FAFB'} w={'290px'} color={'#475467'} rounded={'8px'} px={4} alignItems={'center'} h={'55px'} justifyContent={'space-between'}>
                                 <Text fontSize={'sm'} mr={5}>{card.number} Applicants</Text>
                                 {card.users && (
                                     <Flex>
