@@ -1,13 +1,14 @@
-
-
-module.exports = {
-  important: true, // 👈 This makes all Tailwind classes !important
+/** @type {import('tailwindcss').Config} */
+export default {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {},
+    fontFamily: {
+      'dm-sans': '"Sen", sans-serif'
+    }
   },
   plugins: [],
 }

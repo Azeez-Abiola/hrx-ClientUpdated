@@ -2,15 +2,19 @@ import { AbsoluteCenter, Box, Heading, Span, VStack } from "@chakra-ui/react";
 
 export const NotFound = () => {
   return (
-    <AbsoluteCenter w='100%'>
+    <Box
+      h='100vh'
+      display='flex'
+      justifyContent='center'
+      alignItems='center'
+    >
       <Box
-        bgAttachment="fixed"
         bgImage="url(/bgs/404.png)"
         bgSize="cover"
         backgroundPosition="center"
         bgRepeat="no-repeat"
         h="356px"
-        w="880px"
+        w='880px'
       >
         <AbsoluteCenter>
           <VStack gap={8}>
@@ -19,6 +23,6 @@ export const NotFound = () => {
           </VStack>
         </AbsoluteCenter>
       </Box>
-   </AbsoluteCenter>
+    </Box>
   )
 };

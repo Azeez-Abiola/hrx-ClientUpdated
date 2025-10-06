@@ -17,10 +17,10 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: "!bg-[linear-gradient(94.46deg,#406771_-14.12%,#B35661_18.02%,#B34417_43.62%,#8A29E7_72.78%,#CCA2F5_109.68%)] !text-white !border-[#7F56D9]",
-  secondary: "!bg-gray-900 !border-[#D0D5DD] !text-white",
-  outline: "!bg-white !border-[#D0D5DD] !text-[#344054] !shadow-xs",
-  ghost: "!bg-transparent !border-[#D0D5DD] !text-[#344054] !shadow-xs",
+  primary: "bg-[linear-gradient(94.46deg,#406771_-14.12%,#B35661_18.02%,#B34417_43.62%,#8A29E7_72.78%,#CCA2F5_109.68%)] text-white border-[#7F56D9]",
+  secondary: "bg-gray-900 border-[#D0D5DD] text-white",
+  outline: "bg-white border-[#D0D5DD] text-[#344054] shadow-xs",
+  ghost: "bg-transparent border-[#D0D5DD] text-[#344054] shadow-xs",
 }
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -42,7 +42,7 @@ export const Button = ({
   ...props
 }: ButtonProps) => {
   const base =
-    "cursor-pointer inline-flex items-center !px-4 !py-2 !text-sm !font-semibold !rounded-[8px] !border justify-center tracking-tight transition-colors duration-200 focus:outline-none focus:ring-0 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed"
+    "cursor-pointer inline-flex items-center px-4 py-2 text-sm font-semibold rounded-[8px] border justify-center tracking-tight transition-colors duration-200 focus:outline-none focus:ring-0 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed"
 
   const combinedClassName = [
     base,
@@ -67,7 +67,7 @@ export const Button = ({
       ) : (
         <>
           {icon && iconPosition === "left" && (
-            <span className="!mr-2">{icon}</span>
+            <span className="mr-2">{icon}</span>
           )}
           {children}
           {icon && iconPosition === "right" && (

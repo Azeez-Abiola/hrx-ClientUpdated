@@ -1,5 +1,4 @@
 import { Navigate, Outlet, type RouteObject } from "react-router"
-import Layout from "../utils/layout"
 import Applications from "@/pages/admin/applications"
 import Employees from "@/pages/admin/employees"
 import Performance from "@/pages/admin/performance"
@@ -10,6 +9,7 @@ import { NotFound } from "@/pages/not-found"
 import Login from "@/pages/auth/login"
 import ForgotPassword from "@/pages/auth/forgot-password"
 import AdminDashboard from "@/pages/admin/admin-dashboard"
+import Layout from "@/pages/layout"
 import NewApplications from "@/pages/admin/applications/new-applications"
 
 const routes: RouteObject[] = [
@@ -33,6 +33,7 @@ const routes: RouteObject[] = [
           { path: "reports", element: <Reports /> },
         ],
       },
+      { path: "*", element: <NotFound /> },
     ],
   },
   {
