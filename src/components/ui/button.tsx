@@ -1,6 +1,9 @@
-import { IconButton } from "@chakra-ui/react"
+import { IconButton, type IconButtonProps } from "@chakra-ui/react"
 import { CgChevronRight, CgSpinner } from "react-icons/cg"
+import { FiDownloadCloud } from "react-icons/fi"
 import { IoMdMore } from "react-icons/io"
+import { LuListFilter } from "react-icons/lu";
+import { IoChevronDownOutline } from "react-icons/io5";
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "ghost"
 type ButtonSize = "sm" | "md" | "lg" | "auto"
@@ -44,7 +47,7 @@ export const Button = ({
   ...props
 }: ButtonProps) => {
   const base =
-    "cursor-pointer inline-flex items-center px-4 py-2 text-sm font-semibold rounded-[8px] border justify-center tracking-tight transition-colors duration-200 focus:outline-none focus:ring-0 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed"
+    "cursor-pointer inline-flex items-center px-4 py-2 h-[40px] text-sm font-semibold rounded-[8px] border justify-center tracking-tight transition-colors duration-200 focus:outline-none focus:ring-0 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed"
 
   const combinedClassName = [
     base,
@@ -83,16 +86,34 @@ export const Button = ({
   )
 };
 
-type IconBtnProps = { bg?: string; h?: string; color?: string }
+type MoreButtonProps = Omit<IconButtonProps, "aria-label"> & {
+  bg?: string;
+  h?: string | number;
+  iconColor?: string;
+  onClick?: () => void;
+};
 
-export const MoreButton = ({ bg = "#F9FAFB", h, color = "#98A2B3" }: IconBtnProps) => (
-  <IconButton bg={bg} color={color} rounded="lg" h={h}>
+export const MoreButton = ({ bg = "transparent", h, iconColor = "#98A2B3", ...props }: MoreButtonProps) => (
+  <IconButton bg={bg} rounded="lg" h={h} aria-label="More options" color={iconColor} {...props}>
     <IoMdMore />
   </IconButton>
 );
 
-export const RightButton = ({ bg = "#F9FAFB", h, color = "#98A2B3" }: IconBtnProps) => (
-  <IconButton bg={bg} color={color} rounded="lg" h={h}>
-    <CgChevronRight />
+export const RightButton = ({ bg = "#F9FAFB", h, iconColor = "#98A2B3", ...props }: MoreButtonProps) => (
+  <IconButton bg={bg} rounded="lg" h={h} aria-label="Right options" {...props}>
+    <CgChevronRight color={iconColor} />
   </IconButton>
 );
+
+export const DownloadCsvButton = ({ onClick }: { onClick: React.MouseEventHandler<HTMLButtonElement> }) => (
+  <Button variant="outline" icon={<FiDownloadCloud />} onClick={onClick}>
+    Download CSV
+  </Button>
+)
+
+export const FilterButton = ({ onClick }: { onClick: React.MouseEventHandler<HTMLButtonElement> }) => (
+  <Button variant="outline" icon={<LuListFilter />} onClick={onClick}>
+    Filters
+    <IoChevronDownOutline className="ml-2" />
+  </Button>
+)

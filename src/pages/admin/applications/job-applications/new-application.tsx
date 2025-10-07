@@ -1,10 +1,10 @@
 import { PageTitle } from "@/components/common/page-title"
 import { Button } from "@/components/ui/button"
-import { Breadcrumb, createListCollection, Flex, HStack } from "@chakra-ui/react"
-import { BsHouse } from "react-icons/bs"
+import { createListCollection, Flex, HStack } from "@chakra-ui/react"
 import { useForm } from 'react-hook-form'
 import type { ApplicationFormData } from "@/schemas/index"
 import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields"
+import { PageBreadcrumb } from "@/components/ui/page-breadcrumb"
 
 const NewApplications = () => {
     const {
@@ -17,15 +17,13 @@ const NewApplications = () => {
 
     return (
     <Flex flexDirection={'column'} p={'2rem'}>
-        <Breadcrumb.Root>
-            <Breadcrumb.List>
-                <Breadcrumb.Item><Breadcrumb.Link><BsHouse /></Breadcrumb.Link></Breadcrumb.Item>
-                <Breadcrumb.Separator />
-                <Breadcrumb.Item><Breadcrumb.Link href="/admin/job-applications">Job Applications</Breadcrumb.Link></Breadcrumb.Item>
-                <Breadcrumb.Separator />
-                <Breadcrumb.Item><Breadcrumb.CurrentLink fontWeight={"semibold"}>New Applications</Breadcrumb.CurrentLink></Breadcrumb.Item>
-            </Breadcrumb.List>
-        </Breadcrumb.Root>
+        <PageBreadcrumb
+                my={4}
+                items={[
+                  { label: "Job Applications", to: '/admin/applications/jobs' },
+                  { label: "New Applications", isCurrent: true },
+                ]}
+              />
         <Flex justifyContent={'space-between'} mt={'1rem'} borderBottom={'1px solid #EAECF0'} pb={'2rem'}>
             <PageTitle title='New Applications' />
             <HStack>

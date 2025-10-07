@@ -2,7 +2,7 @@ import type { Applicant } from "@/utils/model"
 import { Box, Center, Flex, HStack, Image, Text } from "@chakra-ui/react"
 import type { ColumnDef } from "@tanstack/react-table"
 import FileType from "@/assets/images/file-type-icon.png"
-import { BsArrowRight } from "react-icons/bs"
+import { LuArrowRight } from "react-icons/lu"
 
 const statuses = [{ status: 'Withheld', color: 'red.500' }, { status: 'Selected', color: 'green.500' }, { status: 'Invited', color: 'yellow.500' }]
 
@@ -77,7 +77,7 @@ export const useColumns = (): ColumnDef<Applicant, unknown>[] => {
         {
             accessorKey: "arrow",
             header: '',
-            cell: () => <BsArrowRight size={"15px"} />,
+            cell: () => <LuArrowRight size={"15px"} />,
         },
     ]
 }

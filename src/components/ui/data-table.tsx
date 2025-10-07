@@ -92,7 +92,7 @@ export function DataTable<TData, TValue>({
 
   return (
     <>
-      <div style={{ height: '100%', width: '100%', borderRadius: '10px', border: '1px solid #F0F1F4' }} className="h-full w-full !my-10 rounded-md border border-[#CED3DD] !py-4 !sm:rounded-xl">
+      <div style={{ height: '100%', width: '100%', borderRadius: '10px', border: '1px solid #F0F1F4' }} className="h-full w-full my-10 rounded-md border border-[#CED3DD] py-4 sm:rounded-xl">
         <Table>
           <TableHeader>
             {getHeaderGroups().map((headerGroup) => (

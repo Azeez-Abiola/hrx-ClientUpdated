@@ -2,8 +2,7 @@ import { Box, Flex, Grid, HStack, IconButton, Image, Stack, Text } from "@chakra
 import { PageTitle } from "../page-title"
 import { SearchInput } from "@/components/ui/search-input"
 import { FaPlus } from "react-icons/fa6"
-import { Button, MoreButton, RightButton } from "@/components/ui/button"
-import { FiDownloadCloud } from "react-icons/fi"
+import { Button, DownloadCsvButton, MoreButton, RightButton } from "@/components/ui/button"
 import { GoRows, GoColumns } from "react-icons/go"
 import { useState } from "react"
 import { useNavigate } from "react-router"
@@ -35,9 +34,7 @@ export const HorizontalCards = ({ cardData }: HorizontalCardsProps) => {
                         <IconButton onClick={() => setVerticalCard(false)} bg={verticalCard ? 'white' : '#EAECF0'}><GoRows /></IconButton>
                         <IconButton onClick={() => setVerticalCard(true)} bg={!verticalCard ? 'white' : '#EAECF0'}><GoColumns /></IconButton>
                     </Flex>
-                    <Button variant="ghost" icon={<FiDownloadCloud />}>
-                        Download CSV
-                    </Button>
+                    <DownloadCsvButton onClick={() => {}} />
                     <Button onClick={() => navigate("/admin/applications/new")} icon={<FaPlus />} iconColor="white">
                         Create Application
                     </Button>

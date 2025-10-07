@@ -1,11 +1,11 @@
-import type { Applicant } from "./model";
+import type { Applicant, Employee } from "./model";
 import kareemAdetula from "@/assets/images/avatar-1.png";
 import olayemiOgunkoya from "@/assets/images/avatar-2.png";
 import confidenceLilian from "@/assets/images/avatar-3.png";
 
 
 
-export const data: Applicant[] = [
+export const data: (Applicant | Employee)[] = [
   {
     image: kareemAdetula,
     name: "Kareem Adetula",
@@ -20,7 +20,11 @@ export const data: Applicant[] = [
     qualification: 'BSc of Science',
     resume: 'Kareem CV.pdf',
     status: 'Selected',
-    age: 32
+    age: 32,
+    joined: '27th Oct, 2025',
+    position: 'Product Design',
+    department: 'Tech Hub',
+    workStatus: 'Active'
   },
   {
     image: olayemiOgunkoya,
@@ -36,7 +40,11 @@ export const data: Applicant[] = [
     qualification: 'BSc of Science',
     resume: 'Olayemi CV.pdf',
     status: 'Invited',
-    age: 32
+    age: 32,
+    joined: '27th Oct, 2025',
+    position: 'Frontend Dev',
+    department: 'Legal',
+    workStatus: 'Active'
   },
   {
     image: confidenceLilian,
@@ -52,7 +60,11 @@ export const data: Applicant[] = [
     qualification: 'BSc of Science',
     resume: 'Confidence CV.pdf',
     status: 'Invited',
-    age: 21
+    age: 21,
+    joined: '27th Oct, 2025',
+    position: 'Backend Dev',
+    department: 'Tech Hub',
+    workStatus: 'Active'
   },
   {
     image: kareemAdetula,
@@ -68,7 +80,11 @@ export const data: Applicant[] = [
     qualification: 'BSc of Science',
     resume: 'Kareem CV.pdf',
     status: 'Withheld',
-    age: 32
+    age: 32,
+    joined: '27th Oct, 2025',
+    position: 'Project Manager',
+    department: 'Finance',
+    workStatus: 'Active'
   },
   {
     image: olayemiOgunkoya,
@@ -84,7 +100,11 @@ export const data: Applicant[] = [
     qualification: 'BSc of Science',
     resume: 'Olayemi CV.pdf',
     status: 'Invited',
-    age: 29
+    age: 29,
+    joined: '27th Oct, 2025',
+    position: 'Business Tech',
+    department: 'Investment',
+    workStatus: 'Active'
   },
   {
     image: confidenceLilian,
@@ -100,7 +120,11 @@ export const data: Applicant[] = [
     qualification: 'BSc of Science',
     resume: 'Confidence CV.pdf',
     status: 'Selected',
-    age: 21
+    age: 21,
+    joined: '27th Oct, 2025',
+    position: 'Social Director',
+    department: 'Corporate',
+    workStatus: 'Active'
   },
   {
     image: kareemAdetula,
@@ -116,7 +140,11 @@ export const data: Applicant[] = [
     qualification: 'BSc of Science',
     resume: 'Kareem CV.pdf ',
     status: 'Withheld',
-    age: 32
+    age: 32,
+    joined: '27th Oct, 2025',
+    position: 'HR Lead',
+    department: 'Tech Hub',
+    workStatus: 'Active'
   },
   {
     image: olayemiOgunkoya,
@@ -132,7 +160,11 @@ export const data: Applicant[] = [
     qualification: 'BSc of Science',
     resume: 'Olayemi CV.pdf',
     status: 'Selected',
-    age: 29
+    age: 29,
+    joined: '27th Oct, 2025',
+    position: 'CEO',
+    department: 'Tech Hub',
+    workStatus: 'Active'
   },
   {
     image: confidenceLilian,
@@ -148,7 +180,11 @@ export const data: Applicant[] = [
     qualification: 'BSc of Science',
     resume: 'Confidence CV.pdf',
     status: 'Withheld',
-    age: 21
+    age: 21,
+    joined: '27th Oct, 2025',
+    position: 'Product Design',
+    department: 'Tech Hub',
+    workStatus: 'Active'
   },
   {
     image: kareemAdetula,
@@ -164,7 +200,11 @@ export const data: Applicant[] = [
     qualification: 'BSc of Science',
     resume: 'Kareem CV.pdf ',
     status: 'Invited',
-    age: 32
+    age: 32,
+    joined: '27th Oct, 2025',
+    position: 'Product Design',
+    department: 'Tech Hub',
+    workStatus: 'Active'
   },
   {
     image: olayemiOgunkoya,
@@ -180,7 +220,11 @@ export const data: Applicant[] = [
     qualification: 'BSc of Science',
     resume: 'Olayemi CV.pdf',
     status: 'Invited',
-    age: 29
+    age: 29,
+    joined: '27th Oct, 2025',
+    position: 'Product Design',
+    department: 'Tech Hub',
+    workStatus: 'Active'
   },
   {
     image: confidenceLilian,
@@ -196,6 +240,10 @@ export const data: Applicant[] = [
     qualification: 'BSc of Science',
     resume: 'Confidence CV.pdf',
     status: 'Withheld',
-    age: 21
+    age: 21,
+    joined: '27th Oct, 2025',
+    position: 'Product Design',
+    department: 'Tech Hub',
+    workStatus: 'Active'
   },
 ];
