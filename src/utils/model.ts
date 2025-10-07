@@ -38,6 +38,17 @@ export type Applicant = {
   resume: string
 }
 
+export type Employee = {
+  image: string
+  name: string
+  email: string
+  phoneNumber: string
+  department: string
+  position: string
+  joined: string
+  workStatus: string
+}
+
 export interface Card {
   icon: string;
   title: string;

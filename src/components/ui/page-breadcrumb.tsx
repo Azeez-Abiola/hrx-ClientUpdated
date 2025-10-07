@@ -1,0 +1,57 @@
+import * as React from "react";
+import { Link as RouterLink } from "react-router-dom";
+import { Breadcrumb } from "@chakra-ui/react";
+import { RiHome6Line } from "react-icons/ri";
+
+type Crumb = {
+  label: React.ReactNode;
+  href?: string;
+  to?: string;
+  isCurrent?: boolean;
+};
+
+type AppBreadcrumbProps = {
+  items: Crumb[];
+  showHome?: boolean;
+  homeHref?: string;
+  homeIcon?: React.ReactNode;
+} & React.ComponentProps<typeof Breadcrumb.Root>;
+
+export const PageBreadcrumb: React.FC<AppBreadcrumbProps> = ({
+  items,
+  showHome = true,
+  homeHref = "/",
+  homeIcon = <RiHome6Line />,
+  ...rootProps
+}) => {
+  const fullItems: Crumb[] = showHome
+    ? [{ label: homeIcon, href: homeHref }, ...items]
+    : items;
+
+  return (
+    <Breadcrumb.Root {...rootProps}>
+      <Breadcrumb.List>
+        {fullItems.map((item, idx) => (
+          <React.Fragment key={idx}>
+            <Breadcrumb.Item cursor='pointer'>
+              {item.isCurrent ? (
+                <Breadcrumb.CurrentLink fontWeight="semibold" cursor='pointer'>
+                  {item.label}
+                </Breadcrumb.CurrentLink>
+              ) : item.to ? (
+                <Breadcrumb.Link asChild>
+                  <RouterLink to={item.to}>{item.label}</RouterLink>
+                </Breadcrumb.Link>
+              ) : item.href ? (
+                <Breadcrumb.Link href={item.href} cursor='pointer'>{item.label}</Breadcrumb.Link>
+              ) : (
+                <Breadcrumb.Link cursor='pointer'>{item.label}</Breadcrumb.Link>
+              )}
+            </Breadcrumb.Item>
+            {idx < fullItems.length - 1 && <Breadcrumb.Separator />}
+          </React.Fragment>
+        ))}
+      </Breadcrumb.List>
+    </Breadcrumb.Root>
+  )
+};

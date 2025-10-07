@@ -1,7 +1,7 @@
 import { Image, Text, HStack, Checkbox, Center, Box, Flex } from "@chakra-ui/react"
 import FileType from "@/assets/images/file-type-icon.png"
+import { LuArrowRight } from "react-icons/lu"
 import type { Applicant } from "@/utils/model"
-import { BsArrowRight } from "react-icons/bs"
 import type { ColumnDef } from "@tanstack/react-table"
 
 export const useColumns = (): ColumnDef<Applicant, unknown>[] => {
@@ -92,7 +92,7 @@ export const useColumns = (): ColumnDef<Applicant, unknown>[] => {
     {
       accessorKey: "arrow",
       header: "",
-      cell: () => <BsArrowRight cursor={'pointer'} size={"15px"} />,
+      cell: () => <LuArrowRight cursor={'pointer'} size={"15px"} />,
     },
   ];
 }

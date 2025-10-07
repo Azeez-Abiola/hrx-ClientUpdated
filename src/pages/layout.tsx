@@ -21,8 +21,8 @@ function Layout() {
         <Box maxW="1440px" margin="auto" py={6} px={6}>
           <Outlet />
         </Box>
+        <Footer />
       </Box>
-      <Footer />
     </Box>
   )
 };
