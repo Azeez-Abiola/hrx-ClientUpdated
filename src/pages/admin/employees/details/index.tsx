@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Avatar, Flex, HStack, Stack, Tabs, Text } from '@chakra-ui/react';
+import { Avatar, Box, Flex, HStack, Stack, Tabs, Text } from '@chakra-ui/react';
 import { PageBreadcrumb } from '@/components/ui/page-breadcrumb';
 import { GradientTab } from '@/components/common/gradient-tab';
 import { AnimatedTabContent } from '@/components/common/animated-tab-content';
@@ -7,6 +7,7 @@ import BioData from './bio-data';
 import SecuritySettings from './settings';
 import SessionHistory from './session-history';
 import { PageTitle } from '@/components/common/page-title';
+import { Divider } from '@/components/ui/divider';
 
 const EmployeeDetails = () => {
   const [activeTab, setActiveTab] = useState('bio-data');
@@ -17,7 +18,7 @@ const EmployeeDetails = () => {
         my={4}
         items={[
           { label: 'Employees Database', to: '/admin/employees' },
-          { label: 'Tamara Bode', isCurrent: true },
+          { label: 'Kareem Adetula', isCurrent: true },
         ]}
       />
 
@@ -28,14 +29,14 @@ const EmployeeDetails = () => {
         unmountOnExit
         variant='plain'
       >
-        <Flex justify='space-between' align='center' py={4}>
+        <Flex justify='space-between' align='center' py={5}>
           <HStack gap={4}>
             <Avatar.Root size='2xl'>
-              <Avatar.Image src='/images/jerry.png' />
-              <Avatar.Fallback name='Jerry Uke' />
+              <Avatar.Image src='/images/anthony.png' />
+              <Avatar.Fallback name='Kareem Adetula' />
             </Avatar.Root>
             <Stack gap={3}>
-              <PageTitle title='Jerry Uke' />
+              <PageTitle title='Kareem Adetula' />
               <Text color='gray.500'>ID- 0345</Text>
             </Stack>
           </HStack>
@@ -62,18 +63,18 @@ const EmployeeDetails = () => {
             </GradientTab>
           </Tabs.List>
         </Flex>
-
-        <div className='border-b border-color[#D0D5DD] my-4' />
-
-        <AnimatedTabContent value='bio-data'>
-          <BioData />
-        </AnimatedTabContent>
-        <AnimatedTabContent value='security-settings'>
-          <SecuritySettings />
-        </AnimatedTabContent>
-        <AnimatedTabContent value='session-history'>
-          <SessionHistory />
-        </AnimatedTabContent>
+        <Divider />
+        <Box className='max-w-[936px] m-auto'>
+          <AnimatedTabContent value='bio-data'>
+            <BioData />
+          </AnimatedTabContent>
+          <AnimatedTabContent value='security-settings'>
+            <SecuritySettings />
+          </AnimatedTabContent>
+          <AnimatedTabContent value='session-history'>
+            <SessionHistory />
+          </AnimatedTabContent>
+        </Box>
       </Tabs.Root>
     </>
   );
