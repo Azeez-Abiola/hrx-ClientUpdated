@@ -1,9 +1,5 @@
 const SecuritySettings = () => {
-  return (
-    <>
-    Security Settings
-    </>
-  )
+  return <>Security Settings</>;
 };
 
 export default SecuritySettings;

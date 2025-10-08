@@ -8,7 +8,7 @@
 
 // export const ProtectedRoute = ({ allowedRoles, children }: ProtectedRouteProps) => {
 //   const { user } = useAuthStore();
-  
+
 //   if (!user) {
 //     return <Navigate to="/auth/login" replace />;
 //   }

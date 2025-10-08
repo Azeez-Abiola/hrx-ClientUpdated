@@ -1,8 +1,20 @@
 import { useEffect, useMemo } from 'react';
-import { type ColumnDef, flexRender, getCoreRowModel, useReactTable, getPaginationRowModel } from '@tanstack/react-table';
+import {
+  type ColumnDef,
+  flexRender,
+  getCoreRowModel,
+  useReactTable,
+  getPaginationRowModel,
+} from '@tanstack/react-table';
 import { cn } from '@/utils/lib';
 import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from './table';
-import { PaginationContent, PaginationPrevious, PaginationNext, PaginationItem, Pagination } from './pagination';
+import {
+  PaginationContent,
+  PaginationPrevious,
+  PaginationNext,
+  PaginationItem,
+  Pagination,
+} from './pagination';
 
 export type PaginationMeta = {
   total: number;
@@ -92,7 +104,15 @@ export function DataTable<TData, TValue>({
 
   return (
     <>
-      <div style={{ height: '100%', width: '100%', borderRadius: '10px', border: '1px solid #F0F1F4' }} className="h-full w-full my-10 rounded-md border border-[#CED3DD] py-4 sm:rounded-xl">
+      <div
+        style={{
+          height: '100%',
+          width: '100%',
+          borderRadius: '10px',
+          border: '1px solid #F0F1F4',
+        }}
+        className='h-full w-full my-10 rounded-md border border-[#CED3DD] py-4 sm:rounded-xl'
+      >
         <Table>
           <TableHeader>
             {getHeaderGroups().map((headerGroup) => (
@@ -113,8 +133,8 @@ export function DataTable<TData, TValue>({
                 <TableRow key={rowIndex}>
                   {columns.map((_, cellIndex) => (
                     <TableCell key={cellIndex}>
-                      <div className="flex animate-pulse">
-                        <div className="h-8 w-full bg-[#f5f5f5]"></div>
+                      <div className='flex animate-pulse'>
+                        <div className='h-8 w-full bg-[#f5f5f5]'></div>
                       </div>
                     </TableCell>
                   ))}
@@ -123,16 +143,16 @@ export function DataTable<TData, TValue>({
             ) : (
               <>
                 {isDataEmpty ? (
-                  <TableEmpty colSpan={columns.length} className="">
-                    <div className="flex flex-col items-center justify-center space-y-6">
-                      <div className="flex items-center justify-center">
-                        <img src="/svgs/empty.svg" alt="empty-data" className="h-full w-full" />
+                  <TableEmpty colSpan={columns.length} className=''>
+                    <div className='flex flex-col items-center justify-center space-y-6'>
+                      <div className='flex items-center justify-center'>
+                        <img src='/svgs/empty.svg' alt='empty-data' className='h-full w-full' />
                       </div>
 
-                      <div className="flex flex-col items-center justify-center space-y-2">
-                        <h4 className="text-xl font-bold text-[#070A2C]">No {tableName}</h4>
+                      <div className='flex flex-col items-center justify-center space-y-2'>
+                        <h4 className='text-xl font-bold text-[#070A2C]'>No {tableName}</h4>
 
-                        <p className="text-sm font-medium text-[#6A6C88]">
+                        <p className='text-sm font-medium text-[#6A6C88]'>
                           No {tableName} found at the moment
                         </p>
                       </div>
@@ -146,7 +166,7 @@ export function DataTable<TData, TValue>({
                       data-state={row.getIsSelected() && 'selected'}
                       className={cn(
                         row.index % 2 === 1 ? 'bg-[#F7F7F7]' : 'bg-white',
-                        'data-[state=selected]:bg-[#F1FCF6]'
+                        'data-[state=selected]:bg-[#F1FCF6]',
                       )}
                     >
                       {row.getVisibleCells().map((cell) => (
@@ -163,16 +183,16 @@ export function DataTable<TData, TValue>({
         </Table>
 
         {data?.length && pagination ? (
-          <div className="mt-3 px-4 sm:mt-6">
+          <div className='mt-3 px-4 sm:mt-6'>
             {pagination && (
-              <div className="w-full">
+              <div className='w-full'>
                 <Pagination>
-                  <PaginationContent className="flex w-full items-center justify-between">
-                    <p className="text-[10px] font-bold text-[#070A2C] sm:text-sm">
+                  <PaginationContent className='flex w-full items-center justify-between'>
+                    <p className='text-[10px] font-bold text-[#070A2C] sm:text-sm'>
                       Page {pagination.currentPage} of {pagination.totalPages}
                     </p>
 
-                    <div className="flex items-center space-x-1">
+                    <div className='flex items-center space-x-1'>
                       {pageOptions.map((number) => (
                         <button
                           key={number}
@@ -181,7 +201,7 @@ export function DataTable<TData, TValue>({
                             'flex h-10 w-10 items-center justify-center rounded-md text-sm font-medium',
                             pagination.currentPage === number
                               ? 'border border-[#2C3ADF] text-black'
-                              : 'text-[#98A2B3]'
+                              : 'text-[#98A2B3]',
                           )}
                         >
                           {number}
@@ -189,7 +209,7 @@ export function DataTable<TData, TValue>({
                       ))}
                     </div>
 
-                    <div className="flex items-center">
+                    <div className='flex items-center'>
                       <PaginationItem>
                         <PaginationPrevious
                           aria-disabled={!getCanPreviousPage()}

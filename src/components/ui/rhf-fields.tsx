@@ -1,17 +1,18 @@
-import * as React from "react";
-import { Control, FieldPath, FieldValues, Controller, useController } from "react-hook-form";
-import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box } from "@chakra-ui/react";
+import * as React from 'react';
+import { Control, FieldPath, FieldValues, Controller, useController } from 'react-hook-form';
+import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box } from '@chakra-ui/react';
 
 type BaseProps<T extends FieldValues> = {
   name: FieldPath<T>;
   control: Control<T>;
-  label: string;
+  label?: string;
   placeholder?: string;
   disabled?: boolean;
   fieldProps?: React.ComponentProps<typeof Field.Root>;
   trimOnBlur?: boolean;
   description?: string;
-  readonly?: boolean;
+  readOnly?: boolean;
+  width?: string | number;
 };
 
 type Option = { label: string; value: string } & Record<string, any>;
@@ -27,8 +28,11 @@ type RHFSelectProps<T extends FieldValues> = BaseProps<T> & {
 };
 
 type InputProps<T extends FieldValues> = BaseProps<T> & {
-  type?: React.InputHTMLAttributes<HTMLInputElement>["type"];
-  inputProps?: Omit<React.ComponentProps<typeof Input>, "name" | "value" | "onChange" | "onBlur" | "ref">;
+  type?: React.InputHTMLAttributes<HTMLInputElement>['type'];
+  inputProps?: Omit<
+    React.ComponentProps<typeof Input>,
+    'name' | 'value' | 'onChange' | 'onBlur' | 'ref'
+  >;
   height?: string | number;
   readOnly?: boolean;
   value?: string;
@@ -36,17 +40,20 @@ type InputProps<T extends FieldValues> = BaseProps<T> & {
 };
 
 type TextareaProps<T extends FieldValues> = BaseProps<T> & {
-  textareaProps?: Omit<React.ComponentProps<typeof Textarea>, "name" | "value" | "onChange" | "onBlur" | "ref">;
+  textareaProps?: Omit<
+    React.ComponentProps<typeof Textarea>,
+    'name' | 'value' | 'onChange' | 'onBlur' | 'ref'
+  >;
   minH?: string | number;
   description?: string;
-  readonly?: boolean;
+  readOnly?: boolean;
+  value?: string;
 };
 
 type NumberInputProps<T extends FieldValues> = BaseProps<T> & {
   min?: number;
   max?: number;
   step?: number;
-  width?: string | number;
   height?: string | number;
   parseAsNumber?: boolean;
   description?: string;
@@ -63,10 +70,10 @@ export function RHFSelect<T extends FieldValues>({
   arrayValue = true,
   disabled = false,
   renderItem,
-  triggerHeight = "3rem",
+  triggerHeight = '3rem',
   fieldProps,
   errorTextFallback,
-  description
+  description,
 }: RHFSelectProps<T>) {
   return (
     <Controller
@@ -75,14 +82,29 @@ export function RHFSelect<T extends FieldValues>({
       render={({ field, fieldState }) => {
         const errorMsg = (fieldState.error?.message as string | undefined) ?? errorTextFallback;
 
-        const valueForSelect = multiple ? field.value ?? [] : arrayValue ? field.value ?? [] : [field.value ?? ""];
+        const valueForSelect = multiple
+          ? (field.value ?? [])
+          : arrayValue
+            ? (field.value ?? [])
+            : [field.value ?? ''];
 
         return (
-          <Field.Root orientation={'horizontal'} pb={'18px'} borderBottom={'1px solid #D0D5DD'} invalid={!!fieldState.error} {...fieldProps}>
+          <Field.Root orientation={'horizontal'} invalid={!!fieldState.error} {...fieldProps}>
             <Box w={'380px'}>
-              <Field.Label m={2} pb={5} w={'fit'} color="#344054" display={'flex'} alignItems={'flex-start'} flexDirection={'column'}>
+              <Field.Label
+                m={2}
+                pb={5}
+                w={'fit'}
+                color='#344054'
+                display={'flex'}
+                alignItems={'flex-start'}
+                flexDirection={'column'}
+              >
                 <Text>{label}</Text>
-                <Text fontWeight={'normal'} fontSize={'14px'} color={'#475467'}>{description}</Text></Field.Label>
+                <Text fontWeight={'normal'} fontSize={'14px'} color={'#475467'}>
+                  {description}
+                </Text>
+              </Field.Label>
             </Box>
             <Select.Root
               multiple={multiple}
@@ -99,7 +121,7 @@ export function RHFSelect<T extends FieldValues>({
                 if (multiple) {
                   field.onChange(event.value);
                 } else {
-                  const v = event.value[0] ?? "";
+                  const v = event.value[0] ?? '';
                   field.onChange(arrayValue ? [v] : v);
                 }
               }}
@@ -111,7 +133,7 @@ export function RHFSelect<T extends FieldValues>({
                   {isLoading ? (
                     <Text>Loading...</Text>
                   ) : (
-                    <Select.ValueText placeholder={placeholder} p={2} color="black" />
+                    <Select.ValueText placeholder={placeholder} p={2} color='black' />
                   )}
                 </Select.Trigger>
                 <Select.IndicatorGroup>
@@ -121,9 +143,15 @@ export function RHFSelect<T extends FieldValues>({
 
               <Portal>
                 <Select.Positioner>
-                  <Select.Content p={2} zIndex="9999" bg="white">
+                  <Select.Content p={2} zIndex='9999' bg='white'>
                     {collection.items.map((item: Option) => (
-                      <Select.Item item={item as any} key={item.value ?? item.label} p={1} mb={1} color="black">
+                      <Select.Item
+                        item={item as any}
+                        key={item.value ?? item.label}
+                        p={1}
+                        mb={1}
+                        color='black'
+                      >
                         {renderItem ? renderItem(item) : item.label}
                         <Select.ItemIndicator />
                       </Select.Item>
@@ -148,33 +176,43 @@ export function RHFInput<T extends FieldValues>({
   disabled,
   fieldProps,
   trimOnBlur,
-  type = "text",
+  type = 'text',
   inputProps,
-  height = "3rem",
+  height = '3rem',
+  width,
   readOnly,
   value,
-  description
-
+  description,
 }: InputProps<T>) {
   const { field, fieldState } = useController({ name, control });
   return (
-    <Field.Root orientation={'horizontal'} pb={'18px'} borderBottom={'1px solid #D0D5DD'} invalid={!!fieldState.error} {...fieldProps}>
-      <Box w={'380px'}>
-        <Field.Label m={2} pb={5} w={'full'} color="#344054" display={'flex'} alignItems={'flex-start'} flexDirection={'column'}>
+    <Field.Root orientation={'horizontal'} invalid={!!fieldState.error} {...fieldProps}>
+      <Box>
+        <Field.Label
+          m={2}
+          pb={5}
+          w={'full'}
+          color='#344054'
+          display={'flex'}
+          alignItems={'flex-start'}
+          flexDirection={'column'}
+        >
           <Text>{label}</Text>
-          <Text fontWeight={'normal'} w={'full'} fontSize={'14px'} color={'#475467'}>{description}</Text></Field.Label>
+          <Text fontWeight={'normal'} w={'full'} fontSize={'14px'} color={'#475467'}>
+            {description}
+          </Text>
+        </Field.Label>
       </Box>
       <Input
         {...inputProps}
         type={type}
         name={field.name}
         ref={field.ref}
-        ml={16}
         value={field.value ?? value}
         onChange={(e) => field.onChange(e.target.value)}
         onBlur={(e) => {
           if (trimOnBlur) {
-            const v = (e.target.value ?? "").trim();
+            const v = (e.target.value ?? '').trim();
             if (v !== field.value) field.onChange(v);
           }
           field.onBlur();
@@ -182,16 +220,16 @@ export function RHFInput<T extends FieldValues>({
         disabled={disabled}
         readOnly={readOnly}
         placeholder={placeholder}
-        color={readOnly ? '#475467' : "black"}
+        color={readOnly ? '#475467' : 'black'}
         p={3}
         h={height}
-        bg={readOnly ? "#EAECF0" : "white"}
-        border={"1px solid #D0D5DD"}
-        rounded={"8px"}
+        w={width}
+        bg={readOnly ? '#F9FAFB' : 'white'}
+        border={'1px solid #D0D5DD'}
+        rounded={'8px'}
         _active={{
-          border: "",
+          border: '',
         }}
-
       />
       {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
     </Field.Root>
@@ -199,6 +237,7 @@ export function RHFInput<T extends FieldValues>({
 }
 
 export function RHFTextarea<T extends FieldValues>({
+  value,
   name,
   control,
   label,
@@ -207,42 +246,54 @@ export function RHFTextarea<T extends FieldValues>({
   fieldProps,
   trimOnBlur,
   textareaProps,
-  minH = "100px",
+  minH = '100px',
+  width,
   description,
-  readonly
+  readOnly,
 }: TextareaProps<T>) {
   const { field, fieldState } = useController({ name, control });
   return (
-    <Field.Root orientation={'horizontal'} pb={'18px'} borderBottom={'1px solid #D0D5DD'} invalid={!!fieldState.error} {...fieldProps}>
-      <Box w={'380px'}>
-        <Field.Label m={2} pb={5} w={'fit'} color="#344054" display={'flex'} alignItems={'flex-start'} flexDirection={'column'}>
+    <Field.Root orientation={'horizontal'} invalid={!!fieldState.error} {...fieldProps}>
+      <Box>
+        <Field.Label
+          m={2}
+          pb={5}
+          w={'fit'}
+          color='#344054'
+          display={'flex'}
+          alignItems={'flex-start'}
+          flexDirection={'column'}
+        >
           <Text>{label}</Text>
-          <Text fontWeight={'normal'} fontSize={'14px'} color={'#475467'}>{description}</Text></Field.Label>
+          <Text fontWeight={'normal'} fontSize={'14px'} color={'#475467'}>
+            {description}
+          </Text>
+        </Field.Label>
       </Box>
       <Textarea
         {...textareaProps}
         name={field.name}
         ref={field.ref}
-        value={field.value ?? ""}
+        value={field.value ?? value}
         onChange={(e) => field.onChange(e.target.value)}
         onBlur={(e) => {
           if (trimOnBlur) {
-            const v = (e.target.value ?? "").trim();
+            const v = (e.target.value ?? '').trim();
             if (v !== field.value) field.onChange(v);
           }
           field.onBlur();
         }}
         disabled={disabled}
         placeholder={placeholder}
+        readOnly={readOnly}
         p={3}
-        mt={2}
-        ml={16}
-        color={readonly ? '#475467' : "black"}
-        bg={readonly ? "#EAECF0" : "white"}
-        border={"1px solid #D0D5DD"}
-        rounded={"8px"}
+        color={readOnly ? '#475467' : 'black'}
+        bg={readOnly ? '#F9FAFB' : 'white'}
+        border={'1px solid #D0D5DD'}
+        rounded={'8px'}
         minH={minH}
-        size="sm"
+        w={width}
+        size='sm'
       />
       {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
     </Field.Root>
@@ -257,30 +308,30 @@ export function RHFNumberInput<T extends FieldValues>({
   max,
   parseAsNumber = false,
   fieldProps,
-  height = "3rem",
-  width = "6rem",
+  height = '3rem',
+  width = '6rem',
   step = 1,
 }: NumberInputProps<T>) {
   const { field, fieldState } = useController({ name, control });
-  const stringValue = field.value === undefined || field.value === null ? "" : String(field.value);
+  const stringValue = field.value === undefined || field.value === null ? '' : String(field.value);
   return (
     <Field.Root invalid={!!fieldState.error} {...fieldProps}>
-      <Field.Label color="black">{label}</Field.Label>
+      <Field.Label color='black'>{label}</Field.Label>
       <NumberInput.Root
-        defaultValue="1"
+        defaultValue='1'
         min={min}
         max={max}
         step={step}
         value={stringValue}
         onValueChange={(e: any) => {
-          const v = typeof e === "string" ? e : e?.value ?? "";
-          field.onChange(parseAsNumber ? (v === "" ? "" : Number(v)) : v);
+          const v = typeof e === 'string' ? e : (e?.value ?? '');
+          field.onChange(parseAsNumber ? (v === '' ? '' : Number(v)) : v);
         }}
       >
         <NumberInput.Control />
         <NumberInput.Input
           ref={field.ref}
-          color="black"
+          color='black'
           p={2}
           h={height}
           w={width}

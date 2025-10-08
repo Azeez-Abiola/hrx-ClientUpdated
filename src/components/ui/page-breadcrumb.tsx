@@ -1,7 +1,7 @@
-import * as React from "react";
-import { Link as RouterLink } from "react-router-dom";
-import { Breadcrumb } from "@chakra-ui/react";
-import { RiHome6Line } from "react-icons/ri";
+import * as React from 'react';
+import { Link as RouterLink } from 'react-router-dom';
+import { Breadcrumb } from '@chakra-ui/react';
+import { RiHome6Line } from 'react-icons/ri';
 
 type Crumb = {
   label: React.ReactNode;
@@ -20,13 +20,11 @@ type AppBreadcrumbProps = {
 export const PageBreadcrumb: React.FC<AppBreadcrumbProps> = ({
   items,
   showHome = true,
-  homeHref = "/",
+  homeHref = '/',
   homeIcon = <RiHome6Line />,
   ...rootProps
 }) => {
-  const fullItems: Crumb[] = showHome
-    ? [{ label: homeIcon, href: homeHref }, ...items]
-    : items;
+  const fullItems: Crumb[] = showHome ? [{ label: homeIcon, href: homeHref }, ...items] : items;
 
   return (
     <Breadcrumb.Root {...rootProps}>
@@ -35,7 +33,7 @@ export const PageBreadcrumb: React.FC<AppBreadcrumbProps> = ({
           <React.Fragment key={idx}>
             <Breadcrumb.Item cursor='pointer'>
               {item.isCurrent ? (
-                <Breadcrumb.CurrentLink fontWeight="semibold" cursor='pointer'>
+                <Breadcrumb.CurrentLink fontWeight='semibold' cursor='pointer'>
                   {item.label}
                 </Breadcrumb.CurrentLink>
               ) : item.to ? (
@@ -43,7 +41,9 @@ export const PageBreadcrumb: React.FC<AppBreadcrumbProps> = ({
                   <RouterLink to={item.to}>{item.label}</RouterLink>
                 </Breadcrumb.Link>
               ) : item.href ? (
-                <Breadcrumb.Link href={item.href} cursor='pointer'>{item.label}</Breadcrumb.Link>
+                <Breadcrumb.Link href={item.href} cursor='pointer'>
+                  {item.label}
+                </Breadcrumb.Link>
               ) : (
                 <Breadcrumb.Link cursor='pointer'>{item.label}</Breadcrumb.Link>
               )}
@@ -53,5 +53,5 @@ export const PageBreadcrumb: React.FC<AppBreadcrumbProps> = ({
         ))}
       </Breadcrumb.List>
     </Breadcrumb.Root>
-  )
+  );
 };

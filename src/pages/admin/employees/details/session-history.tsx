@@ -1,9 +1,5 @@
 const SessionHistory = () => {
-  return (
-    <>
-    Session History
-    </>
-  )
+  return <>Session History</>;
 };
 
 export default SessionHistory;
