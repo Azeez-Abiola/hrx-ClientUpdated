@@ -1,24 +1,25 @@
-import { Navigate, Outlet, type RouteObject } from 'react-router';
-import Employees from '@/pages/admin/employees';
-import Performance from '@/pages/admin/performance';
-import Leave from '@/pages/admin/leave';
-import Exits from '@/pages/admin/exits';
-import Reports from '@/pages/admin/reports';
-import Login from '@/pages/auth/login';
-import ForgotPassword from '@/pages/auth/forgot-password';
-import AdminDashboard from '@/pages/admin/admin-dashboard';
-import Layout from '@/pages/layout';
-import JobApplications from '@/pages/admin/applications/job-applications';
-import NewApplications from '@/pages/admin/applications/job-applications/new-application';
-import { NotFound } from '@/pages/not-found';
-import Dashboard from '@/pages/admin/applications/dashboard';
-import { Interviews } from '@/pages/admin/applications/interviews';
-import Documents from '@/pages/admin/applications/documents';
-import CaseStudy from '@/pages/admin/applications/case-study';
-import Assessments from '@/pages/admin/applications/assessments';
-import Settings from '@/pages/admin/applications/settings';
-import EmployeeDetails from '@/pages/admin/employees/details';
-import { NewInterviews } from "@/pages/admin/applications/interviews/interviews"
+import { Navigate, Outlet, type RouteObject } from "react-router"
+import Employees from "@/pages/admin/employees"
+import Performance from "@/pages/admin/performance"
+import Leave from "@/pages/admin/leave"
+import Exits from "@/pages/admin/exits"
+import Reports from "@/pages/admin/reports"
+import Login from "@/pages/auth/login"
+import ForgotPassword from "@/pages/auth/forgot-password"
+import AdminDashboard from "@/pages/admin/admin-dashboard"
+import Layout from "@/pages/layout"
+import JobApplications from "@/pages/admin/applications/job-applications"
+import NewApplications from "@/pages/admin/applications/job-applications/new-application"
+import { NotFound } from "@/pages/not-found"
+import Dashboard from "@/pages/admin/applications/dashboard"
+import Documents from "@/pages/admin/applications/documents"
+import CaseStudy from "@/pages/admin/applications/case-study"
+import Assessments from "@/pages/admin/applications/assessments"
+import Settings from "@/pages/admin/applications/settings"
+import { NewInterviews } from "@/pages/admin/applications/interviews/new-interviews"
+import { Interviews } from "@/pages/admin/applications/interviews"
+import { CompletedInterviews } from "@/pages/admin/applications/interviews/completed-interviews"
+import EmployeeDetails from "@/pages/admin/employees/details"
 
 const routes: RouteObject[] = [
   {
@@ -44,6 +45,7 @@ const routes: RouteObject[] = [
                   [
                     { index: true, element: <Interviews /> },
                     { path: "new", element: <NewInterviews /> },
+                    { path: 'completed', element: <CompletedInterviews /> }
                   ]
               },
               { path: 'documents', element: <Documents /> },

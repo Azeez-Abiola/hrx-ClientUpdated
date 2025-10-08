@@ -16,7 +16,7 @@ export const Interviews = () => {
     <Flex justifyContent={'space-between'} mb={8} alignContent={'center'} borderBottom={'1px solid #EAECF0'} py={'1rem'}>
       <PageTitle title="Interviews" />
       <HStack>
-        <Button variant="ghost" icon={<FiCheckCircle />} >
+        <Button onClick={() => navigate('/admin/applications/interviews/completed')} variant="ghost" icon={<FiCheckCircle />} >
           Completed Interviews
         </Button>
         <Button variant="primary" onClick={() => navigate('/admin/applications/interviews/new')} icon={<BsPlus color="white" size={'20px'} />} children='Add Interview Event' />
