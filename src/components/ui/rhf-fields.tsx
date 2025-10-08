@@ -13,6 +13,7 @@ type BaseProps<T extends FieldValues> = {
   description?: string;
   readOnly?: boolean;
   width?: string | number;
+  orientation?: "horizontal" | "vertical";
 };
 
 type Option = { label: string; value: string } & Record<string, any>;
@@ -74,6 +75,9 @@ export function RHFSelect<T extends FieldValues>({
   fieldProps,
   errorTextFallback,
   description,
+  readOnly,
+  width,
+  orientation = 'horizontal'
 }: RHFSelectProps<T>) {
   return (
     <Controller
@@ -89,33 +93,37 @@ export function RHFSelect<T extends FieldValues>({
             : [field.value ?? ''];
 
         return (
-          <Field.Root orientation={'horizontal'} invalid={!!fieldState.error} {...fieldProps}>
-            <Box w={'380px'}>
-              <Field.Label
-                m={2}
-                pb={5}
-                w={'fit'}
-                color='#344054'
-                display={'flex'}
-                alignItems={'flex-start'}
-                flexDirection={'column'}
-              >
-                <Text>{label}</Text>
-                <Text fontWeight={'normal'} fontSize={'14px'} color={'#475467'}>
-                  {description}
-                </Text>
-              </Field.Label>
-            </Box>
+          <Field.Root orientation={orientation} invalid={!!fieldState.error} {...fieldProps}>
+            {(label && description) && (
+              <Box>
+                <Field.Label
+                  m={2}
+                  pb={5}
+                  w={'fit'}
+                  color='#344054'
+                  display={'flex'}
+                  alignItems={'flex-start'}
+                  flexDirection={'column'}
+                >
+                  <Text>{label}</Text>
+                  <Text fontWeight={'normal'} fontSize={'14px'} color={'#475467'}>
+                    {description}
+                  </Text>
+                </Field.Label>
+              </Box>
+            )}
             <Select.Root
               multiple={multiple}
               collection={collection}
               name={field.name}
-              ml={16}
               value={valueForSelect}
               border={'1px solid #D0D5DD'}
               rounded={'md'}
+              width={width}
               disabled={disabled}
-              w={'100%'}
+              readOnly={readOnly}
+              color={readOnly ? '#475467' : 'black'}
+              bg={readOnly ? '#F9FAFB' : 'white'}
               onInteractOutside={() => field.onBlur()}
               onValueChange={(event) => {
                 if (multiple) {
@@ -127,7 +135,6 @@ export function RHFSelect<T extends FieldValues>({
               }}
             >
               {multiple && <Select.HiddenSelect />}
-
               <Select.Control>
                 <Select.Trigger h={triggerHeight}>
                   {isLoading ? (
@@ -183,14 +190,13 @@ export function RHFInput<T extends FieldValues>({
   readOnly,
   value,
   description,
+  orientation = 'horizontal'
 }: InputProps<T>) {
   const { field, fieldState } = useController({ name, control });
   return (
-    <Field.Root orientation={'horizontal'} invalid={!!fieldState.error} {...fieldProps}>
+    <Field.Root orientation={orientation} invalid={!!fieldState.error} {...fieldProps}>
       <Box>
         <Field.Label
-          m={2}
-          pb={5}
           w={'full'}
           color='#344054'
           display={'flex'}
@@ -218,13 +224,13 @@ export function RHFInput<T extends FieldValues>({
           field.onBlur();
         }}
         disabled={disabled}
-        readOnly={readOnly}
         placeholder={placeholder}
+        readOnly={readOnly}
         color={readOnly ? '#475467' : 'black'}
+        bg={readOnly ? '#F9FAFB' : 'white'}
         p={3}
         h={height}
         w={width}
-        bg={readOnly ? '#F9FAFB' : 'white'}
         border={'1px solid #D0D5DD'}
         rounded={'8px'}
         fontSize={"14px"}
@@ -251,10 +257,11 @@ export function RHFTextarea<T extends FieldValues>({
   width,
   description,
   readOnly,
+  orientation = 'horizontal'
 }: TextareaProps<T>) {
   const { field, fieldState } = useController({ name, control });
   return (
-    <Field.Root orientation={'horizontal'} invalid={!!fieldState.error} {...fieldProps}>
+    <Field.Root orientation={orientation} invalid={!!fieldState.error} {...fieldProps}>
       <Box>
         <Field.Label
           m={2}
