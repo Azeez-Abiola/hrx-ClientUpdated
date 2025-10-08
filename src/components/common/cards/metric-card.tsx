@@ -1,6 +1,6 @@
 import { Badge, Box, Flex, HStack, Image, Stack, Text } from '@chakra-ui/react';
 import { Button, MoreButton } from '@/components/ui/button';
-import { UserAvatars } from '@/components/user-avatars';
+import { UserAvatars } from '@/components/collection/user-avatars';
 
 interface CardProps {
   icon: string;

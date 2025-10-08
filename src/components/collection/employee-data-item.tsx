@@ -8,6 +8,7 @@ interface BioDataItemProps {
   label: string;
   value: string | string[];
   textarea?: boolean;
+  select?: boolean;
 }
 
 const SocialProfiles = ({ links }: { links: string[] }) => {
@@ -33,6 +34,7 @@ const SocialProfiles = ({ links }: { links: string[] }) => {
 
 export const EmployeeDataItem = ({ label, value, textarea }: BioDataItemProps) => {
   const { control } = useForm();
+
   const isSocial = label === 'Social profiles' && Array.isArray(value);
 
   return (
