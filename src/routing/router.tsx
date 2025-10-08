@@ -22,12 +22,12 @@ import EmployeeDetails from "@/pages/admin/employees/details"
 
 const routes: RouteObject[] = [
   {
-    path: "/",
+    path: '/',
     element: <Layout />,
     children: [
-      { index: true, element: <Navigate to="/auth/login" replace /> },
+      { index: true, element: <Navigate to='/auth/login' replace /> },
       {
-        path: "admin",
+        path: 'admin',
         children: [
           { path: "dashboard", element: <AdminDashboard /> },
           {
@@ -58,31 +58,31 @@ const routes: RouteObject[] = [
             ]
 
           },
-          { path: "performance", element: <Performance /> },
-          { path: "leave", element: <Leave /> },
-          { path: "exits", element: <Exits /> },
-          { path: "reports", element: <Reports /> },
+          { path: 'performance', element: <Performance /> },
+          { path: 'leave', element: <Leave /> },
+          { path: 'exits', element: <Exits /> },
+          { path: 'reports', element: <Reports /> },
         ],
       },
-      { path: "*", element: <NotFound /> },
+      { path: '*', element: <NotFound /> },
     ],
   },
   {
-    path: "/auth",
+    path: '/auth',
     element: <Outlet />,
     children: [
-      { index: true, element: <Navigate to="/auth/login" replace /> },
+      { index: true, element: <Navigate to='/auth/login' replace /> },
       {
-        path: "login",
+        path: 'login',
         element: <Login />,
       },
       {
-        path: "forgot-password",
+        path: 'forgot-password',
         element: <ForgotPassword />,
       },
-    ]
+    ],
   },
-  { path: "*", element: <NotFound /> },
-]
+  { path: '*', element: <NotFound /> },
+];
 
 export default routes;

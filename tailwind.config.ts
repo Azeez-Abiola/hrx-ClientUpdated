@@ -1,14 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {},
     fontFamily: {
-      'dm-sans': '"Sen", sans-serif'
-    }
+      'dm-sans': '"Sen", sans-serif',
+    },
   },
   plugins: [],
-}
+};

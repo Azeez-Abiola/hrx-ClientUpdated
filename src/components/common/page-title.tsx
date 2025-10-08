@@ -1,7 +1,8 @@
-import { Heading, Stack, Text } from "@chakra-ui/react";
+import { Heading, Stack, Text } from '@chakra-ui/react';
 
 interface PageTitleProps {
   title: string;
+  titleColor?: string;
   subText?: string;
   fontSize?: string | number;
   fontWeight?: string | number;
@@ -11,19 +12,20 @@ interface PageTitleProps {
 
 export const PageTitle = ({
   title,
+  titleColor = '#101828',
   subText,
-  fontSize = "30px",
-  fontWeight = "bold",
-  subTextColor = "gray.500",
+  fontSize = '30px',
+  fontWeight = 'bold',
+  subTextColor = 'gray.500',
   spacing = 1,
 }: PageTitleProps) => {
   return (
-    <Stack color={'black'} gap={spacing}>
-      <Heading fontSize={fontSize} fontWeight={fontWeight}>
+    <Stack gap={spacing}>
+      <Heading fontSize={fontSize} fontWeight={fontWeight} color={titleColor}>
         {title}
       </Heading>
       {subText && (
-        <Text fontSize="sm" color={subTextColor}>
+        <Text fontSize='sm' color={subTextColor}>
           {subText}
         </Text>
       )}

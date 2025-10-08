@@ -1,9 +1,5 @@
 const Reports = () => {
-  return (
-    <>
-      reports
-    </>
-  )
-}
+  return <>reports</>;
+};
 
 export default Reports;

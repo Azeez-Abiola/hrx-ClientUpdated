@@ -1,9 +1,5 @@
 const RequestDetails = () => {
-  return (
-    <>
-    Details
-    </>
-  )
-}
+  return <>Details</>;
+};
 
-export default RequestDetails
+export default RequestDetails;

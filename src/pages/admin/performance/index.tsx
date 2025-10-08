@@ -1,9 +1,5 @@
 const Performance = () => {
-  return (
-    <>
-     performance
-    </>
-  )
-}
+  return <>performance</>;
+};
 
 export default Performance;

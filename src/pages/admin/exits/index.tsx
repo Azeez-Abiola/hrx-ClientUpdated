@@ -1,9 +1,5 @@
 const Exits = () => {
-  return (
-    <>
-    exits
-    </>
-  )
-}
+  return <>exits</>;
+};
 
 export default Exits;

@@ -1,9 +1,5 @@
 const Leave = () => {
-  return (
-    <>
-    leave
-    </>
-  )
-}
+  return <>leave</>;
+};
 
 export default Leave;

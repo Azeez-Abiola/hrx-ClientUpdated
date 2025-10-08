@@ -1,11 +1,11 @@
-import { PageTitle } from "@/components/common/page-title"
+import { PageTitle } from '@/components/common/page-title';
 
 const Assessments = () => {
   return (
     <>
-        <PageTitle title="Assessments" />
+      <PageTitle title='Assessments' />
     </>
-  )
+  );
 };
 
 export default Assessments;

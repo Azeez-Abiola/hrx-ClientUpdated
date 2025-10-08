@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { Tabs } from "@chakra-ui/react";
+import type { ReactNode } from 'react';
+import { Tabs } from '@chakra-ui/react';
 
 interface AnimatedTabContentProps {
   value?: string;
@@ -9,17 +9,18 @@ interface AnimatedTabContentProps {
 export const AnimatedTabContent = ({ value, children }: AnimatedTabContentProps) => {
   return (
     <Tabs.Content
-      value={value ?? ""}
+      value={value ?? ''}
       _open={{
-        animationName: "fade-in",
-        animationDuration: "1300ms",
-        animationTimingFunction: "ease-out",
+        animationName: 'fade-in',
+        animationDuration: '1300ms',
+        animationTimingFunction: 'ease-out',
       }}
       px={6}
       py={6}
-      maxW="1440px" margin="auto"
+      maxW='1440px'
+      margin='auto'
     >
       {children}
     </Tabs.Content>
-  )
+  );
 };
