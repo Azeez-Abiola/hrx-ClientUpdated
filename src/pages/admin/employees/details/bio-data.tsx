@@ -1,22 +1,25 @@
-import { BioDataItem } from '@/components/collection/biodata-item';
+import { useNavigate } from 'react-router-dom';
+import { EmployeeDataItem } from '@/components/collection/employee-data-item';
 import { PageTitle } from '@/components/common/page-title';
 import { Button } from '@/components/ui/button';
-import { Box, Flex, HStack, Stack } from '@chakra-ui/react';
+import { Flex, HStack, Stack } from '@chakra-ui/react';
 
 const BioData = () => {
+  const navigate = useNavigate();
+
   return (
-    <Box className='max-w-[936px] m-auto'>
-      <Flex justify='space-between' align='center'>
+    <>
+      <Flex justify='space-between' align='center' className='mb-5'>
         <PageTitle title='Bio Data' subText='Employee Company Data' fontSize='18px' />
         <HStack gap={3}>
-          <Button variant='outline'>Cancel</Button>
+          <Button variant='outline' onClick={() => navigate(-1)}>Cancel</Button>
           <Button>Edit Details</Button>
         </HStack>
       </Flex>
 
       <Stack>
         {bioData.map((data, index) => (
-          <BioDataItem
+          <EmployeeDataItem
             key={index}
             label={data.label}
             value={data.value}
@@ -24,18 +27,18 @@ const BioData = () => {
           />
         ))}
       </Stack>
-    </Box>
+    </>
   );
 };
 
 const bioData = [
   {
     label: 'Surname',
-    value: 'Famakinde',
+    value: 'Kareem',
   },
   {
     label: 'Other names',
-    value: 'Taiwo',
+    value: 'Adetula',
   },
   {
     label: 'Home address',

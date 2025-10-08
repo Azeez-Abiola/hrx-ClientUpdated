@@ -2,6 +2,7 @@ import { useForm } from 'react-hook-form';
 import { Box, HStack, Stack, Text, InputGroup } from '@chakra-ui/react';
 import { RHFInput, RHFTextarea } from '../ui/rhf-fields';
 import { FiCopy } from 'react-icons/fi';
+import { Divider } from '../ui/divider';
 
 interface BioDataItemProps {
   label: string;
@@ -30,14 +31,14 @@ const SocialProfiles = ({ links }: { links: string[] }) => {
   );
 };
 
-export const BioDataItem = ({ label, value, textarea }: BioDataItemProps) => {
+export const EmployeeDataItem = ({ label, value, textarea }: BioDataItemProps) => {
   const { control } = useForm();
   const isSocial = label === 'Social profiles' && Array.isArray(value);
 
   return (
     <Box>
-      <div className='border-t border-color[#EAECF0] my-5' />
-      <HStack justify='space-between'>
+      <Divider />
+      <HStack justify='space-between' py={5}>
         <Text className='text-dark font-medium text-sm'>{label}</Text>
         {isSocial ? (
           <SocialProfiles links={value as string[]} />
