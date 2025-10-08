@@ -1,55 +1,138 @@
+import { Link } from 'react-router-dom';
 import { Badge, Box, Flex, HStack, Image, Stack, Text } from '@chakra-ui/react';
 import { Button, MoreButton } from '@/components/ui/button';
 import { UserAvatars } from '@/components/collection/user-avatars';
-
+import graph from '/icons/graph.svg';
+import { LuArrowRight } from 'react-icons/lu';
+import greenArrow from "/icons/arrow-green.svg";
+import { cn } from '@/utils/lib';
 interface CardProps {
-  icon: string;
-  title: string;
-  number: number | string;
+  icon?: string;
+  title?: string;
+  isTitleBold?: boolean;
+  subText?: string;
+  number?: number | string;
+  unitLabel?: string;
   users?: string[];
   button?: boolean;
+  buttonText?: string;
   badge?: boolean;
   menu?: boolean;
+  link?: boolean;
+  linkText?: string;
+  trend?: boolean;
+  trendChange?: string;
+  trendText?: string
+  graph?: boolean
+  date?: string;
+  width?: string | number
 }
 
 interface MetricCardProps {
   cardData: CardProps[];
+  defaultWidth?: string | number;
 }
 
-const MetricCard = ({ cardData }: MetricCardProps) => {
+const TrendRow = ({ change, text }: { change?: string; text?: string }) => (
+  <HStack gap={1}>
+    <span className="flex items-center text-[#067647] gap-1">
+      <img src={greenArrow} alt="green arrow" />
+      {change}
+    </span>
+    <span className="text-[#475467]">{text}</span>
+  </HStack>
+);
+
+const Title = ({ text, bold = false }: { text?: string; bold?: boolean }) => (
+  <Text fontSize='sm' fontWeight={bold ? 'bold' : 'medium'} color='gray.600'>
+    {text}
+  </Text>
+);
+
+const SubText = ({ text }: { text?: string }) => (
+  <Text fontSize='sm' fontWeight='medium' color='#808080' className='absolute bottom-8'>
+    {text}
+  </Text>
+)
+
+const MetricCard = ({ cardData, defaultWidth = 'full' }: MetricCardProps) => {
   return (
-    <Flex w={'full'} gap={4} justify='center'>
+    <Flex w='full' gap={4} justify='start' wrap='wrap'>
       {cardData.map((card, index) => {
+        const showTrendUnderNumber = !!card.trend && !!card.graph;
+        const { isTitleBold = false } = card;
+
         return (
           <Box
             key={index}
-            w='311px'
+            minW='311px'
+            maxW='400px'
+            w={card.width ?? defaultWidth}
             bg='white'
             boxShadow='xs'
             borderRadius='12px'
+            borderColor='#EAECF0'
             p='24px'
             position='relative'
           >
             <Stack gap={4}>
               <HStack justify='space-between' align='center'>
-                <Image src={card.icon} boxSize='48px' />
+                {card.icon ? <Image src={card.icon} boxSize='48px' /> : <Title text={card.title} bold={isTitleBold} />}
                 {card.menu && <MoreButton bg='transparent' />}
               </HStack>
 
-              <Text fontSize='sm' fontWeight='medium' color='gray.600'>
-                {card.title}
-              </Text>
+              {card.icon && <Title text={card.title} bold={isTitleBold} />}
 
-              <HStack align='center' justify={card.button ? 'space-between' : 'start'} gap={4}>
-                <Text fontSize='4xl' fontWeight='bold' color='black'>
-                  {card.number}
-                </Text>
+              <HStack align='center' justify={(card.button || card.link || card.trend) ? 'space-between' : 'start'} gap={4}>
+                <Stack gap={0}>
+                  <div className='flex items-end gap-2'>
+                    {card.number && (
+                      <Text fontSize='36px' fontWeight='bold' color='black'>
+                        {card.number}
+                      </Text>
+                    )}
+                    {card.unitLabel && (
+                      <Text fontSize='22px' fontWeight='semibold' color='black' pb={1.5}>
+                        {card.unitLabel}
+                      </Text>
+                    )}
+                  </div>
+
+                  {showTrendUnderNumber && (
+                    <TrendRow change={card.trendChange} text={card.trendText} />
+                  )}
+                </Stack>
+
+                {card.trend && !card.graph && (
+                  <TrendRow change={card.trendChange} text={card.trendText} />
+                )}
+
+                {card.link && (
+                  <Link to='/' className='flex items-center gap-1 text-[#475467]'>
+                    {card.linkText} <LuArrowRight />
+                  </Link>
+                )}
 
                 {card.users && <UserAvatars users={card.users} />}
 
-                {card.button && <Button variant='outline'>Create New</Button>}
+                {card.button && (
+                  <div className={cn(card.date && 'absolute right-6 top-8')}>
+                    <Button variant='outline'>
+                      {card.buttonText}
+                    </Button>
+                  </div>
+                )}
 
                 {card.badge && <Badge />}
+
+                {card.graph && <img src={graph} alt='graph' />}
+              </HStack>
+
+              <HStack justify='space-between'>
+                <SubText text={card.subText} />
+                {card.date && (
+                  <Text className='font-bold text-lg absolute right-6 bottom-8'>{card.date}</Text>
+                )}
               </HStack>
             </Stack>
           </Box>

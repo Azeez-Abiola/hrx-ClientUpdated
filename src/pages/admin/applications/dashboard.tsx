@@ -57,7 +57,6 @@ const cardData = [
     icon: '/icons/document.svg',
     title: 'Policies & Document',
     number: 12,
-    button: true,
   },
 ];
 

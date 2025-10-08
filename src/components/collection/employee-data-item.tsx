@@ -45,25 +45,21 @@ export const EmployeeDataItem = ({ label, value, textarea }: BioDataItemProps) =
         {isSocial ? (
           <SocialProfiles links={value as string[]} />
         ) : textarea ? (
-          <div>
-            <RHFTextarea
-              readOnly
-              value={value as string}
-              name={label}
-              control={control!}
-              width='500px'
-            />
-          </div>
+          <RHFTextarea
+            readOnly
+            value={value as string}
+            name={label}
+            control={control!}
+            width='500px'
+          />
         ) : (
-          <div>
-            <RHFInput
-              readOnly
-              value={value as string}
-              name={label}
-              control={control!}
-              width='500px'
-            />
-          </div>
+          <RHFInput
+            readOnly
+            value={value as string}
+            name={label}
+            control={control!}
+            width='500px'
+          />
         )}
       </HStack>
     </Box>

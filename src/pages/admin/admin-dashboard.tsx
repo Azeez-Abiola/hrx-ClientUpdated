@@ -109,6 +109,7 @@ const cardData = [
     title: 'Policies & Document',
     number: 12,
     button: true,
+    buttonText: 'Create New'
   },
 ];
 
