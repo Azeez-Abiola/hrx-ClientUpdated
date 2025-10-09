@@ -18,6 +18,8 @@ const Dashboard = () => {
       <MetricCard cardData={cardData} />
 
       <HiringRequestsTable />
+
+
     </Stack>
   );
 };

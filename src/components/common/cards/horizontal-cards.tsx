@@ -2,6 +2,7 @@ import { Box, Center, Flex, Grid, HStack, Image, Stack, Text } from "@chakra-ui/
 import { MoreButton, RightButton } from "@/components/ui/button"
 import { LuCalendar, LuMapPin } from "react-icons/lu"
 
+
 interface CardProps {
   title: string
   description?: string
@@ -14,9 +15,10 @@ interface CardProps {
 interface HorizontalCardsProps {
   cardData: CardProps[]
   verticalCard?: boolean
+  onClick?: () => void
 }
 
-export const HorizontalCards = ({ cardData, verticalCard }: HorizontalCardsProps) => {
+export const HorizontalCards = ({ cardData, verticalCard, onClick }: HorizontalCardsProps) => {
   const interviewTypes = ['Virtual', 'Physical']
   return (
     <Stack color={'black'} w={'100%'}>
@@ -84,7 +86,7 @@ export const HorizontalCards = ({ cardData, verticalCard }: HorizontalCardsProps
                   )}
                 </Flex>
                 {!verticalCard && <MoreButton h='40px' />}
-                <RightButton /></HStack>
+                <RightButton onClick={() => onClick && onClick()} /></HStack>
             </Flex>
           )
         })}</Grid>

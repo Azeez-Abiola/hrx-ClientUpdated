@@ -93,25 +93,24 @@ export function RHFSelect<T extends FieldValues>({
             : [field.value ?? ''];
 
         return (
-          <Field.Root orientation={orientation} invalid={!!fieldState.error} {...fieldProps}>
-            {(label && description) && (
-              <Box>
-                <Field.Label
-                  m={2}
-                  pb={5}
-                  w={'fit'}
-                  color='#344054'
-                  display={'flex'}
-                  alignItems={'flex-start'}
-                  flexDirection={'column'}
-                >
-                  <Text>{label}</Text>
-                  <Text fontWeight={'normal'} fontSize={'14px'} color={'#475467'}>
-                    {description}
-                  </Text>
-                </Field.Label>
-              </Box>
-            )}
+          <Field.Root orientation={orientation} justifyContent={'start'} invalid={!!fieldState.error} {...fieldProps}>
+
+            <Box>
+              <Field.Label
+                m={2}
+                pb={0}
+                w={'fit'}
+                color='#344054'
+                display={'flex'}
+                alignItems={'flex-start'}
+                flexDirection={'column'}
+              >
+                <Text>{label}</Text>
+                <Text fontWeight={'normal'} w={orientation === 'horizontal' ? '15vw' : 'full'} fontSize={'14px'} color={'#475467'}>
+                  {description}
+                </Text>
+              </Field.Label>
+            </Box>
             <Select.Root
               multiple={multiple}
               collection={collection}
@@ -140,7 +139,7 @@ export function RHFSelect<T extends FieldValues>({
                   {isLoading ? (
                     <Text>Loading...</Text>
                   ) : (
-                    <Select.ValueText placeholder={placeholder} p={2} color='black' />
+                    <Select.ValueText placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828' />
                   )}
                 </Select.Trigger>
                 <Select.IndicatorGroup>
@@ -194,17 +193,18 @@ export function RHFInput<T extends FieldValues>({
 }: InputProps<T>) {
   const { field, fieldState } = useController({ name, control });
   return (
-    <Field.Root orientation={orientation} invalid={!!fieldState.error} {...fieldProps}>
+    <Field.Root orientation={orientation} justifyContent={'start'} invalid={!!fieldState.error} {...fieldProps}>
       <Box>
         <Field.Label
-          w={'full'}
+          m={2}
+          w={'fit'}
           color='#344054'
           display={'flex'}
           alignItems={'flex-start'}
           flexDirection={'column'}
         >
           <Text>{label}</Text>
-          <Text fontWeight={'normal'} w={'full'} fontSize={'14px'} color={'#475467'}>
+          <Text fontWeight={'normal'} w={orientation === 'horizontal' ? '15vw' : 'full'} fontSize={'14px'} color={'#475467'}>
             {description}
           </Text>
         </Field.Label>
@@ -273,7 +273,7 @@ export function RHFTextarea<T extends FieldValues>({
           flexDirection={'column'}
         >
           <Text>{label}</Text>
-          <Text fontWeight={'normal'} fontSize={'14px'} color={'#475467'}>
+          <Text fontWeight={'normal'} w={orientation === 'horizontal' ? '15vw' : 'full'} fontSize={'14px'} color={'#475467'}>
             {description}
           </Text>
         </Field.Label>

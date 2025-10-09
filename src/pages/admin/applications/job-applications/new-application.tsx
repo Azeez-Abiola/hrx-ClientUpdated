@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import type { ApplicationFormData } from '@/schemas/index';
 import { RHFInput, RHFSelect, RHFTextarea } from '@/components/ui/rhf-fields';
 import { PageBreadcrumb } from '@/components/ui/page-breadcrumb';
+import { Divider } from '@/components/ui/divider';
 
 const NewApplications = () => {
   const { control } = useForm<ApplicationFormData>({
@@ -31,21 +32,29 @@ const NewApplications = () => {
         <PageTitle title='New Applications' />
         <HStack>
           <Button variant='ghost' disabled children='Save to drafts' />
-          <Button variant='ghost' children='Cancel' />
+          <Button variant='ghost' children='Cancel' onClick={() => window.history.back()} />
           <Button variant='primary' children='Submit' />
         </HStack>
       </Flex>
       <form >
-        <RHFSelect name="jobTitle" control={control} collection={jobRequest} placeholder="Select" label="Job Title" description="Select from the requirement requests" />
-        <RHFInput name="department" control={control} label="Department" value={jobRequest.items[0].department} />
-        <RHFTextarea name="jobDescription" control={control} label="Description" placeholder="Select" description="A quick description of the job role." />
-        <RHFInput name="experienceLevel" control={control} label="Experience Level" placeholder="Select" />
-        <RHFInput name="qualification" control={control} label="Qualification of applicant" placeholder="Select" />
-        <RHFInput name="location" control={control} label="Location" placeholder="Select" />
-        <RHFSelect name="gender" collection={gender} control={control} label="Gender" placeholder="Select" />
-        <RHFInput name="vacancies" control={control} label="Vacancies" placeholder="Select" />
-        <RHFInput name="status" control={control} label="Status" placeholder="Select" />
-
+        <RHFSelect name="jobTitle" control={control} width={'90%'} collection={jobRequest} placeholder="Select" label="Job Title" description="Select from the requirement requests" />
+        <Divider />
+        <RHFInput name="department" control={control} width={'90%'} label="Department" value={jobRequest.items[0].department} />
+        <Divider />
+        <RHFTextarea name="jobDescription" control={control} width={'90%'} label="Description" placeholder="Select" description="A quick description of the job role." />
+        <Divider />
+        <RHFInput name="experienceLevel" control={control} width={'90%'} label="Experience Level" placeholder="Select" />
+        <Divider />
+        <RHFInput name="qualification" control={control} width={'90%'} label="Qualification of applicant" placeholder="Select" />
+        <Divider />
+        <RHFInput name="location" control={control} width={'90%'} label="Location" placeholder="Select" />
+        <Divider />
+        <RHFSelect name="gender" control={control} width={'90%'} collection={genderOptions} placeholder='Select' label='Gender' />
+        <Divider />
+        <RHFInput name="vacancies" control={control} width={'90%'} label="Vacancies" placeholder="Select" />
+        <Divider />
+        <RHFInput name="status" control={control} width={'90%'} label="Status" placeholder="Select" />
+        <Divider />
       </form>
       <HStack className=" place-self-end  py-4">
         <Button variant="ghost" disabled children='Cancel' />
@@ -87,7 +96,7 @@ const jobRequest = createListCollection({
   ],
 });
 
-const gender = createListCollection({
+const genderOptions = createListCollection({
   items: [
     { label: 'Male', value: 'Male' },
     { label: 'Female', value: 'Female' },

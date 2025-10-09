@@ -35,14 +35,14 @@ const JobApplications = () => {
           <Button variant="ghost" icon={<FiDownloadCloud />}>
             Download CSV
           </Button>
-          <Button onClick={() => navigate('/admin/new-application')} icon={<FaPlus />}>
+          <Button onClick={() => navigate('/admin/applications/new')} icon={<FaPlus />}>
             Create Application
           </Button>
           <MoreButton />
         </HStack>
       </Flex>
 
-      <HorizontalCards cardData={roleData} verticalCard={verticalCard} />
+      <HorizontalCards cardData={roleData} verticalCard={verticalCard} onClick={() => navigate('/admin/applications/jobs/openings')} />
     </Box>
   )
 }

@@ -6,6 +6,7 @@ import { AnimatedTabContent } from '@/components/common/animated-tab-content';
 import AllApplicantsTable from './all-applicants';
 import { JobDetails } from './job-details';
 import { BsHouse } from 'react-icons/bs';
+import { PageBreadcrumb } from '@/components/ui/page-breadcrumb';
 
 const JobOpening = () => {
   const [activeTab, setActiveTab] = useState('job-details');
@@ -17,25 +18,11 @@ const JobOpening = () => {
       unmountOnExit
       variant='line'
     >
-      <Breadcrumb.Root my={4}>
-        <Breadcrumb.List>
-          <Breadcrumb.Item>
-            <Breadcrumb.Link>
-              <BsHouse />
-            </Breadcrumb.Link>
-          </Breadcrumb.Item>
-          <Breadcrumb.Separator />
-          <Breadcrumb.Item>
-            <Breadcrumb.Link>Job Applications</Breadcrumb.Link>
-          </Breadcrumb.Item>
-          <Breadcrumb.Separator />
-          <Breadcrumb.Item>
-            <Breadcrumb.CurrentLink fontWeight={'semibold'}>
-              Maintainance Supervisor (Electrical)
-            </Breadcrumb.CurrentLink>
-          </Breadcrumb.Item>
-        </Breadcrumb.List>
-      </Breadcrumb.Root>
+
+      <PageBreadcrumb my={4} items={[
+        { label: 'Job Applications', to: '/admin/applications/job-applications' },
+        { label: 'Maintainance Supervisor (Electrical)', isCurrent: true }
+      ]} />
       <PageTitle title='Maintainance Supervisor' />
       <Tabs.List
         className='flex justify-between p-2 mt-4'

@@ -20,6 +20,7 @@ import { NewInterviews } from "@/pages/admin/applications/interviews/new-intervi
 import { Interviews } from "@/pages/admin/applications/interviews"
 import { CompletedInterviews } from "@/pages/admin/applications/interviews/completed-interviews"
 import EmployeeDetails from "@/pages/admin/employees/details"
+import JobOpening from "@/pages/admin/applications/job-applications/job-opening"
 
 const routes: RouteObject[] = [
   {
@@ -31,14 +32,17 @@ const routes: RouteObject[] = [
         path: 'admin',
         children: [
           { path: "dashboard", element: <AdminDashboard /> },
-          { path: "dashboard", element: <AdminDashboard /> },
           {
-            path: "applications",
             path: "applications",
             children: [
               { index: true, element: <Dashboard /> },
               { path: 'new', element: <NewApplications /> },
-              { path: 'jobs', element: <JobApplications /> },
+              {
+                path: 'jobs', children: [
+                  { index: true, element: <JobApplications /> },
+                  { path: 'openings', element: <JobOpening /> }
+                ]
+              },
               {
                 path: 'interviews',
                 children:

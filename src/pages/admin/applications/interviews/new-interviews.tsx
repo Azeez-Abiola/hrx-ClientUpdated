@@ -1,11 +1,12 @@
 import { PageTitle } from "@/components/common/page-title"
 import { Button } from "@/components/ui/button"
 import { RHFInput, RHFSelect } from "@/components/ui/rhf-fields"
-import { InterviewsFormData, NewInterviewsSchema } from "@/schemas"
-import { Breadcrumb, createListCollection, Flex, HStack } from "@chakra-ui/react"
+import { InterviewsFormData } from "@/schemas"
+import { createListCollection, Flex, HStack } from "@chakra-ui/react"
 import { useForm } from "react-hook-form"
-import { BsHouse } from "react-icons/bs"
 import { roleData } from "@/utils/data"
+import { PageBreadcrumb } from "@/components/ui/page-breadcrumb"
+import { Divider } from "@/components/ui/divider"
 
 export const NewInterviews = () => {
     const { control } = useForm<InterviewsFormData>({
@@ -13,27 +14,25 @@ export const NewInterviews = () => {
     })
     return (
         <>
-            <Breadcrumb.Root my={4}>
-                <Breadcrumb.List>
-                    <Breadcrumb.Item><Breadcrumb.Link mx={1}><BsHouse /></Breadcrumb.Link></Breadcrumb.Item>
-                    <Breadcrumb.Separator />
-                    <Breadcrumb.Item><Breadcrumb.Link mx={1}>Interviews</Breadcrumb.Link></Breadcrumb.Item>
-                    <Breadcrumb.Separator />
-                    <Breadcrumb.Item><Breadcrumb.CurrentLink mx={1} fontWeight={"semibold"}>New Interviews</Breadcrumb.CurrentLink></Breadcrumb.Item>
-                </Breadcrumb.List>
-            </Breadcrumb.Root>
+            <PageBreadcrumb my={4} items={[
+                { label: 'Interviews', to: '/admin/applications/interviews' },
+                { label: 'New Interviews', isCurrent: true }]} />
             <Flex justifyContent={'space-between'} mb={8} alignContent={'center'} borderBottom={'1px solid #EAECF0'} py={'1rem'}>
                 <PageTitle title="New Interview Event" />
                 <HStack>
-                    <Button variant="ghost" children='Cancel' />
+                    <Button variant="ghost" children='Cancel' onClick={() => window.history.back()} />
                     <Button variant="primary" children='Submit' />
                 </HStack>
             </Flex>
             <form>
-                <RHFInput name='interviewTitle' control={control} label="Interview Title" />
-                <RHFSelect name="interviewType" control={control} collection={interviewTypes} label="Interview Type" />
-                <RHFSelect name="vacantJobRoles" control={control} collection={roleData} label="Vacant Job Roles" />
-                <RHFSelect control={control} name="interviewers" collection={interviewers} label="Interviewers" />
+                <RHFInput name='interviewTitle' control={control} width={'60%'} label="Interview Title" placeholder="Enter Interview Title" />
+                <Divider />
+                <RHFSelect name="interviewType" control={control} width={'60%'} collection={interviewTypes} label="Interview Type" placeholder="Select Interview Type" />
+                <Divider />
+                <RHFSelect name="vacantJobRoles" control={control} width={'60%'} collection={roleData} label="Vacant Job Roles" placeholder="Select Vacant Job Roles" />
+                <Divider />
+                <RHFSelect control={control} name="interviewers" width={'60%'} collection={interviewers} label="Interviewers" placeholder="Select Interviewers" />
+                <Divider />
             </form>
         </>
     )

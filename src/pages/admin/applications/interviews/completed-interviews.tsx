@@ -1,29 +1,24 @@
 import { HorizontalCards } from "@/components/common/cards/horizontal-cards"
 import { PageTitle } from "@/components/common/page-title";
 import { MoreButton } from "@/components/ui/button";
+import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
 import { SearchInput } from "@/components/ui/search-input";
-import { Box, Breadcrumb, Flex, HStack, IconButton } from "@chakra-ui/react";
+import { Box, Flex, HStack, IconButton } from "@chakra-ui/react";
 import { useState } from "react";
 import { GoColumns, GoRows } from "react-icons/go";
-import { RiHome6Line } from "react-icons/ri";
 
 
 export const CompletedInterviews = () => {
     const [verticalCard, setVerticalCard] = useState(false);
     return (
         <>
-            <Breadcrumb.Root>
-                <Breadcrumb.List>
-                    <Breadcrumb.Item><Breadcrumb.Link><RiHome6Line /></Breadcrumb.Link></Breadcrumb.Item>
-                    <Breadcrumb.Separator />
-                    <Breadcrumb.Item><Breadcrumb.Link href="/admin/applications/interviews">Interviews</Breadcrumb.Link></Breadcrumb.Item>
-                    <Breadcrumb.Separator />
-                    <Breadcrumb.Item><Breadcrumb.CurrentLink fontWeight={"semibold"}>New Interviews</Breadcrumb.CurrentLink></Breadcrumb.Item>
-                </Breadcrumb.List>
-            </Breadcrumb.Root>
+            <PageBreadcrumb
+                my={4}
+                items={[
+                    { label: 'Interviews', to: '/admin/applications/interviews' },
+                    { label: 'New Interviews', to: '/admin/applications/interviews/completed-interviews' }]} />
             <Flex justify="space-between" mb={4} my={2} py={10} borderBottom={'1px solid #EAECF0'} >
-                <PageTitle title="Completed Interviews" fontSize={'30px'} />
-            </Flex>
+                <PageTitle title="Completed Interviews" fontSize={'30px'} /> </Flex>
             <Box bg="white" border="1px solid #EAECF0" rounded="16px" my={6} px={6} py={4}>
                 <Flex justify="space-between" mb={4}>
                     <PageTitle
