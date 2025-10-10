@@ -28,7 +28,7 @@ export const PageBreadcrumb: React.FC<AppBreadcrumbProps> = ({
 
   return (
     <Breadcrumb.Root {...rootProps}>
-      <Breadcrumb.List>
+      <Breadcrumb.List gap={5}>
         {fullItems.map((item, idx) => (
           <React.Fragment key={idx}>
             <Breadcrumb.Item cursor='pointer'>
@@ -48,7 +48,7 @@ export const PageBreadcrumb: React.FC<AppBreadcrumbProps> = ({
                 <Breadcrumb.Link cursor='pointer'>{item.label}</Breadcrumb.Link>
               )}
             </Breadcrumb.Item>
-            {idx < fullItems.length - 1 && <Breadcrumb.Separator />}
+            {idx < fullItems.length - 1 && <Breadcrumb.Separator color='#D0D5DD' />}
           </React.Fragment>
         ))}
       </Breadcrumb.List>

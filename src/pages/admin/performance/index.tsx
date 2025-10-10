@@ -26,7 +26,7 @@ const Performance = () => {
       </Flex>
 
       <Divider />
-      <div className='mt-8' onClick={() => navigate('details/department')}>
+      <div className='mt-8 cursor-pointer' onClick={() => navigate('details/department')}>
         <MetricCard cardData={deptData} defaultWidth='286px' />
       </div>
     </>
