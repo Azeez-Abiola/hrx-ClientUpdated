@@ -86,7 +86,7 @@ export const HorizontalCards = ({ cardData, verticalCard, onClick }: HorizontalC
                                     )}
                                 </Flex>
                                 {!verticalCard && <MoreButton h='40px' />}
-                                <RightButton /></HStack>
+                                <RightButton onClick={() => { }} /></HStack>
                         </Flex>
                     )
                 })}</Grid>

@@ -21,50 +21,37 @@ const HiringRequestsTable = () => {
   return (
     <Box bg='white' border='1px solid #EAECF0' rounded='16px' px={6} py={4}>
       <Flex justify='space-between' mb={4}>
-        <Box bg='white' border='1px solid #EAECF0' rounded='16px' px={6} py={4}>
-          <Flex justify='space-between' mb={4}>
-            <PageTitle
-              title='Hiring Requests'
-              subText='List of all requested applications sent in.'
-              fontSize='20px'
-              title='Hiring Requests'
-              subText='List of all requested applications sent in.'
-              fontSize='20px'
-            />
+        <PageTitle
+          title='Hiring Requests'
+          subText='List of all requested applications sent in.'
+          fontSize='20px'
+        />
+      </Flex>
+      <HStack gap={3} align='center'>
+        <SearchInput />
+        <DownloadCsvButton onClick={() => { }} />
+        <Button
+          icon={<FaPlus />}
+          onClick={() => navigate('/admin/applications/new')}
+          iconColor='white'
+        >
+          Create Application
+        </Button>
+        <MoreButton />
+      </HStack>
 
-            <HStack gap={3} align='center'>
-              <HStack gap={3} align='center'>
-                <SearchInput />
-                <DownloadCsvButton onClick={() => { }} />
-                <Button
-                  icon={<FaPlus />}
-                  onClick={() => navigate('/admin/applications/new')}
-                  iconColor='white'
-                >
-                  Create Application
-                </Button>
-                <MoreButton />
-              </HStack>
-          </Flex>
-          <Box bg='white'>
-            <DataTable<Applicant, unknown>
-              columns={columns}
-              data={data.filter(
-                (item): item is Applicant => (item as Applicant).recruiter !== undefined,
-              )}
-            />
-            <Box bg='white'>
-              <DataTable<Applicant, unknown>
-                columns={columns}
-                data={data.filter(
-                  (item): item is Applicant => (item as Applicant).recruiter !== undefined,
-                )}
-              />
-            </Box>
-            {openDrawer !== null && <Drawers />}
-          </Box>
-          );
-};
+      <Box bg='white'>
+        <DataTable<Applicant, unknown>
+          columns={columns}
+          data={data.filter(
+            (item): item is Applicant => (item as Applicant).recruiter !== undefined,
+          )}
+        />
+      </Box>
+      {openDrawer !== null && <Drawers />}
+    </Box>
+  );
+}
 
-          export default HiringRequestsTable;
+export default HiringRequestsTable;
 
