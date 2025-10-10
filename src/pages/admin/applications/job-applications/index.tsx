@@ -1,19 +1,58 @@
-import { HorizontalCards } from '@/components/common/cards/horizontal-cards';
-import MetricCard from '@/components/common/cards/metric-card';
-import { PageTitle } from '@/components/common/page-title';
-import { Box } from '@chakra-ui/react';
+import { ListCard } from "@/components/common/cards/list-cards";
+import MetricCard from "@/components/common/cards/metric-card"
+import { PageTitle } from "@/components/common/page-title";
+import { Button, MoreButton } from "@/components/ui/button";
+import { SearchInput } from "@/components/ui/search-input";
+import { Box, Flex, HStack, IconButton } from "@chakra-ui/react";
+import { useState } from "react";
+import { FaPlus } from "react-icons/fa6";
+import { FiDownloadCloud } from "react-icons/fi";
+import { GoColumns, GoRows } from "react-icons/go";
+import { useNavigate } from "react-router";
+
 
 const JobApplications = () => {
+  const navigate = useNavigate()
+  const [verticalCard, setVerticalCard] = useState(false)
   return (
     <Box>
-      <PageTitle title='Job Applications' />
-      <div className='mt-[24px]'>
-        <MetricCard cardData={cardData} defaultWidth='311px' />
+      <PageTitle title="Job Applications" />
+      <div className='mt-24px w-full'>
+        <MetricCard
+          cardData={cardData}
+          defaultWidth={'311px'} />
       </div>
-      <HorizontalCards cardData={roleData} />
-    </Box>
-  );
-};
+      <Flex justify="space-between" mb={4} my={2} py={10} borderBottom={'1px solid #EAECF0'} >
+        <PageTitle
+          title="Job Openings"
+          fontSize="20px"
+        />
+
+        <HStack gap={3} align="center">
+          <SearchInput />
+          <Flex>
+            <IconButton onClick={() => setVerticalCard(false)} bg={verticalCard ? 'white' : '#EAECF0'}><GoRows /></IconButton>
+            <IconButton onClick={() => setVerticalCard(true)} bg={!verticalCard ? 'white' : '#EAECF0'}><GoColumns /></IconButton>
+          </Flex>
+          <Button variant="ghost" icon={<FiDownloadCloud />}>
+            Download CSV
+          </Button>
+          <Button onClick={() => navigate('/admin/applications/new')} icon={<FaPlus />}>
+            Create Application
+          </Button>
+          <MoreButton />
+        </HStack>
+      </Flex>
+
+      <ListCard
+        cardData={roleData}
+        verticalCard={verticalCard}
+        onClick={() => navigate('/admin/applications/jobs/openings')} />
+    </Box >
+  )
+}
+
+export default JobApplications
 
 const users = [
   '/images/teni.png',
@@ -35,18 +74,18 @@ const cardData = [
     number: 462,
   },
   {
-    icon: '/icons/briefcase-check.svg',
+    icon: '/icons/invitedapplicantsicon.svg',
     title: 'Invited Applicants',
     number: 20,
   },
   {
-    icon: '/icons/hiring-requests.svg',
+    icon: '/icons/recruitmentrequestsicon.svg',
     title: 'Recruitment Requests',
     number: 12,
     users,
   },
   {
-    icon: '/icons/recent-users.svg',
+    icon: '/icons/recentusericon.svg',
     title: 'Hiring Managers',
     number: 8,
     users,
@@ -83,5 +122,3 @@ export const roleData = [
     users,
   },
 ];
-
-export default JobApplications;

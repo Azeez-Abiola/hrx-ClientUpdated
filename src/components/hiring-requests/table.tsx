@@ -8,10 +8,15 @@ import { Button, DownloadCsvButton, MoreButton } from '../ui/button';
 import { FaPlus } from 'react-icons/fa6';
 import { SearchInput } from '../ui/search-input';
 import { Applicant } from '@/utils/model';
+import { useState } from 'react';
+import { Drawers } from '../ui/drawer';
 
 const HiringRequestsTable = () => {
-  const columns = useColumns();
+  const [openDrawer, setOpenDrawer] = useState<number | null>(null);
+  const handleOpenDrawer = (index: number) => setOpenDrawer(index);
+  const columns = useColumns(handleOpenDrawer);
   const navigate = useNavigate();
+
 
   return (
     <Box bg='white' border='1px solid #EAECF0' rounded='16px' px={6} py={4}>
@@ -21,10 +26,9 @@ const HiringRequestsTable = () => {
           subText='List of all requested applications sent in.'
           fontSize='20px'
         />
-
         <HStack gap={3} align='center'>
           <SearchInput />
-          <DownloadCsvButton onClick={() => {}} />
+          <DownloadCsvButton onClick={() => { }} />
           <Button
             icon={<FaPlus />}
             onClick={() => navigate('/admin/applications/new')}
@@ -35,6 +39,7 @@ const HiringRequestsTable = () => {
           <MoreButton />
         </HStack>
       </Flex>
+
       <Box bg='white'>
         <DataTable<Applicant, unknown>
           columns={columns}
@@ -43,8 +48,10 @@ const HiringRequestsTable = () => {
           )}
         />
       </Box>
+      {openDrawer !== null && <Drawers />}
     </Box>
   );
-};
+}
 
 export default HiringRequestsTable;
+

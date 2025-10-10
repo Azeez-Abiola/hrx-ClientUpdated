@@ -25,7 +25,23 @@ export const NewApplicationSchema = z.object({
   status: selectArrayField('true'),
 });
 
-export type ApplicationFormData = z.infer<typeof NewApplicationSchema>;
+export const NewInterviewsSchema = z.object({
+  interviewTitle: inputField('Enter interview title'),
+  interviewType: selectArrayField('Enter interview title'),
+  vacantJobRoles: selectArrayField('Enter interview title'),
+  interviewers: selectArrayField('Enter interviewer'),
+  department: selectArrayField('Enter department'),
+  applicants: selectArrayField('Enter applicants'),
+  interviewDate: inputField('Enter interview date'),
+  interviewStartTime: inputField('Enter interview start time'),
+  interviewEndTime: inputField('Enter interview end time'),
+  interviewVenue: inputField('Enter interview location')
+
+
+})
+
+export type InterviewsFormData = z.infer<typeof NewInterviewsSchema>
+export type ApplicationFormData = z.infer<typeof NewApplicationSchema>
 
 export type LoginFormData = z.infer<typeof loginSchema>;
 export type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;

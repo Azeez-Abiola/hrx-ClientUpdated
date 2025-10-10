@@ -2,6 +2,60 @@ import type { Applicant, Employee } from './model';
 import kareemAdetula from '@/assets/images/avatar-1.png';
 import olayemiOgunkoya from '@/assets/images/avatar-2.png';
 import confidenceLilian from '@/assets/images/avatar-3.png';
+import { createListCollection } from "@chakra-ui/react";
+
+
+const users = [
+  "/images/teni.png",
+  "/images/jerry.png",
+  "/images/debira.png",
+  "/images/saturday.png",
+  "/images/taiwo.png",
+  "/images/admin.png",
+  "/images/anthony.png",
+  "/images/boss.png",
+  "/images/micheal.png",
+  "/images/temara.png",
+];
+
+export const roleData = createListCollection({
+  items: [
+    {
+      title: 'Callover Supervisor',
+      number: 12,
+      users,
+      location: 'UAC House Marina',
+      time: '20th June, 2025 - 12th July, 20251',
+      type: 'Physical'
+    },
+    {
+      title: 'Mill Electrical Engineer',
+      number: 10,
+      users,
+      location: 'UAC House Marina',
+      time: '20th June, 2025 - 12th July, 20251',
+      type: 'Virtual'
+    },
+    {
+      title: 'Area Sales Representative, Ikeja',
+      number: 13,
+      users,
+      location: 'UAC House Marina',
+      time: '20th June, 2025 - 12th July, 20251',
+      type: 'Virtual'
+    },
+    {
+      title: 'Area Sales Representative, Ikeja',
+      number: 13,
+      users,
+      location: 'UAC House Marina',
+      time: '20th June, 2025 - 12th July, 20251',
+      type: 'Virtual'
+    },
+
+  ]
+})
+
 
 export const data: (Applicant | Employee)[] = [
   {
