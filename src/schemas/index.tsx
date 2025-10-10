@@ -22,8 +22,8 @@ export const NewApplicationSchema = z.object({
   gender: selectArrayField('Select Gender'),
   location: inputField('Enter Application location'),
   vacancies: number('Enter vacancy number'),
-  status: selectArrayField('true')
-})
+  status: selectArrayField('true'),
+});
 
 export const NewInterviewsSchema = z.object({
   interviewTitle: inputField('Enter interview title'),

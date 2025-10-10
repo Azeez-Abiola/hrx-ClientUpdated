@@ -20,7 +20,7 @@ function AdminDashboard() {
           </HStack>
         </Flex>
 
-        <MetricCard cardData={cardData} />
+        <MetricCard cardData={cardData} defaultWidth='311px' />
 
         <Box
           bgImage={`url(${flexBg})`}
@@ -109,6 +109,7 @@ const cardData = [
     title: 'Policies & Document',
     number: 12,
     button: true,
+    buttonText: 'Create New'
   },
 ];
 

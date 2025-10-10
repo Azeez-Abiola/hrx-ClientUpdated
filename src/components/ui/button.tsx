@@ -5,7 +5,7 @@ import { IoMdMore } from 'react-icons/io';
 import { LuListFilter } from 'react-icons/lu';
 import { IoChevronDownOutline } from 'react-icons/io5';
 
-type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';
+type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'purple';
 type ButtonSize = 'sm' | 'md' | 'lg' | 'auto';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -26,6 +26,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   secondary: 'bg-gray-900 border-[#D0D5DD] text-white',
   outline: 'bg-white border-[#D0D5DD] text-[#344054] shadow-xs',
   ghost: 'bg-[#F9FAFB] border-[#D0D5DD] text-[#344054] shadow-xs',
+  purple: 'bg-[#6941C6] text-white h-[3rem]'
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

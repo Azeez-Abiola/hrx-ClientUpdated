@@ -13,7 +13,7 @@ type BaseProps<T extends FieldValues> = {
   description?: string;
   readOnly?: boolean;
   width?: string | number;
-  orientation?: "horizontal" | "vertical";
+  orientation?: 'horizontal' | 'vertical';
 };
 
 type Option = { label: string; value: string } & Record<string, any>;
@@ -323,30 +323,32 @@ export function RHFNumberInput<T extends FieldValues>({
   const { field, fieldState } = useController({ name, control });
   const stringValue = field.value === undefined || field.value === null ? '' : String(field.value);
   return (
-    <Field.Root invalid={!!fieldState.error} {...fieldProps}>
-      <Field.Label color='black'>{label}</Field.Label>
-      <NumberInput.Root
-        defaultValue='1'
-        min={min}
-        max={max}
-        step={step}
-        value={stringValue}
-        onValueChange={(e: any) => {
-          const v = typeof e === 'string' ? e : (e?.value ?? '');
-          field.onChange(parseAsNumber ? (v === '' ? '' : Number(v)) : v);
-        }}
-      >
-        <NumberInput.Control />
-        <NumberInput.Input
-          ref={field.ref}
-          color='black'
-          p={2}
-          h={height}
-          w={width}
-          onChange={(e) => field.onChange(e.target.value)}
-        />
-      </NumberInput.Root>
-      {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
-    </Field.Root>
+    <div>
+      <Field.Root invalid={!!fieldState.error} {...fieldProps}>
+        <Field.Label color='black'>{label}</Field.Label>
+        <NumberInput.Root
+          defaultValue='1'
+          min={min}
+          max={max}
+          step={step}
+          value={stringValue}
+          onValueChange={(e: any) => {
+            const v = typeof e === 'string' ? e : (e?.value ?? '');
+            field.onChange(parseAsNumber ? (v === '' ? '' : Number(v)) : v);
+          }}
+        >
+          <NumberInput.Control />
+          <NumberInput.Input
+            ref={field.ref}
+            color='black'
+            p={2}
+            h={height}
+            w={width}
+            onChange={(e) => field.onChange(e.target.value)}
+          />
+        </NumberInput.Root>
+        {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
+      </Field.Root>
+    </div>
   );
 }
