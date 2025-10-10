@@ -4,7 +4,8 @@ import { LuArrowRight } from 'react-icons/lu';
 import type { Applicant } from '@/utils/model';
 import type { ColumnDef } from '@tanstack/react-table';
 
-export const useColumns = (): ColumnDef<Applicant, unknown>[] => {
+export const useColumns = (handleOpenDrawer: (index: number) => void): ColumnDef<Applicant, unknown>[] => {
+
   return [
     {
       accessorKey: 'Select',
@@ -91,7 +92,15 @@ export const useColumns = (): ColumnDef<Applicant, unknown>[] => {
     {
       accessorKey: 'arrow',
       header: '',
-      cell: () => <LuArrowRight cursor={'pointer'} size={'15px'} />,
+      cell: (row: any) => (
+        <>
+          <LuArrowRight
+            onClick={() => handleOpenDrawer(row.index)}
+            cursor="pointer"
+            size="15px"
+          />
+        </>
+      ),
     },
   ];
 };

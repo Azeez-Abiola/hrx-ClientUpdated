@@ -5,7 +5,7 @@ type DividerProps = {
 };
 
 export const Divider = ({ orientation = 'horizontal', className }: DividerProps) => {
-  const base = 'bg-[#EAECF0]';
+  const base = 'bg-[#EAECF0] my-5';
   const size =
     orientation === 'vertical'
       ? 'w-px h-auto'

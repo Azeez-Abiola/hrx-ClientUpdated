@@ -105,9 +105,10 @@ export const RightButton = ({
   bg = '#F9FAFB',
   h,
   iconColor = '#98A2B3',
+  onClick,
   ...props
-}: MoreButtonProps) => (
-  <IconButton bg={bg} rounded='lg' h={h} aria-label='Right options' {...props}>
+}: { onClick: React.MouseEventHandler<HTMLButtonElement> } & MoreButtonProps) => (
+  <IconButton bg={bg} rounded='lg' h={h} onClick={onClick} aria-label='Right options' {...props}>
     <CgChevronRight color={iconColor} />
   </IconButton>
 );
