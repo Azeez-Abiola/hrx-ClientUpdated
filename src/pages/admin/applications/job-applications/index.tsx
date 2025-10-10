@@ -1,4 +1,4 @@
-import { HorizontalCards } from "@/components/common/cards/horizontal-cards";
+import { ListCards } from "@/components/common/cards/list-cards";
 import MetricCard from "@/components/common/cards/metric-card"
 import { PageTitle } from "@/components/common/page-title";
 import { Button, MoreButton } from "@/components/ui/button";
@@ -17,11 +17,11 @@ const JobApplications = () => {
   return (
     <Box>
       <PageTitle title="Job Applications" />
-      <HStack mt={'24px'} w={"full"}>
+      <div className='mt-24px w-full'>
         <MetricCard
           cardData={cardData}
           defaultWidth={'311px'} />
-      </HStack>
+      </div>
       <Flex justify="space-between" mb={4} my={2} py={10} borderBottom={'1px solid #EAECF0'} >
         <PageTitle
           title="Job Openings"
@@ -44,11 +44,11 @@ const JobApplications = () => {
         </HStack>
       </Flex>
 
-      <HorizontalCards
+      <ListCards
         cardData={roleData}
         verticalCard={verticalCard}
         onClick={() => navigate('/admin/applications/jobs/openings')} />
-    </Box>
+    </Box >
   )
 }
 

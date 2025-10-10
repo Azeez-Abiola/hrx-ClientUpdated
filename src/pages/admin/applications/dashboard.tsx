@@ -9,15 +9,13 @@ const Dashboard = () => {
   const [dateRange, setDateRange] = useState({ startDate: '', endDate: '' });
 
   return (
-    <Stack gap={4}>
+    <Stack gap={4} className='mt-24px w-full'>
       <Flex justify='space-between'>
         <PageTitle title='Dashboard' />
         <DateRangePicker value={dateRange} onChange={setDateRange} />
       </Flex>
-      <MetricCard cardData={cardData} defaultWidth={'311px'} />
+      <MetricCard cardData={cardData} defaultWidth={'335px'} />
       <HiringRequestsTable />
-
-
     </Stack>
   );
 };

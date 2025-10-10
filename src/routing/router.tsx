@@ -22,6 +22,7 @@ import { CompletedInterviews } from "@/pages/admin/applications/interviews/compl
 import EmployeeDetails from "@/pages/admin/employees/details"
 import JobOpening from "@/pages/admin/applications/job-applications/job-opening"
 import EmployeePerformance from '@/pages/admin/performance/employee-performance';
+import DepartmentPerformanceDetails from "@/pages/admin/performance/dept-performance-details"
 
 const routes: RouteObject[] = [
   {

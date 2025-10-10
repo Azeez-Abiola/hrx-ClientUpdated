@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Control, FieldPath, FieldValues, Controller, useController } from 'react-hook-form';
 import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box } from '@chakra-ui/react';
 
+const isMobile = window.innerWidth < 500;
 type BaseProps<T extends FieldValues> = {
   name: FieldPath<T>;
   control: Control<T>;
@@ -106,9 +107,9 @@ export function RHFSelect<T extends FieldValues>({
                 flexDirection={'column'}
               >
                 <Text>{label}</Text>
-                <Text fontWeight={'normal'} w={orientation === 'horizontal' ? '15vw' : 'full'} fontSize={'14px'} color={'#475467'}>
+                {description && <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
                   {description}
-                </Text>
+                </Text>}
               </Field.Label>
             </Box>
             <Select.Root
@@ -204,9 +205,9 @@ export function RHFInput<T extends FieldValues>({
           flexDirection={'column'}
         >
           <Text>{label}</Text>
-          <Text fontWeight={'normal'} w={orientation === 'horizontal' ? '15vw' : 'full'} fontSize={'14px'} color={'#475467'}>
+          {description && <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
             {description}
-          </Text>
+          </Text>}
         </Field.Label>
       </Box>
       <Input
@@ -239,7 +240,7 @@ export function RHFInput<T extends FieldValues>({
         }}
       />
       {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
-    </Field.Root>
+    </Field.Root >
   );
 }
 

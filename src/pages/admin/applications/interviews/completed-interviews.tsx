@@ -1,4 +1,4 @@
-import { HorizontalCards } from "@/components/common/cards/horizontal-cards"
+import { ListCards } from "@/components/common/cards/list-cards"
 import { PageTitle } from "@/components/common/page-title";
 import { MoreButton } from "@/components/ui/button";
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
@@ -37,7 +37,7 @@ export const CompletedInterviews = () => {
                     </HStack>
                 </Flex>
                 <Box bg="white">
-                    <HorizontalCards verticalCard={verticalCard} cardData={roleData} />
+                    <ListCards verticalCard={verticalCard} cardData={roleData} />
                 </Box>
             </Box>
         </>

@@ -12,13 +12,13 @@ interface CardProps {
     time?: string
     type?: string
 }
-interface HorizontalCardsProps {
+interface ListCardsProps {
     cardData: CardProps[]
     verticalCard?: boolean
     onClick?: () => void
 }
 
-export const HorizontalCards = ({ cardData, verticalCard, onClick }: HorizontalCardsProps) => {
+export const ListCards = ({ cardData, verticalCard, onClick }: ListCardsProps) => {
     const interviewTypes = ['Virtual', 'Physical']
     return (
         <Stack color={'black'} w={'100%'}>
