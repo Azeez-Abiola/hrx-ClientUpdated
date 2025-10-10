@@ -1,4 +1,4 @@
-import { ListCards } from "@/components/common/cards/list-cards"
+import { ListCard } from "@/components/common/cards/list-cards"
 import { PageTitle } from "@/components/common/page-title"
 import { Button, MoreButton } from "@/components/ui/button"
 import { SearchInput } from "@/components/ui/search-input"
@@ -40,7 +40,7 @@ export const Interviews = () => {
         </HStack>
       </Flex>
       <Box bg="white">
-        <ListCards verticalCard={verticalCard} cardData={roleData} />
+        <ListCard verticalCard={verticalCard} cardData={roleData} />
       </Box>
     </Box>
     <Box bg="white" border="1px solid #EAECF0" rounded="16px" my={6} px={6} py={4}>
@@ -61,7 +61,7 @@ export const Interviews = () => {
         </HStack>
       </Flex>
       <Box bg="white">
-        <ListCards verticalCard={verticalCard} cardData={roleData} />
+        <ListCard verticalCard={verticalCard} cardData={roleData} />
       </Box>
     </Box>
   </>

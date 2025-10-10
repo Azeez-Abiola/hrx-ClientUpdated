@@ -274,7 +274,7 @@ export function RHFTextarea<T extends FieldValues>({
           flexDirection={'column'}
         >
           <Text>{label}</Text>
-          <Text fontWeight={'normal'} w={orientation === 'horizontal' ? '15vw' : 'full'} fontSize={'14px'} color={'#475467'}>
+          <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
             {description}
           </Text>
         </Field.Label>

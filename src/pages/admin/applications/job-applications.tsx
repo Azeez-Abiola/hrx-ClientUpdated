@@ -1,4 +1,4 @@
-import { ListCards } from "@/components/common/cards/list-cards";
+import { ListCard } from "@/components/common/cards/list-cards";
 import MetricCard from "@/components/common/cards/metric-card"
 import { PageTitle } from "@/components/common/page-title";
 import { Button, MoreButton } from "@/components/ui/button";
@@ -42,7 +42,7 @@ const JobApplications = () => {
                 </HStack>
             </Flex>
 
-            <ListCards cardData={roleData} verticalCard={verticalCard} />
+            <ListCard cardData={roleData} verticalCard={verticalCard} />
         </Box>
     )
 }

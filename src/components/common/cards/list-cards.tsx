@@ -18,7 +18,7 @@ interface ListCardsProps {
     onClick?: () => void
 }
 
-export const ListCards = ({ cardData, verticalCard, onClick }: ListCardsProps) => {
+export const ListCard = ({ cardData, verticalCard, onClick }: ListCardsProps) => {
     const interviewTypes = ['Virtual', 'Physical']
     return (
         <Stack color={'black'} w={'100%'}>
