@@ -15,7 +15,7 @@ const Dashboard = () => {
         <DateRangePicker value={dateRange} onChange={setDateRange} />
       </Flex>
 
-      <MetricCard cardData={cardData} />
+      <MetricCard cardData={cardData} defaultWidth='335px' />
 
       <HiringRequestsTable />
     </Stack>
@@ -38,25 +38,64 @@ const users = [
 
 const cardData = [
   {
-    icon: '/icons/users.svg',
-    title: 'Employees',
-    number: 360,
+    icon: '/icons/hiring-requests.svg',
+    title: 'Hiring Requests',
+    number: 12,
     users,
+    menu: true
   },
   {
     icon: '/icons/briefcase.svg',
-    title: 'Open Applicants',
-    number: 12,
+    title: 'New Applicants',
+    number: 462,
+    menu: true,
+    graph: true,
+    trend: true,
+    trendChange: '40%',
+    trendText: 'vs last...',
   },
   {
-    icon: '/icons/umbrella.svg',
-    title: 'Leave Requests',
-    number: 32,
+    icon: '/icons/briefcase-check.svg',
+    title: 'Invited Applicants',
+    number: 20,
+    menu: true,
+    graph: true,
+    trend: true,
+    trendChange: '10%',
+    trendText: 'vs last...',
   },
   {
-    icon: '/icons/document.svg',
-    title: 'Policies & Document',
+    icon: '/icons/briefcase-plain.svg',
+    title: 'Total Interviews',
+    number: 27,
+    menu: true
+  },
+  {
+    icon: '/icons/completed-interviews.svg',
+    title: 'Completed Interviews',
+    number: 18,
+    menu: true
+  },
+  {
+    icon: '/icons/file.svg',
+    title: 'Candidate Assessments',
     number: 12,
+    button: true,
+    buttonText: 'Create New',
+    menu: true
+  },
+  {
+    icon: '/icons/recent-users.svg',
+    title: 'Recent Hires',
+    number: 10,
+    users,
+    menu: true
+  },
+  {
+    icon: '/icons/top-source.svg',
+    title: 'Top Source of Applicants',
+    number: 8,
+    menu: true
   },
 ];
 

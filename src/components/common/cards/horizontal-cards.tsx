@@ -41,7 +41,7 @@ export const HorizontalCards = ({ cardData }: HorizontalCardsProps) => {
               <GoColumns />
             </IconButton>
           </Flex>
-          <DownloadCsvButton onClick={() => {}} />
+          <DownloadCsvButton onClick={() => { }} />
           <Button
             onClick={() => navigate('/admin/applications/new')}
             icon={<FaPlus />}

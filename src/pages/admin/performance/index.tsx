@@ -5,9 +5,11 @@ import MetricCard from "@/components/common/cards/metric-card";
 import DateRangePicker from '@/components/ui/date-range-picker';
 import { SearchInput } from "@/components/ui/search-input";
 import { Divider } from "@/components/ui/divider";
+import { useNavigate } from "react-router-dom";
 
 const Performance = () => {
   const [dateRange, setDateRange] = useState({ startDate: '', endDate: '' });
+  const navigate = useNavigate()
 
   return (
     <>
@@ -24,7 +26,7 @@ const Performance = () => {
       </Flex>
 
       <Divider />
-      <div className='mt-8'>
+      <div className='mt-8' onClick={() => navigate('details/department')}>
         <MetricCard cardData={deptData} defaultWidth='286px' />
       </div>
     </>
@@ -64,7 +66,7 @@ const cardData = [
 const deptData = [
   {
     icon: '/icons/meta.svg',
-    title: 'Admin and Facilities',
+    title: 'Tech Hub',
     isTitleBold: true,
     subText: 'Innovation through access',
   },
@@ -82,7 +84,7 @@ const deptData = [
   },
   {
     icon: '/icons/meta.svg',
-    title: 'GMD',
+    title: 'Admin and Facilities',
     isTitleBold: true,
     subText: 'Innovation through access'
   },

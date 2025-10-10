@@ -1,15 +1,15 @@
 import { HorizontalCards } from '@/components/common/cards/horizontal-cards';
 import MetricCard from '@/components/common/cards/metric-card';
 import { PageTitle } from '@/components/common/page-title';
-import { Box, HStack } from '@chakra-ui/react';
+import { Box } from '@chakra-ui/react';
 
 const JobApplications = () => {
   return (
     <Box>
       <PageTitle title='Job Applications' />
-      <HStack mt={'24px'} w={'full'}>
-        <MetricCard cardData={cardData} />
-      </HStack>
+      <div className='mt-[24px]'>
+        <MetricCard cardData={cardData} defaultWidth='311px' />
+      </div>
       <HorizontalCards cardData={roleData} />
     </Box>
   );
@@ -35,18 +35,18 @@ const cardData = [
     number: 462,
   },
   {
-    icon: '/icons/invitedapplicantsicon.svg',
+    icon: '/icons/briefcase-check.svg',
     title: 'Invited Applicants',
     number: 20,
   },
   {
-    icon: '/icons/recruitmentrequestsicon.svg',
+    icon: '/icons/hiring-requests.svg',
     title: 'Recruitment Requests',
     number: 12,
     users,
   },
   {
-    icon: '/icons/recentusericon.svg',
+    icon: '/icons/recent-users.svg',
     title: 'Hiring Managers',
     number: 8,
     users,

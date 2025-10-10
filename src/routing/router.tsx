@@ -18,6 +18,7 @@ import CaseStudy from '@/pages/admin/applications/case-study';
 import Assessments from '@/pages/admin/applications/assessments';
 import Settings from '@/pages/admin/applications/settings';
 import EmployeeDetails from '@/pages/admin/employees/details';
+import DepartmentPerformanceDetails from '@/pages/admin/performance/dept-performance-details';
 
 const routes: RouteObject[] = [
   {
@@ -49,7 +50,13 @@ const routes: RouteObject[] = [
               { path: 'kareem/0345', element: <EmployeeDetails /> },
             ],
           },
-          { path: 'performance', element: <Performance /> },
+          {
+            path: 'performance',
+            children: [
+              { index: true, element: <Performance /> },
+              { path: 'details/department', element: <DepartmentPerformanceDetails /> }
+            ]
+          },
           { path: 'leave', element: <Leave /> },
           { path: 'exits', element: <Exits /> },
           { path: 'reports', element: <Reports /> },
