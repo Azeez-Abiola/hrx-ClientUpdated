@@ -21,6 +21,7 @@ import { Interviews } from "@/pages/admin/applications/interviews"
 import { CompletedInterviews } from "@/pages/admin/applications/interviews/completed-interviews"
 import EmployeeDetails from "@/pages/admin/employees/details"
 import JobOpening from "@/pages/admin/applications/job-applications/job-opening"
+import EmployeePerformance from '@/pages/admin/performance/employee-performance';
 
 const routes: RouteObject[] = [
   {
@@ -66,7 +67,14 @@ const routes: RouteObject[] = [
             ]
 
           },
-          { path: 'performance', element: <Performance /> },
+          {
+            path: 'performance',
+            children: [
+              { index: true, element: <Performance /> },
+              { path: 'details/department', element: <DepartmentPerformanceDetails /> },
+              { path: 'details/department/employee', element: <EmployeePerformance /> },
+            ]
+          },
           { path: 'leave', element: <Leave /> },
           { path: 'exits', element: <Exits /> },
           { path: 'reports', element: <Reports /> },
