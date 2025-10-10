@@ -14,10 +14,7 @@ const Dashboard = () => {
         <PageTitle title='Dashboard' />
         <DateRangePicker value={dateRange} onChange={setDateRange} />
       </Flex>
-
-      <MetricCard cardData={cardData} />
-      <MetricCard cardData={cardData} defaultWidth='335px' />
-
+      <MetricCard cardData={cardData} defaultWidth={'311px'} />
       <HiringRequestsTable />
 
 

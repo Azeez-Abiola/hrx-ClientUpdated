@@ -26,19 +26,19 @@ const HiringRequestsTable = () => {
           subText='List of all requested applications sent in.'
           fontSize='20px'
         />
+        <HStack gap={3} align='center'>
+          <SearchInput />
+          <DownloadCsvButton onClick={() => { }} />
+          <Button
+            icon={<FaPlus />}
+            onClick={() => navigate('/admin/applications/new')}
+            iconColor='white'
+          >
+            Create Application
+          </Button>
+          <MoreButton />
+        </HStack>
       </Flex>
-      <HStack gap={3} align='center'>
-        <SearchInput />
-        <DownloadCsvButton onClick={() => { }} />
-        <Button
-          icon={<FaPlus />}
-          onClick={() => navigate('/admin/applications/new')}
-          iconColor='white'
-        >
-          Create Application
-        </Button>
-        <MoreButton />
-      </HStack>
 
       <Box bg='white'>
         <DataTable<Applicant, unknown>
