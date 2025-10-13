@@ -10,7 +10,7 @@ export const useColumns = (handleOpenDrawer: (index: number) => void): ColumnDef
     {
       accessorKey: 'Select',
       header: () => (
-        <Checkbox.Root>
+        <Checkbox.Root >
           <Checkbox.HiddenInput />
           <Checkbox.Control />
         </Checkbox.Root>

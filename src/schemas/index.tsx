@@ -40,6 +40,24 @@ export const NewInterviewsSchema = z.object({
 
 })
 
+export const DrawerSchema = z.object({
+  fullName: inputField('Enter full name'),
+  email: inputField('Enter email'),
+  phoneNumber: inputField('Enter phone number'),
+  postionTitle: inputField('Enter position title'),
+  startDateTime: inputField('Enter start date time'),
+  expectedCompletedDate: inputField('Enter expected completed date'),
+  experienceLevel: selectArrayField('Enter experience level'),
+  qualification: selectArrayField('Enter Qualification'),
+  requiredSkill: inputField('Enter required skill'),
+  dateCreated: inputField('Enter date created'),
+  interviewAssessmentForm: inputField('Enter interview'),
+  lineManager: inputField('Enter line manager'),
+  budget: inputField('Enter budget'),
+  comments: inputField('Enter comments'),
+})
+
+export type DrawerFormData = z.infer<typeof DrawerSchema>
 export type InterviewsFormData = z.infer<typeof NewInterviewsSchema>
 export type ApplicationFormData = z.infer<typeof NewApplicationSchema>
 

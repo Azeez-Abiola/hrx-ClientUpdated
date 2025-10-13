@@ -37,7 +37,7 @@ type InputProps<T extends FieldValues> = BaseProps<T> & {
   >;
   height?: string | number;
   readOnly?: boolean;
-  value?: string;
+  value?: any;
   description?: string;
 };
 
@@ -204,7 +204,7 @@ export function RHFInput<T extends FieldValues>({
           alignItems={'flex-start'}
           flexDirection={'column'}
         >
-          <Text>{label}</Text>
+          <Text color={'#344054'}>{label}</Text>
           {description && <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
             {description}
           </Text>}

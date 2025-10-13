@@ -1,19 +1,23 @@
 import { Box, CloseButton, Drawer, Portal } from "@chakra-ui/react"
-import { useState } from "react"
-export const Drawers = () => {
+import React, { useState } from "react"
+
+interface DrawerProps {
+    component: React.ReactNode;
+    isOpen?: boolean
+    onClose?: () => void
+}
+export const Drawers = ({ component }: DrawerProps) => {
     const [isOpen, setIsOpen] = useState(true)
     return (
-        <><Drawer.Root open={isOpen}>
+        <><Drawer.Root size={'md'} open={isOpen}>
             <Portal>
                 <Drawer.Backdrop bg={'#0C111D33'} />
                 <Drawer.Positioner>
-                    <Drawer.Content>
+                    <Drawer.Content p={2} overflow={'scroll'}>
                         <Drawer.CloseTrigger>
-                            <CloseButton onClick={() => { setIsOpen(false) }} />
+                            <CloseButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} onClick={() => { setIsOpen(false) }} />
                         </Drawer.CloseTrigger>
-                        <form>
-                            <Box bg={'white'} height={'50vh'} w={'full'} />
-                        </form>
+                        <Box mt={0}>{component}</Box>
                     </Drawer.Content>
                 </Drawer.Positioner>
             </Portal>

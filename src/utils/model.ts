@@ -27,6 +27,7 @@ export type Applicant = {
   role: string;
   recruiter: string;
   duration: string;
+  startDate: string;
   dueDate: string;
   caseStudy: string;
   phoneNumber: string;
@@ -35,6 +36,9 @@ export type Applicant = {
   age: number;
   qualification: string;
   resume: string;
+  experience: string;
+  position: string;
+  requiredSkills: string;
 };
 
 export type Employee = {

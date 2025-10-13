@@ -42,7 +42,7 @@ const JobApplications = () => {
                 </HStack>
             </Flex>
 
-            <ListCard cardData={roleData} verticalCard={verticalCard} />
+            <ListCard cardData={roleData} verticalCard={verticalCard} onClick={() => navigate('/admin/applications/jobs/openings')} />
         </Box>
     )
 }

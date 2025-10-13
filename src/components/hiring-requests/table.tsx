@@ -10,6 +10,7 @@ import { SearchInput } from '../ui/search-input';
 import { Applicant } from '@/utils/model';
 import { useState } from 'react';
 import { Drawers } from '../ui/drawer';
+import { DrawerForm } from '@/pages/admin/applications/drawer-form';
 
 const HiringRequestsTable = () => {
   const [openDrawer, setOpenDrawer] = useState<number | null>(null);
@@ -48,7 +49,7 @@ const HiringRequestsTable = () => {
           )}
         />
       </Box>
-      {openDrawer !== null && <Drawers />}
+      {openDrawer !== null && <Drawers component={<DrawerForm />} />}
     </Box>
   );
 }
