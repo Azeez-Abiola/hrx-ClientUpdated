@@ -4,6 +4,7 @@ import { SearchInput } from "@/components/ui/search-input"
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb"
 import { Button, DownloadCsvButton } from "@/components/ui/button"
 import { FiPlus } from "react-icons/fi"
+import DepartmentPerformanceTable from "./dept-table"
 
 const DepartmentPerformanceDetails = () => {
   return (
@@ -28,8 +29,9 @@ const DepartmentPerformanceDetails = () => {
             Add Member
           </Button>
         </HStack>
-
       </Flex>
+
+      <DepartmentPerformanceTable />
     </>
   )
 };

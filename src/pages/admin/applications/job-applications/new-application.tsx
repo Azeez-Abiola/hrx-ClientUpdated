@@ -96,7 +96,7 @@ const jobRequest = createListCollection({
   ],
 });
 
-const gender = createListCollection({
+const genderOptions = createListCollection({
   items: [
     { label: 'Male', value: 'Male' },
     { label: 'Female', value: 'Female' },

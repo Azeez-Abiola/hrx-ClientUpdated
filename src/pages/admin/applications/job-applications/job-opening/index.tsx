@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { Breadcrumb, Tabs } from '@chakra-ui/react';
+import { Tabs } from '@chakra-ui/react';
 import { PageTitle } from '@/components/common/page-title';
 import { GradientTab } from '@/components/common/gradient-tab';
 import { AnimatedTabContent } from '@/components/common/animated-tab-content';
 import AllApplicantsTable from './all-applicants';
 import { JobDetails } from './job-details';
-import { BsHouse } from 'react-icons/bs';
 import { PageBreadcrumb } from '@/components/ui/page-breadcrumb';
 
 const JobOpening = () => {
@@ -18,11 +17,11 @@ const JobOpening = () => {
       unmountOnExit
       variant='line'
     >
-
       <PageBreadcrumb my={4} items={[
         { label: 'Job Applications', to: '/admin/applications/job-applications' },
         { label: 'Maintainance Supervisor (Electrical)', isCurrent: true }
-      ]} />
+      ]}
+      />
       <PageTitle title='Maintainance Supervisor' />
       <Tabs.List
         className='flex justify-between p-2 mt-4'
