@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import AdminNavbar from '@/components/common/nav/admin/main-navbar';
-import Applications from './admin/applications';
 import { Box } from '@chakra-ui/react';
 import { Footer } from '@/components/common/footer';
+import Applications from '../admin/applications';
 
 function Layout() {
   const { pathname } = useLocation();

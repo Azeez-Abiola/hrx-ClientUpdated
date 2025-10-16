@@ -13,7 +13,7 @@ const SessionHistoryItem = ({ icon, device, placeDateTime }: SessionHistoryItemP
   return (
     <Box>
       <Divider />
-      <Flex justify='space-between' py={5}>
+      <Flex justify='space-between'>
         <HStack>
           <img src={icon} alt={icon} />
           <Text color='#344054'>{device}</Text>

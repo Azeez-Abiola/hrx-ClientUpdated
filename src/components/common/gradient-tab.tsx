@@ -4,7 +4,7 @@ type GradientTabProps = {
   value?: string;
   children: React.ReactNode;
   activeTab?: string;
-  variant: 'primary' | 'secondary';
+  variant: 'primary' | 'secondary' | 'plain';
   onClick?: () => void;
   borderRight?: string;
 };

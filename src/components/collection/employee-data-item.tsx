@@ -40,7 +40,7 @@ export const EmployeeDataItem = ({ label, value, textarea }: BioDataItemProps) =
   return (
     <Box>
       <Divider />
-      <HStack justify='space-between' py={5}>
+      <HStack justify='space-between'>
         <Text className='text-dark font-medium text-sm'>{label}</Text>
         {isSocial ? (
           <SocialProfiles links={value as string[]} />
