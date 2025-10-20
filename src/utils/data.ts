@@ -59,6 +59,7 @@ export const roleData = createListCollection({
 
 export const data: (Applicant | Employee)[] = [
   {
+    id: 1,
     image: kareemAdetula,
     name: 'Kareem Adetula',
     email: 'Kareem@gmail.com',
@@ -82,6 +83,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 2,
     image: olayemiOgunkoya,
     name: 'Olayemi Ogunkoya',
     email: 'olayemi@gmail.com',
@@ -103,6 +105,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 3,
     image: confidenceLilian,
     name: 'Confidence Lilian',
     email: 'lilian@gmail.com',
@@ -123,6 +126,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 4,
     image: kareemAdetula,
     name: 'Kareem Adetula',
     email: 'Kareem@gmail.com',
@@ -143,6 +147,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 5,
     image: olayemiOgunkoya,
     name: 'Olayemi Ogunkoya',
     email: 'olayemi@gmail.com',
@@ -163,6 +168,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 6,
     image: confidenceLilian,
     name: 'Confidence Lilian',
     email: 'lilian@gmail.com',
@@ -183,6 +189,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 7,
     image: kareemAdetula,
     name: 'Kareem Adetula',
     email: 'Kareem@gmail.com',
@@ -203,6 +210,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 8,
     image: olayemiOgunkoya,
     name: 'Olayemi Ogunkoya',
     email: 'olayemi@gmail.com',
@@ -223,6 +231,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 9,
     image: confidenceLilian,
     name: 'Confidence Lilian',
     email: 'lilian@gmail.com',
@@ -243,6 +252,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 10,
     image: kareemAdetula,
     name: 'Kareem Adetula',
     email: 'Kareem@gmail.com',
@@ -263,6 +273,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 11,
     image: olayemiOgunkoya,
     name: 'Olayemi Ogunkoya',
     email: 'olayemi@gmail.com',
@@ -283,6 +294,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 12,
     image: confidenceLilian,
     name: 'Confidence Lilian',
     email: 'lilian@gmail.com',

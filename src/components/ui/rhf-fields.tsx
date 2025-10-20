@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Control, FieldPath, FieldValues, Controller, useController } from 'react-hook-form';
-import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box } from '@chakra-ui/react';
+import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box, Avatar, useSelectContext } from '@chakra-ui/react';
 
 const isMobile = window.innerWidth < 500;
 type BaseProps<T extends FieldValues> = {
@@ -27,6 +27,7 @@ type RHFSelectProps<T extends FieldValues> = BaseProps<T> & {
   renderItem?: (item: Option) => React.ReactNode;
   triggerHeight?: string;
   errorTextFallback?: string;
+  avatar?: boolean;
 };
 
 type InputProps<T extends FieldValues> = BaseProps<T> & {
@@ -78,8 +79,33 @@ export function RHFSelect<T extends FieldValues>({
   description,
   readOnly,
   width,
-  orientation = 'horizontal'
+  orientation = 'horizontal',
+  avatar
 }: RHFSelectProps<T>) {
+  const SelectValue = () => {
+    const select = useSelectContext()
+    const items = select.selectedItems as Array<{ label: string; avatar: string }>
+
+    if (!items || items.length === 0) {
+      return (
+        <Select.ValueText placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828'>
+          {placeholder}
+        </Select.ValueText>
+      )
+    }
+
+    const { label, avatar } = items[0]
+    return (
+      <Select.ValueText placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828'>
+        <Avatar.Root shape="rounded" size="2xs">
+          <Avatar.Image src={avatar} alt={label} />
+          <Avatar.Fallback name={label} />
+        </Avatar.Root>
+        {label}
+      </Select.ValueText>
+    )
+  }
+
   return (
     <Controller
       name={name}
@@ -140,7 +166,7 @@ export function RHFSelect<T extends FieldValues>({
                   {isLoading ? (
                     <Text>Loading...</Text>
                   ) : (
-                    <Select.ValueText placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828' />
+                    avatar ? <SelectValue /> : <Select.ValueText placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828' />
                   )}
                 </Select.Trigger>
                 <Select.IndicatorGroup>
@@ -158,7 +184,13 @@ export function RHFSelect<T extends FieldValues>({
                         p={1}
                         mb={1}
                         color='black'
+                        justifyContent={'start'}
                       >
+                        {avatar &&
+                          <Avatar.Root shape='full' size="xs">
+                            <Avatar.Image src={item.avatar} alt={item.name} />
+                            <Avatar.Fallback name={item.name} />
+                          </Avatar.Root>}
                         {renderItem ? renderItem(item) : item.label}
                         <Select.ItemIndicator />
                       </Select.Item>

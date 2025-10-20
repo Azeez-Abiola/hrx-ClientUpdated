@@ -14,10 +14,13 @@ import { DrawerForm } from '@/pages/admin/applications/drawer-form';
 
 const HiringRequestsTable = () => {
   const [openDrawer, setOpenDrawer] = useState<number | null>(null);
-  const handleOpenDrawer = (index: number) => setOpenDrawer(index);
+  const handleOpenDrawer = (index: number) => setOpenDrawer(index)
   const columns = useColumns(handleOpenDrawer);
   const navigate = useNavigate();
 
+  const handleCloseDrawer = () => {
+    setOpenDrawer(null)
+  }
 
   return (
     <Box bg='white' border='1px solid #EAECF0' rounded='16px' px={6} py={4}>
@@ -49,7 +52,7 @@ const HiringRequestsTable = () => {
           )}
         />
       </Box>
-      {openDrawer !== null && <Drawers component={<DrawerForm />} />}
+      <Drawers component={<DrawerForm />} isOpen={openDrawer !== null} onclose={handleCloseDrawer} />
     </Box>
   );
 }

@@ -21,6 +21,7 @@ export type Column<T = any> = {
 export type Columns = Column[];
 
 export type Applicant = {
+  id: number;
   image: string;
   name: string;
   email: string;
@@ -42,6 +43,7 @@ export type Applicant = {
 };
 
 export type Employee = {
+  id: number;
   image: string;
   name: string;
   email: string;

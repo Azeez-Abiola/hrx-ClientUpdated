@@ -31,7 +31,7 @@ export const NewInterviews = () => {
                 <Divider />
                 <RHFSelect name="vacantJobRoles" control={control} width={'60%'} collection={roleData} label="Vacant Job Roles" placeholder="Select Vacant Job Roles" />
                 <Divider />
-                <RHFSelect control={control} name="interviewers" width={'60%'} collection={interviewers} label="Interviewers" placeholder="Select Interviewers" />
+                <RHFSelect control={control} avatar multiple name="interviewers" width={'60%'} collection={interviewers} label="Interviewers" placeholder="Select Interviewers" />
                 <Divider />
             </form>
         </>
@@ -44,8 +44,9 @@ const interviewTypes = createListCollection({
 
 const interviewers = createListCollection({
     items: [
-        { label: 'Callover Supervisor', value: 'Callover Supervisor', department: 'Electrical', status: 'Open', location: 'Kano', gender: 'Both' },
-        { label: 'Mill Electrical Engineer', value: 'Mill Electrical Engineer', department: 'Electrical', status: 'Open', location: 'Kano', gender: 'Both' },
-        { label: 'Area Sales Representative, Ikeja', value: 'Area Sales Representative, Ikeja', department: 'Sales', status: 'Open', location: 'Kano', gender: 'Both' },
+        { label: 'Jerry Uke', value: 'jerryuke', avatar: '/images/jerry.png' },
+        { label: 'Saleem Aliyu', value: 'saleemaliyu', avatar: '/images/teni.png' },
+        { label: 'Debira Adisa', value: 'debiraadisa', avatar: '/images/debira.png' },
     ],
 })
+
