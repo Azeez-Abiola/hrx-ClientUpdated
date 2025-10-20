@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { FaRegClock } from 'react-icons/fa6';
 import useAuthStore from '@/store/auth';
 import { UseAvatar } from '@/components/ui/avatar';
+import { showSuccessToast } from '@/components/ui/toast';
 
 const AdminNavbar = () => {
   const navigate = useNavigate();
@@ -18,13 +19,18 @@ const AdminNavbar = () => {
 
   const handleLogout = () => {
     logoutUser();
-    console.log("You have logged out of your account");
     setTimeout(() => {
       navigate("/auth/login");
     }, 2000);
   };
 
   const initials = `${user?.firstName?.[0] || ''} ${user?.lastName?.[0] || ''}`.toUpperCase();
+
+  const iconButtons = [
+    { icon: FiSearch, onClick: () => console.log('Search clicked') },
+    { icon: TbSettings, onClick: () => navigate('/profile-settings') },
+    { icon: FiBell, onClick: () => console.log('Notifications clicked') },
+  ];
 
   return (
     <Box bg='white' position='relative'>
@@ -54,16 +60,18 @@ const AdminNavbar = () => {
         </HStack>
 
         <HStack color='gray.500' gap={6}>
-          <FiSearch size={20} cursor='pointer' color='#667085' />
-          <TbSettings size={20} cursor='pointer' color='#667085' onClick={() => navigate('/profile-settings')} />
-          <FiBell size={20} cursor='pointer' color='#667085' />
-          <Button variant='ghost' icon={<FaRegClock />} iconPosition='right'>
+          {iconButtons.map(({ icon: Icon, onClick }, index) => (
+            <Icon key={index} size={20} cursor='pointer' color='#667085' onClick={onClick} />
+          ))}
+          <Button variant='ghost' icon={<FaRegClock />} iconPosition='right' onClick={() => showSuccessToast('clocked in!')}>
             Clock in
           </Button>
 
           <Menu.Root unmountOnExit lazyMount>
             <Menu.Trigger asChild>
-              <UseAvatar initials={initials} src='/images/anthony.png' />
+              <Button>
+                <UseAvatar initials={initials} src='/images/anthony.png' />
+              </Button>
             </Menu.Trigger>
             <Portal>
               <Menu.Positioner>

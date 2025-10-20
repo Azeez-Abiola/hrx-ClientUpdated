@@ -17,6 +17,7 @@ interface LoginResponse {
 
 interface RefreshTokenResponse {
     accessToken: string;
+    refreshToken: string;
 }
 
 const REMEMBER_ME_KEY = 'remember_user';
@@ -41,13 +42,7 @@ export const loginUser = (payload: LoginPayload) => {
 export const refreshToken = () => {
     const refreshTokenValue = getRefreshToken();
     if (!refreshTokenValue) throw new Error("No refresh token available, please login again");
-    return http.post<RefreshTokenResponse>(
-        '/auth/refresh-token',
-        {},
-        {
-            headers: {
-                'x-refresh-token': refreshTokenValue,
-            },
-        }
-    );
+  return http.get<RefreshTokenResponse>('/auth/refresh-token', {
+    params: { refreshToken: refreshTokenValue },
+  });
 };

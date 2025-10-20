@@ -66,7 +66,7 @@ const routes: RouteObject[] = [
             path: "employees",
             children: [
               { index: true, element: <Employees /> },
-              { path: "kareem/0345", element: <EmployeeDetails /> }
+              { path: "employee/:id", element: <EmployeeDetails /> }
             ]
           },
           {

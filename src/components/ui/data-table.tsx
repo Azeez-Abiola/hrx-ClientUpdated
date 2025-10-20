@@ -118,7 +118,7 @@ export function DataTable<TData, TValue>({
             {getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className='!font-semibold !text-[#475467]'>
                     {!header.isPlaceholder &&
                       flexRender(header.column.columnDef.header, header.getContext())}
                   </TableHead>
@@ -170,7 +170,7 @@ export function DataTable<TData, TValue>({
                       )}
                     >
                       {row.getVisibleCells().map((cell) => (
-                        <TableCell key={cell.id} color='gray.500'>
+                        <TableCell key={cell.id} color='#475467'>
                           {flexRender(cell.column.columnDef.cell, cell.getContext())}
                         </TableCell>
                       ))}

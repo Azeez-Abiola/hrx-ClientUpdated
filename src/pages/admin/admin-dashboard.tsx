@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import flexBg from '@/assets/bgs/performance-bg.png';
 import AdminModules from '@/components/collection/admin-modules';
 import MetricCard from '@/components/common/cards/metric-card';
+import { showLoadingToast, showSuccessToast } from '@/components/ui/toast';
 
 function AdminDashboard() {
   return (
@@ -15,8 +16,8 @@ function AdminDashboard() {
             subText='Seamlessly manage the entire system by going through each.'
           />
           <HStack>
-            <Button>Watch demo</Button>
-            <Button variant='outline'>Learn more</Button>
+            <Button onClick={() => showLoadingToast('Loading...')}>Watch demo</Button>
+            <Button onClick={() => showSuccessToast('Success!')} variant='outline'>Learn more</Button>
           </HStack>
         </Flex>
 

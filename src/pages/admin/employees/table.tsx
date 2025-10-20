@@ -1,14 +1,34 @@
+import { useEffect, useState } from 'react';
 import { Box, Flex, HStack } from '@chakra-ui/react';
 import { PageTitle } from '@/components/common/page-title';
 import { SearchInput } from '@/components/ui/search-input';
 import { DownloadCsvButton, FilterButton } from '@/components/ui/button';
-import { DataTable } from '@/components/ui/data-table';
-import { Employee } from '@/utils/model';
+import { DataTable, PaginationMeta } from '@/components/ui/data-table';
+import { UsersList } from '@/utils/model';
 import { useColumns } from './columns';
-import { data } from '@/utils/data';
+import useUserStore from '@/store/users';
 
 const EmployeesTable = () => {
   const columns = useColumns();
+  const { users, loading, fetchAllUsers } = useUserStore();
+  const [page, setPage] = useState(1);
+  const limit = 10;
+
+  useEffect(() => {
+    fetchAllUsers({ page, limit });
+  }, [page, limit, fetchAllUsers]);
+
+  const server = users as unknown as import("@/utils/model").UsersListResponse | [];
+  const list = Array.isArray(server) ? [] : server.results ?? [];
+  const total = Array.isArray(server) ? 0 : server.total ?? 0;
+  const pageCount = Array.isArray(server) ? 1 : server.pageCount ?? 1
+
+  const pagination: PaginationMeta = {
+    total,
+    currentPage: page,
+    totalPages: pageCount,
+    pageSize: limit,
+  };
 
   return (
     <Box>
@@ -16,14 +36,18 @@ const EmployeesTable = () => {
         <PageTitle title='Employee Data' fontSize='20px' />
         <HStack gap={3} align='center'>
           <SearchInput />
-          <DownloadCsvButton onClick={() => {}} />
-          <FilterButton onClick={() => {}} />
+          <DownloadCsvButton onClick={() => { }} />
+          <FilterButton onClick={() => { }} />
         </HStack>
       </Flex>
 
-      <DataTable<Employee, unknown>
+      <DataTable<UsersList, unknown>
         columns={columns}
-        data={data.filter((item): item is Employee => (item as Employee).position !== undefined)}
+        data={list}
+        loading={loading}
+        pagination={pagination}
+        onPage={(p) => setPage(p)}
+        tableName="users"
       />
     </Box>
   );

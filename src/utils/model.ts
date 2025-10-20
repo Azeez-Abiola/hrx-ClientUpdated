@@ -6,6 +6,35 @@ export interface UserLogin {
   role: string
 }
 
+export interface UsersMetricsResponse {
+  userCount: number;
+  genderRatio: {
+    ratio: string | number;
+    model: string;
+  }
+  employeeOfTheMonth: number;
+}
+
+export interface UsersListResponse {
+  total: number;
+  limit: number;
+  offset: number;
+  pageCount: number;
+  results: UsersList[]
+}
+
+export interface UsersList {
+  _id: string;
+  firstName: string;
+  lastName: string;
+  role: string;
+  email: string;
+  phone: string;
+  isActive: boolean;
+  employeeId: string;
+  userStatus: string;
+}
+
 export interface Staff {
   profilePicture: string;
   name: string;
