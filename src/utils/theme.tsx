@@ -8,7 +8,7 @@ const system = createSystem(defaultConfig, {
           700: { value: '#475467' },
         },
         gray: {
-          700: { value: '#475467' },
+          500: { value: '#667085' },
         },
       },
     },

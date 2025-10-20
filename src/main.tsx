@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import routes from './routing/router.tsx';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import './index.css';
+import { ToasterHost } from './components/ui/toast.tsx';
 
 const queryClient = new QueryClient();
 const router = createBrowserRouter(routes);
@@ -13,6 +14,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider>
       <QueryClientProvider client={queryClient}>
+        <ToasterHost />
         <RouterProvider router={router} />
       </QueryClientProvider>
     </Provider>

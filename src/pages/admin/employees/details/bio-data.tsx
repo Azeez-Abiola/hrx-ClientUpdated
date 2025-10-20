@@ -3,8 +3,9 @@ import { EmployeeDataItem } from '@/components/collection/employee-data-item';
 import { PageTitle } from '@/components/common/page-title';
 import { Button } from '@/components/ui/button';
 import { Flex, HStack, Stack } from '@chakra-ui/react';
+import { UsersList } from '@/utils/model';
 
-const BioData = () => {
+const BioData = ({ user }: { user?: UsersList }) => {
   const navigate = useNavigate();
 
   return (
@@ -18,7 +19,7 @@ const BioData = () => {
       </Flex>
 
       <Stack>
-        {bioData.map((data, index) => (
+        {makeBioData(user).map((data, index) => (
           <EmployeeDataItem
             key={index}
             label={data.label}
@@ -31,14 +32,14 @@ const BioData = () => {
   );
 };
 
-const bioData = [
+const makeBioData = (u?: UsersList) => [
   {
     label: 'Surname',
-    value: 'Kareem',
+    value: u?.lastName ?? '_',
   },
   {
     label: 'Other names',
-    value: 'Adetula',
+    value: u?.firstName ?? '-',
   },
   {
     label: 'Home address',

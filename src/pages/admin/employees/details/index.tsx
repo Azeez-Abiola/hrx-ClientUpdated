@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation, useParams } from 'react-router-dom';
 import { Box, Flex, HStack, Stack, Tabs, Text } from '@chakra-ui/react';
 import { PageBreadcrumb } from '@/components/ui/page-breadcrumb';
 import { GradientTab } from '@/components/common/gradient-tab';
@@ -9,9 +10,13 @@ import SessionHistory from './session-history';
 import { PageTitle } from '@/components/common/page-title';
 import { Divider } from '@/components/ui/divider';
 import { UseAvatar } from '@/components/ui/avatar';
+import { UsersList } from '@/utils/model';
 
 const EmployeeDetails = () => {
   const [activeTab, setActiveTab] = useState('bio-data');
+  const { id } = useParams();
+  const { state } = useLocation();
+  const user = (state?.user as UsersList | undefined) || undefined;
 
   return (
     <>
@@ -19,7 +24,7 @@ const EmployeeDetails = () => {
         my={4}
         items={[
           { label: 'Employees Database', to: '/admin/employees' },
-          { label: 'Kareem Adetula', isCurrent: true },
+          { label: user ? `${user.firstName} ${user.lastName}` : `Employee ${id}`, isCurrent: true },
         ]}
       />
 
@@ -32,10 +37,12 @@ const EmployeeDetails = () => {
       >
         <Flex justify='space-between' align='center' py={5}>
           <HStack gap={4}>
-            <UseAvatar initials='KA' src='/images/anthony.png' size='2xl' />
+            <UseAvatar
+              initials={`${user?.firstName?.[0] ?? ''}${user?.lastName?.[0] ?? ''}`.toUpperCase()}
+              src='/images/anthony.png' size='2xl' />
             <Stack gap={3}>
-              <PageTitle title='Kareem Adetula' />
-              <Text color='gray.500'>ID- 0345</Text>
+              <PageTitle title={user ? `${user.firstName} ${user.lastName}` : 'Employee'} />
+              <Text color='gray.500'>{user?.employeeId ?? id}</Text>
             </Stack>
           </HStack>
 
@@ -64,7 +71,7 @@ const EmployeeDetails = () => {
         <Divider />
         <Box className='max-w-[936px] m-auto'>
           <AnimatedTabContent value='bio-data'>
-            <BioData />
+            <BioData user={user} />
           </AnimatedTabContent>
           <AnimatedTabContent value='security-settings'>
             <SecuritySettings />

@@ -23,3 +23,20 @@ body {
   background: white;
   background-color: white;
 }
+
+ [data-sonner-toast] [data-icon] {
+  width: 38px !important;
+  height: 38px !important;
+}
+
+.toast-close-button {
+  position: absolute;
+  right: 6px;
+  top: 50% !important;
+  transform: translateY(-50%);
+  background-color: white !important;
+  border: 'none';
+  cursor: 'pointer';
+  font-size: 20px;
+  padding: 8px;
+}

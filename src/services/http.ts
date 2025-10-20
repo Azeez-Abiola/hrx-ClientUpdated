@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { refreshToken } from './auth';
-// import toast from 'react-hot-toast';
 import { isErrorSuppressed, NETWORK_SUPPRESS_MS, startNetworkSuppression } from '@/utils/toast-guard';
 import { getUserToken, storeUserToken, storeRefreshToken, clearAuthTokens } from './cookies';
+import { showInfoToast } from '@/components/ui/toast';
 
 const axiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
@@ -11,14 +11,15 @@ const axiosInstance = axios.create({
 
 const http = {
   post: axiosInstance.post,
-  put: axiosInstance.put,
   get: axiosInstance.get,
-  delete: axiosInstance.delete,
   patch: axiosInstance.patch,
+  put: axiosInstance.put,
+  delete: axiosInstance.delete,
 };
 
 let isRefreshing = false;
 let failedRequestsQueue: Array<() => void> = [];
+
 
 function showNetworkToastOnce() {
   if (!isErrorSuppressed()) {
@@ -29,17 +30,19 @@ function showNetworkToastOnce() {
 
 axiosInstance.interceptors.request.use(
   (config) => {
-    const accessToken = getUserToken();
-    if (accessToken) {
-      config.headers = config.headers || {};
-      config.headers["x-auth-token"] = accessToken;
+    if (!config.url?.includes("/auth/refresh-token")) {
+      const accessToken = getUserToken();
+      if (accessToken) {
+        config.headers = config.headers || {};
+        (config.headers as any).Authorization = accessToken.startsWith("Bearer ") ? accessToken : `Bearer ${accessToken}`;
+      }
     }
     return config;
   },
   (error) => Promise.reject(error)
 );
 
-// call refresh token endpoint passing refreshToken (from login response) as x-refresh-token header 
+// call refresh token endpoint passing refreshToken (from login response) as param
 // set/store res as new accessToken and update axios instance with res (accessToken)
 // if refresh token is invalid/expiers (after 7 days), redirect to login page
 //  + network/timeout handling
@@ -52,25 +55,37 @@ axiosInstance.interceptors.response.use(
     const isNetwork = !error.response;
     const isOffline = typeof navigator !== 'undefined' && navigator && navigator.onLine === false;
 
-    if ((isTimeout || isNetwork || isOffline) && originalRequest?.url !== "/auth/refresh-token") {
+    if ((isTimeout || isNetwork || isOffline) && !originalRequest?.url?.includes("/auth/refresh-token")) {
       showNetworkToastOnce();
       (error as any).__networkToastShown = true;
       return Promise.reject(error);
     }
 
-    const statusCode = error.response?.statusCode;
+    const statusCode = error.response?.status;
     const message = error.response?.data?.message;
-    if (
-      (statusCode === 401 || message?.includes('Unauthorized') || message?.includes("Invalid token")) &&
-      !originalRequest._retry && originalRequest.url !== '/auth/refresh-token'
-    ) {
+    const needsRefresh =
+      (statusCode === 401 || statusCode === 403 ||
+        /unauthoriz|invalid|expired/i.test(String(message))) &&
+      !originalRequest._retry &&
+      !originalRequest?.url?.includes("/auth/refresh-token");
+
+    if (originalRequest?.url?.includes("/auth/refresh-token")) {
+      clearAuthTokens();
+      window.location.href = '/auth/login';
+      return Promise.reject(error);
+    }
+
+    if (needsRefresh) {
       originalRequest._retry = true;
       if (isRefreshing) {
         return new Promise((resolve) => {
           failedRequestsQueue.push(() => {
-            originalRequest.headers['x-auth-token'] = getUserToken();
+            const t = getUserToken();
+            if (originalRequest.headers && t) {
+              (originalRequest.headers as any).Authorization = t.startsWith("Bearer ") ? t : `Bearer ${t}`;
+            }
             resolve(axiosInstance(originalRequest));
-          })
+          });
         })
       };
 
@@ -80,13 +95,14 @@ axiosInstance.interceptors.response.use(
         const { data } = await refreshToken();
 
         storeUserToken(data.accessToken);
-        if (data.accessToken) {
-          storeRefreshToken(data.accessToken);
-        }
+        if (data.refreshToken) storeRefreshToken(data.refreshToken);
 
         setAuthTokenHeader(data.accessToken);
 
-        originalRequest.headers['x-auth-token'] = data.accessToken;
+        if (originalRequest.headers) {
+          (originalRequest.headers as any).Authorization =
+            data.accessToken.startsWith("Bearer ") ? data.accessToken : `Bearer ${data.accessToken}`;
+        }
 
         failedRequestsQueue.forEach(cb => cb());
         failedRequestsQueue = [];
@@ -94,8 +110,8 @@ axiosInstance.interceptors.response.use(
         return axiosInstance(originalRequest);
       } catch (refreshError) {
         clearAuthTokens();
-        window.location.href = '/auth/admin/login';
-        console.log('Session expired. Please log in again.');
+        showInfoToast('Session expired. Please log in again.');
+        window.location.href = '/auth/login';
         console.log('Refresh token error:', refreshError);
         return Promise.reject(refreshError);
       } finally {
@@ -108,7 +124,8 @@ axiosInstance.interceptors.response.use(
 );
 
 export const setAuthTokenHeader = (accessToken: string) => {
-  axiosInstance.defaults.headers.common['x-auth-token'] = accessToken;
+  axiosInstance.defaults.headers.common.Authorization =
+    accessToken.startsWith("Bearer ") ? accessToken : `Bearer ${accessToken}`;
 };
 
 export default http;

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Badge, Box, Flex, HStack, Image, Stack, Text } from '@chakra-ui/react';
+import { Badge, Box, Flex, HStack, Image, Skeleton, Stack, Text } from '@chakra-ui/react';
 import { Button, MoreButton } from '@/components/ui/button';
 import { UserAvatars } from '@/components/collection/user-avatars';
 import graph from '/icons/graph.svg';
@@ -31,6 +31,7 @@ interface CardProps {
 interface MetricCardProps {
   cardData: CardProps[];
   defaultWidth?: string | number;
+  loading?: boolean;
 }
 
 const TrendRow = ({ change, text }: { change?: string; text?: string }) => (
@@ -55,10 +56,18 @@ const SubText = ({ text }: { text?: string }) => (
   </Text>
 )
 
-const MetricCard = ({ cardData, defaultWidth = 'full' }: MetricCardProps) => {
+const MetricCard = ({ cardData, defaultWidth = 'full', loading = false }: MetricCardProps) => {
   return (
     <Flex w='full' gap={4} justify='start' wrap='wrap'>
-      {cardData.map((card, index) => {
+      {loading ? (
+        <HStack>
+          {[...Array(cardData?.length || 4)].map((_, index) => (
+            <Skeleton key={index} w="390px" height="188px" rounded='12px' variant='shine' />
+          ))}
+        </HStack>
+      ) : null}
+
+      {!loading && cardData.map((card, index) => {
         const showTrendUnderNumber = !!card.trend && !!card.graph;
         const { isTitleBold = false } = card;
 
@@ -86,7 +95,7 @@ const MetricCard = ({ cardData, defaultWidth = 'full' }: MetricCardProps) => {
               <HStack align='center' justify={(card.button || card.link || card.trend) ? 'space-between' : 'start'} gap={4}>
                 <Stack gap={0}>
                   <div className='flex items-end gap-2'>
-                    {card.number && (
+                    {card.number !== undefined && card.number !== null && (
                       <Text fontSize='36px' fontWeight='bold' color='black'>
                         {card.number}
                       </Text>
