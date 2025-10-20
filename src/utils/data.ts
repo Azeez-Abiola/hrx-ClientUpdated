@@ -18,6 +18,35 @@ const users = [
   "/images/temara.png",
 ];
 
+export const recruiters = createListCollection({
+  items: [
+    { label: 'Jerry Uke', value: 'jerryuke', avatar: '/images/jerry.png',email:'recruitment@uacnplc.com',phone:'+234 903 242 9938' },
+    { label: 'Saleem Aliyu', value: 'saleemaliyu', avatar: '/images/teni.png',email:'dekekwe@uacnplc.com',phone:'+234 903 242 9938' },
+    { label: 'Debira Adisa', value: 'debiraadisa', avatar: '/images/debira.png',email:'garaoye@uacnplc.com',phone:'+234 903 242 9938' },
+    { label:"Anthony Wolve",value:' anthonywolve ',avatar:"/images/anthony.png",email:'garaoye@uacnplc.com',phone:'+234 903 242 9938' },
+    { label:'David Dogeni',value:'daviddogeni',email:'ddogeni@uacnplc.com',phone:'+234 903 242 9938', avatar:"/images/boss.png"},
+    { label:'Micheal Adisa',value:'michealadisa',email:'michealadisa@uacnplc.com',phone:'+234 903 242 9938', avatar:"/images/micheal.png"},
+    { label:'Tamara Jide',value:' tamarajide',email:'tamarajide@uacnplc.com',phone:'+234 903 242 9938', avatar:"/images/temara.png"},
+  ],
+})
+
+export const applicationStages = createListCollection({
+  items: [
+    { label: 'New Applicants', value: 'new-applicants' },
+    { label: 'Invited Applicants', value: 'invited-applicants' },
+    { label: 'Recruitment Requests', value: 'recruitment-requests' },
+  ]
+})
+
+export const department = createListCollection({
+  items: [
+    { label: 'Human Resource', value: 'human-resource' },
+    { label: 'Marketing', value: 'marketing' },
+    { label: 'Sales', value: 'sales' },
+    { label: 'Operations', value: 'operations' },
+  ]
+})
+
 export const roleData = createListCollection({
   items: [
     {

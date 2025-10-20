@@ -33,6 +33,18 @@ export const NewInterviews = () => {
                 <Divider />
                 <RHFSelect control={control} avatar multiple name="interviewers" width={'60%'} collection={interviewers} label="Interviewers" placeholder="Select Interviewers" />
                 <Divider />
+                <RHFInput name="department" control={control} width={'60%'} label="Department" placeholder="Enter Department" />
+                <Divider />
+                <RHFSelect name="applicants" control={control} width={'60%'} collection={roleData} label="Applicants" placeholder="Select Applicants" />
+                <Divider />
+                <RHFInput name="interviewDate" control={control} width={'60%'} label="Interview Date" placeholder="Enter Interview Date" />
+                <Divider />
+                <RHFInput name="interviewStartTime" control={control} width={'60%'} label="Interview Start Time" placeholder="Enter Interview Start Time" />
+                <Divider />
+                <RHFInput name="interviewEndTime" control={control} width={'60%'} label="Interview End Time" placeholder="Enter Interview End Time" />
+                <Divider />
+                <RHFInput name="interviewVenue" control={control} width={'60%'} label="Interview Venue" placeholder="Enter Interview Venue" />
+                <Divider />
             </form>
         </>
     )

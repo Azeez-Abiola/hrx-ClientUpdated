@@ -191,7 +191,7 @@ export function RHFSelect<T extends FieldValues>({
                             <Avatar.Image src={item.avatar} alt={item.name} />
                             <Avatar.Fallback name={item.name} />
                           </Avatar.Root>}
-                        {renderItem ? renderItem(item) : item.label}
+                        {renderItem ? renderItem(item) : item.label || item.title}
                         <Select.ItemIndicator />
                       </Select.Item>
                     ))}

@@ -24,6 +24,7 @@ import EmployeePerformance from '@/pages/admin/performance/employee-performance'
 import DepartmentPerformanceDetails from "@/pages/admin/performance/dept-performance-details"
 import Layout from "@/pages/shared/layout"
 import ProfileSettings from "@/pages/shared/profile-settings"
+import { NewCaseStudy } from "@/pages/admin/applications/case-study/new-case-study"
 
 const routes: RouteObject[] = [
   {
@@ -57,7 +58,13 @@ const routes: RouteObject[] = [
                   ]
               },
               { path: 'documents', element: <Documents /> },
-              { path: 'case-study', element: <CaseStudy /> },
+              {
+                path: 'case-study', children:
+                  [
+                    { index: true, element: <CaseStudy /> },
+                    { path: 'new', element: <NewCaseStudy /> }
+                  ]
+              },
               { path: 'assessments', element: <Assessments /> },
               { path: 'settings', element: <Settings /> },
             ],

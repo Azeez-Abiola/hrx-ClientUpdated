@@ -7,10 +7,11 @@ export interface UserLogin {
 }
 
 export interface Staff {
-  profilePicture: string;
-  name: string;
+  avatar: string;
+  label: string;
+  value: string;
   email: string;
-  phoneNumber: string;
+  phone: string;
 }
 
 export interface Card {

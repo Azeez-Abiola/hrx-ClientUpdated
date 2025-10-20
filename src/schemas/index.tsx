@@ -37,8 +37,6 @@ export const NewInterviewsSchema = z.object({
   interviewStartTime: inputField('Enter interview start time'),
   interviewEndTime: inputField('Enter interview end time'),
   interviewVenue: inputField('Enter interview location')
-
-
 })
 
 export const DrawerSchema = z.object({
@@ -58,6 +56,35 @@ export const DrawerSchema = z.object({
   comments: inputField('Enter comments'),
 })
 
+export const CaseStudySchema = z.object({
+  role: selectArrayField('Enter role'),
+  department: selectArrayField('Enter department'),
+  applicationStage: selectArrayField('Enter application stage'),
+  recruiter: selectArrayField('Enter recruiter'),
+  duration: inputField('Enter duration'),
+  dueDate: inputField('Enter due date'),
+  caseStudy: inputField('Enter case study'),
+  submitedDate: inputField('Enter submited date'),
+})
+
+export const RecruiterSchema = z.object({
+  firstName: inputField('Enter name'),
+  lastName: inputField('Enter last name'),
+  email: inputField('Enter email'),
+  phoneNumber: inputField('Enter phone number'),
+})
+
+export const OrganizationalDetailsSchema = z.object({
+  organizationName: inputField('Enter organization name'),
+  organizationAddress: inputField('Enter organization address'),
+  organizationEmail: inputField('Enter organization email'),
+  postalCode: inputField('Enter organization phone number'),
+  organizationWebsite: inputField('Enter organization website'),
+})
+
+export type OrganizationalDetailsFormData = z.infer<typeof OrganizationalDetailsSchema>
+export type RecruiterFormData = z.infer<typeof RecruiterSchema>
+export type CaseStudyFormData = z.infer<typeof CaseStudySchema>
 export type DrawerFormData = z.infer<typeof DrawerSchema>
 export type InterviewsFormData = z.infer<typeof NewInterviewsSchema>
 export type ApplicationFormData = z.infer<typeof NewApplicationSchema>
