@@ -1,10 +1,12 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Avatar, Box, Flex, HStack, Image } from '@chakra-ui/react';
+import { Box, Flex, HStack, Image, Menu, Portal } from '@chakra-ui/react';
 import { FiBell, FiSearch } from 'react-icons/fi';
 import { TbSettings } from 'react-icons/tb';
 import logo from '@/assets/images/logo.png';
 import { Button } from '@/components/ui/button';
 import { FaRegClock } from 'react-icons/fa6';
+import useAuthStore from '@/store/auth';
+import { UseAvatar } from '@/components/ui/avatar';
 
 const AdminNavbar = () => {
   const navigate = useNavigate();
@@ -12,9 +14,20 @@ const AdminNavbar = () => {
   const handleLogoClick = () => {
     navigate('/admin/dashboard');
   };
+  const { user, logoutUser } = useAuthStore();
+
+  const handleLogout = () => {
+    logoutUser();
+    console.log("You have logged out of your account");
+    setTimeout(() => {
+      navigate("/auth/login");
+    }, 2000);
+  };
+
+  const initials = `${user?.firstName?.[0] || ''} ${user?.lastName?.[0] || ''}`.toUpperCase();
 
   return (
-    <Box bg='white'>
+    <Box bg='white' position='relative'>
       <Flex justify='space-between' pt={8} pb={4} px={10}>
         <HStack>
           <Image src={logo} alt='logo' onClick={handleLogoClick} cursor='pointer' />
@@ -42,15 +55,24 @@ const AdminNavbar = () => {
 
         <HStack color='gray.500' gap={6}>
           <FiSearch size={20} cursor='pointer' color='#667085' />
-          <TbSettings size={20} cursor='pointer' color='#667085' />
+          <TbSettings size={20} cursor='pointer' color='#667085' onClick={() => navigate('/profile-settings')} />
           <FiBell size={20} cursor='pointer' color='#667085' />
           <Button variant='ghost' icon={<FaRegClock />} iconPosition='right'>
             Clock in
           </Button>
-          <Avatar.Root>
-            <Avatar.Fallback name='Taiwo Famaks' />
-            <Avatar.Image src='images/anthony.png' />
-          </Avatar.Root>
+
+          <Menu.Root unmountOnExit lazyMount>
+            <Menu.Trigger asChild>
+              <UseAvatar initials={initials} src='/images/anthony.png' />
+            </Menu.Trigger>
+            <Portal>
+              <Menu.Positioner>
+                <Menu.Content className='bg-white'>
+                  <Menu.Item value='logout' className='text-dark font-medium' onClick={handleLogout}>Logout</Menu.Item>
+                </Menu.Content>
+              </Menu.Positioner>
+            </Portal>
+          </Menu.Root>
         </HStack>
       </Flex>
 
@@ -60,7 +82,7 @@ const AdminNavbar = () => {
         bg='linear-gradient(to right, #406771, #B35661, #B34417, #8A29E7, #CCA2F5)'
       />
     </Box>
-  );
+  )
 };
 
 const navLinks = [

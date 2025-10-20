@@ -7,10 +7,9 @@ import Reports from "@/pages/admin/reports"
 import Login from "@/pages/auth/login"
 import ForgotPassword from "@/pages/auth/forgot-password"
 import AdminDashboard from "@/pages/admin/admin-dashboard"
-import Layout from "@/pages/layout"
 import JobApplications from "@/pages/admin/applications/job-applications"
 import NewApplications from "@/pages/admin/applications/job-applications/new-application"
-import { NotFound } from "@/pages/not-found"
+import { NotFound } from "@/pages/shared/not-found"
 import Dashboard from "@/pages/admin/applications/dashboard"
 import Documents from "@/pages/admin/applications/documents"
 import CaseStudy from "@/pages/admin/applications/case-study"
@@ -23,6 +22,8 @@ import EmployeeDetails from "@/pages/admin/employees/details"
 import JobOpening from "@/pages/admin/applications/job-applications/job-opening"
 import EmployeePerformance from '@/pages/admin/performance/employee-performance';
 import DepartmentPerformanceDetails from "@/pages/admin/performance/dept-performance-details"
+import Layout from "@/pages/shared/layout"
+import ProfileSettings from "@/pages/shared/profile-settings"
 
 const routes: RouteObject[] = [
   {
@@ -30,6 +31,7 @@ const routes: RouteObject[] = [
     element: <Layout />,
     children: [
       { index: true, element: <Navigate to='/auth/login' replace /> },
+      { path: 'profile-settings', element: <ProfileSettings /> },
       {
         path: 'admin',
         children: [
@@ -80,7 +82,6 @@ const routes: RouteObject[] = [
           { path: 'reports', element: <Reports /> },
         ],
       },
-      { path: '*', element: <NotFound /> },
     ],
   },
 
@@ -103,4 +104,3 @@ const routes: RouteObject[] = [
 ];
 
 export default routes;
-

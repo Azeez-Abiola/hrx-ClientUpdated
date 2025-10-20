@@ -15,7 +15,6 @@ export const AnimatedTabContent = ({ value, children }: AnimatedTabContentProps)
         animationDuration: '1300ms',
         animationTimingFunction: 'ease-out',
       }}
-      px={6}
       py={6}
       maxW='1440px'
       margin='auto'

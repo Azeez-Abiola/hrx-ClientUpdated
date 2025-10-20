@@ -23,14 +23,14 @@ const SecuritySettings = () => {
       <Box>
         <Divider />
 
-        <HStack justify='space-between' py={5}>
+        <HStack justify='space-between'>
           <Text className='text-dark font-medium text-sm'>Account Role</Text>
           <RHFSelect readOnly collection={roles} name='role' control={control} placeholder='Admin Access' width='500px' />
         </HStack>
 
         <Divider />
 
-        <HStack justify='space-between' py={5}>
+        <HStack justify='space-between'>
           <Text className='text-dark font-medium text-sm'>Password</Text>
           <Stack gap={4}>
             <RHFInput control={control} type='password' placeholder='******' label='Current password' name='password' orientation='vertical' width='500px' readOnly />
@@ -44,7 +44,7 @@ const SecuritySettings = () => {
 
         <Divider />
 
-        <HStack justify='space-between' py={5}>
+        <HStack justify='space-between'>
           <Text className='text-dark font-medium text-sm'>Two-Factor Authentication</Text>
           <InputGroup
             className='bg-[#F9FAFB] border border-color[#D0D5DD] h-[3rem] rounded-[8px] px-3'
@@ -62,7 +62,7 @@ const SecuritySettings = () => {
 
         <Divider />
 
-        <HStack justify='space-between' py={5}>
+        <HStack justify='space-between'>
           <Text className='text-dark font-medium text-sm'>Login Notifications</Text>
           <Stack>
             <InputGroup
@@ -94,7 +94,7 @@ const SecuritySettings = () => {
 
         <Divider />
 
-        <HStack justify='space-between' py={5}>
+        <HStack justify='space-between'>
           <Text className='text-dark font-medium text-sm'>Deactivate Account</Text>
           <HStack align='end'>
             <RHFInput control={control} name='deactivate' readOnly placeholder='Temporarily disable account' label='Deactivate Account' orientation='vertical' width='340px' />
@@ -104,14 +104,13 @@ const SecuritySettings = () => {
 
         <Divider />
 
-        <HStack justify='space-between' py={5}>
+        <HStack justify='space-between'>
           <Text className='text-dark font-medium text-sm'>Export Data</Text>
           <HStack align='end'>
             <RHFInput control={control} name='export' readOnly placeholder='Kareem' label='Export data in downloadable format' orientation='vertical' width='371px' />
             <Button variant='purple'>Download Data</Button>
           </HStack>
         </HStack>
-
       </Box>
     </>
   );

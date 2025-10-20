@@ -294,50 +294,50 @@ export function RHFTextarea<T extends FieldValues>({
 }: TextareaProps<T>) {
   const { field, fieldState } = useController({ name, control });
   return (
-    <Field.Root orientation={orientation} invalid={!!fieldState.error} {...fieldProps}>
-      <Box>
-        <Field.Label
-          m={2}
-          pb={5}
-          w={'fit'}
-          color='#344054'
-          display={'flex'}
-          alignItems={'flex-start'}
-          flexDirection={'column'}
-        >
-          <Text>{label}</Text>
-          <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
-            {description}
-          </Text>
-        </Field.Label>
-      </Box>
-      <Textarea
-        {...textareaProps}
-        name={field.name}
-        ref={field.ref}
-        value={field.value ?? value}
-        onChange={(e) => field.onChange(e.target.value)}
-        onBlur={(e) => {
-          if (trimOnBlur) {
-            const v = (e.target.value ?? '').trim();
-            if (v !== field.value) field.onChange(v);
-          }
-          field.onBlur();
-        }}
-        disabled={disabled}
-        placeholder={placeholder}
-        readOnly={readOnly}
-        p={3}
-        color={readOnly ? '#475467' : 'black'}
-        bg={readOnly ? '#F9FAFB' : 'white'}
-        border={'1px solid #D0D5DD'}
-        rounded={'8px'}
-        minH={minH}
-        w={width}
-        size='sm'
-      />
-      {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
-    </Field.Root>
+    <div>
+      <Field.Root orientation={orientation} invalid={!!fieldState.error} {...fieldProps}>
+        <Box>
+          <Field.Label
+            w={'fit'}
+            color='#344054'
+            display={'flex'}
+            alignItems={'flex-start'}
+            flexDirection={'column'}
+          >
+            <Text>{label}</Text>
+            <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
+              {description}
+            </Text>
+          </Field.Label>
+        </Box>
+        <Textarea
+          {...textareaProps}
+          name={field.name}
+          ref={field.ref}
+          value={field.value ?? value}
+          onChange={(e) => field.onChange(e.target.value)}
+          onBlur={(e) => {
+            if (trimOnBlur) {
+              const v = (e.target.value ?? '').trim();
+              if (v !== field.value) field.onChange(v);
+            }
+            field.onBlur();
+          }}
+          disabled={disabled}
+          placeholder={placeholder}
+          readOnly={readOnly}
+          p={3}
+          color={readOnly ? '#475467' : 'black'}
+          bg={readOnly ? '#F9FAFB' : 'white'}
+          border={'1px solid #D0D5DD'}
+          rounded={'8px'}
+          minH={minH}
+          w={width}
+          size='sm'
+        />
+        {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
+      </Field.Root>
+    </div>
   );
 }
 

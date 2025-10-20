@@ -1,3 +1,11 @@
+export interface UserLogin {
+  _id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  role: string
+}
+
 export interface Staff {
   profilePicture: string;
   name: string;

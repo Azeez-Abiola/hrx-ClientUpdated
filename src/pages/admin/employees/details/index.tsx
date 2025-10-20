@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Avatar, Box, Flex, HStack, Stack, Tabs, Text } from '@chakra-ui/react';
+import { Box, Flex, HStack, Stack, Tabs, Text } from '@chakra-ui/react';
 import { PageBreadcrumb } from '@/components/ui/page-breadcrumb';
 import { GradientTab } from '@/components/common/gradient-tab';
 import { AnimatedTabContent } from '@/components/common/animated-tab-content';
@@ -8,6 +8,7 @@ import SecuritySettings from './settings';
 import SessionHistory from './session-history';
 import { PageTitle } from '@/components/common/page-title';
 import { Divider } from '@/components/ui/divider';
+import { UseAvatar } from '@/components/ui/avatar';
 
 const EmployeeDetails = () => {
   const [activeTab, setActiveTab] = useState('bio-data');
@@ -31,10 +32,7 @@ const EmployeeDetails = () => {
       >
         <Flex justify='space-between' align='center' py={5}>
           <HStack gap={4}>
-            <Avatar.Root size='2xl'>
-              <Avatar.Image src='/images/anthony.png' />
-              <Avatar.Fallback name='Kareem Adetula' />
-            </Avatar.Root>
+            <UseAvatar initials='KA' src='/images/anthony.png' size='2xl' />
             <Stack gap={3}>
               <PageTitle title='Kareem Adetula' />
               <Text color='gray.500'>ID- 0345</Text>
