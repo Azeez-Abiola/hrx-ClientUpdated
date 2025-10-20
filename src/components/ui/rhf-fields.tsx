@@ -184,14 +184,8 @@ export function RHFSelect<T extends FieldValues>({
                         p={1}
                         mb={1}
                         color='black'
-                        justifyContent={'start'}
                       >
-                        {avatar &&
-                          <Avatar.Root shape='full' size="xs">
-                            <Avatar.Image src={item.avatar} alt={item.name} />
-                            <Avatar.Fallback name={item.name} />
-                          </Avatar.Root>}
-                        {renderItem ? renderItem(item) : item.label || item.title}
+                        {renderItem ? renderItem(item) : item.label}
                         <Select.ItemIndicator />
                       </Select.Item>
                     ))}
@@ -201,6 +195,7 @@ export function RHFSelect<T extends FieldValues>({
             </Select.Root>
             {errorMsg && <Field.ErrorText>{errorMsg}</Field.ErrorText>}
           </Field.Root>
+          </div >
         );
       }}
     />
