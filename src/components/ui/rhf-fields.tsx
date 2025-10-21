@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Control, FieldPath, FieldValues, Controller, useController } from 'react-hook-form';
-import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box, Avatar, useSelectContext } from '@chakra-ui/react';
+import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box, useSelectContext } from '@chakra-ui/react';
+import { UseAvatar } from './avatar';
 
 const isMobile = window.innerWidth < 500;
 type BaseProps<T extends FieldValues> = {
@@ -96,12 +97,9 @@ export function RHFSelect<T extends FieldValues>({
 
     const { label, avatar } = items[0]
     return (
-      <Select.ValueText placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828'>
-        <Avatar.Root shape="rounded" size="2xs">
-          <Avatar.Image src={avatar} alt={label} />
-          <Avatar.Fallback name={label} />
-        </Avatar.Root>
-        {label}
+      <Select.ValueText display={'flex'} justifyContent={'center'} alignItems={'center'} placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828'>
+        <UseAvatar src={avatar} alt='employee image' initials={label} />
+        <Text ml={2}>{label}</Text>
       </Select.ValueText>
     )
   }
@@ -121,7 +119,6 @@ export function RHFSelect<T extends FieldValues>({
 
         return (
           <Field.Root orientation={orientation} justifyContent={'start'} invalid={!!fieldState.error} {...fieldProps}>
-
             <Box>
               <Field.Label
                 m={2}
@@ -179,13 +176,22 @@ export function RHFSelect<T extends FieldValues>({
                   <Select.Content p={2} zIndex='9999' bg='white'>
                     {collection.items.map((item: Option) => (
                       <Select.Item
+                        justifyContent={'start'}
                         item={item as any}
                         key={item.value ?? item.label}
                         p={1}
                         mb={1}
                         color='black'
                       >
-                        {renderItem ? renderItem(item) : item.label}
+                        {avatar &&
+                          <UseAvatar
+                            initials={item.label || item.title}
+                            src={item.avatar}
+                            alt={item.label}
+                            size='xs'
+                          />
+                        }
+                        {renderItem ? renderItem(item) : item.label || item.title}
                         <Select.ItemIndicator />
                       </Select.Item>
                     ))}
@@ -195,7 +201,6 @@ export function RHFSelect<T extends FieldValues>({
             </Select.Root>
             {errorMsg && <Field.ErrorText>{errorMsg}</Field.ErrorText>}
           </Field.Root>
-          </div >
         );
       }}
     />

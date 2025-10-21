@@ -13,8 +13,10 @@ export const DrawerForm = () => {
         <>
             <Flex justifyContent={'space-between'} mb={8} alignContent={'center'} borderBottom={'1px solid #EAECF0'} py={'1rem'}>
                 <HStack>
-                    <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} ><FiChevronsRight color="#98A2B3" /> </IconButton>
-                    <Box w={'2px'} h={'28px'} bg={'#F9FAFB'} />
+                    <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} >
+                        <FiChevronsRight color="#98A2B3" />
+                    </IconButton>
+                    <Divider bg={'#E8ECF0'} color={'red'} w={'2px'} h={'28px'} orientation="vertical" />
                     <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} > <FiArrowLeft color="#98A2B3" /> </IconButton>
                     <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} > <FiArrowRight color="#98A2B3" /> </IconButton>
                 </HStack>
@@ -26,7 +28,8 @@ export const DrawerForm = () => {
                         <Image src={candidate.image} className="size-[40px] mr-[12px]" />
                         <Box>
                             <Text fontWeight={'medium'} className=" text-[14px] text-[#101828]">{candidate.name}</Text>
-                            <Text color={'#475467'}>ID-0345</Text></Box>
+                            <Text color={'#475467'}>ID-0345</Text>
+                        </Box>
                     </Flex>
                 </Flex>
                 <Divider />

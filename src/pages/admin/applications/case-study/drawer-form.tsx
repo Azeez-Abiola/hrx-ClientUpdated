@@ -16,7 +16,7 @@ export const CaseStudyDrawer = () => {
             <Flex justifyContent={'space-between'} mb={8} alignContent={'center'} borderBottom={'1px solid #EAECF0'} py={'1rem'}>
                 <HStack>
                     <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} ><FiChevronsRight color="#98A2B3" /> </IconButton>
-                    <Box w={'2px'} h={'28px'} bg={'#F9FAFB'} />
+                    <Divider bg={'#E8ECF0'} color={'red'} w={'2px'} h={'28px'} orientation="vertical" />
                     <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} > <FiArrowLeft color="#98A2B3" /> </IconButton>
                     <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} > <FiArrowRight color="#98A2B3" /> </IconButton>
                 </HStack>

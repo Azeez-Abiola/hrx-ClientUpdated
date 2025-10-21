@@ -1,10 +1,11 @@
 
 import { Divider } from "@/components/ui/divider"
+import { FileUploads } from "@/components/ui/file-upload"
 import { RHFInput } from "@/components/ui/rhf-fields"
 import { RecruiterFormData } from "@/schemas"
-import { Box, FileUpload, Flex, Icon, IconButton, Text } from "@chakra-ui/react"
+import { Flex, IconButton, Text } from "@chakra-ui/react"
 import { useForm } from "react-hook-form"
-import { FiChevronsRight, FiUploadCloud } from "react-icons/fi"
+import { FiChevronsRight } from "react-icons/fi"
 
 export const NewRecruiter = () => {
     const { control } = useForm<RecruiterFormData>()
@@ -24,28 +25,7 @@ export const NewRecruiter = () => {
                 <Divider />
                 <RHFInput name="phoneNumber" control={control} width={'70%'} label="Phone Number" placeholder="Enter Phone Number" />
                 <Divider />
-
-
-                <FileUpload.Root  >
-                    <FileUpload.HiddenInput />
-                    <Flex w={'100%'} >
-                        <FileUpload.Label color={'#344054'} mr={20}>Photo</FileUpload.Label>
-                        <Box w={'60%'}>
-                            <FileUpload.Dropzone border={'1px solid #EAECF0'} rounded={'12px'} shadow={'sm'} w={'100%'} placeSelf={'center'} >
-                                <Icon border={'1px solid #EAECF0'} rounded={'8px'} padding={'10px'} className="size-[40px] shadow-sm" >
-                                    <FiUploadCloud />
-                                </Icon>
-                                <FileUpload.DropzoneContent>
-                                    <Flex>
-                                        <Text color={'#6941C6'} fontWeight={'medium'} mr={1}>Click to upload</Text> or drag and drop
-                                    </Flex>
-                                    <Box color="fg.muted">PDF, DOCS, (max. 20mb)</Box>
-                                </FileUpload.DropzoneContent>
-                            </FileUpload.Dropzone>
-                            <FileUpload.List />
-                        </Box>
-                    </Flex>
-                </FileUpload.Root>
+                <FileUploads label="Photo" />
             </form>
 
         </>
