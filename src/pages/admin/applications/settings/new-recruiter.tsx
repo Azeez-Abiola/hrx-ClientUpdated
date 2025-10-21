@@ -1,0 +1,33 @@
+
+import { Divider } from "@/components/ui/divider"
+import { FileUploads } from "@/components/ui/file-upload"
+import { RHFInput } from "@/components/ui/rhf-fields"
+import { RecruiterFormData } from "@/schemas"
+import { Flex, IconButton, Text } from "@chakra-ui/react"
+import { useForm } from "react-hook-form"
+import { FiChevronsRight } from "react-icons/fi"
+
+export const NewRecruiter = () => {
+    const { control } = useForm<RecruiterFormData>()
+    return (
+        <>
+            <Flex alignItems={'center'} justifyContent={'space-between'} w={'60%'}>
+                <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} ><FiChevronsRight color="#98A2B3" /> </IconButton>
+                <Text font={'18px'} fontWeight={'medium'}> Add Recruiter</Text>
+            </Flex >
+            <Divider />
+            <form>
+                <RHFInput name="firstName" control={control} width={'70%'} label="First Name" placeholder="Enter First Name" />
+                <Divider />
+                <RHFInput name="lastName" control={control} width={'70%'} label="Last Name" placeholder="Enter Last Name" />
+                <Divider />
+                <RHFInput name="email" control={control} width={'70%'} label="Email" placeholder="Enter Email" />
+                <Divider />
+                <RHFInput name="phoneNumber" control={control} width={'70%'} label="Phone Number" placeholder="Enter Phone Number" />
+                <Divider />
+                <FileUploads label="Photo" />
+            </form>
+
+        </>
+    )
+}

@@ -18,6 +18,35 @@ const users = [
   "/images/temara.png",
 ];
 
+export const recruiters = createListCollection({
+  items: [
+    { label: 'Jerry Uke', value: 'jerryuke', avatar: '/images/jerry.png',email:'recruitment@uacnplc.com',phone:'+234 903 242 9938' },
+    { label: 'Saleem Aliyu', value: 'saleemaliyu', avatar: '/images/teni.png',email:'dekekwe@uacnplc.com',phone:'+234 903 242 9938' },
+    { label: 'Debira Adisa', value: 'debiraadisa', avatar: '/images/debira.png',email:'garaoye@uacnplc.com',phone:'+234 903 242 9938' },
+    { label:"Anthony Wolve",value:' anthonywolve ',avatar:"/images/anthony.png",email:'garaoye@uacnplc.com',phone:'+234 903 242 9938' },
+    { label:'David Dogeni',value:'daviddogeni',email:'ddogeni@uacnplc.com',phone:'+234 903 242 9938', avatar:"/images/boss.png"},
+    { label:'Micheal Adisa',value:'michealadisa',email:'michealadisa@uacnplc.com',phone:'+234 903 242 9938', avatar:"/images/micheal.png"},
+    { label:'Tamara Jide',value:' tamarajide',email:'tamarajide@uacnplc.com',phone:'+234 903 242 9938', avatar:"/images/temara.png"},
+  ],
+})
+
+export const applicationStages = createListCollection({
+  items: [
+    { label: 'New Applicants', value: 'new-applicants' },
+    { label: 'Invited Applicants', value: 'invited-applicants' },
+    { label: 'Recruitment Requests', value: 'recruitment-requests' },
+  ]
+})
+
+export const department = createListCollection({
+  items: [
+    { label: 'Human Resource', value: 'human-resource' },
+    { label: 'Marketing', value: 'marketing' },
+    { label: 'Sales', value: 'sales' },
+    { label: 'Operations', value: 'operations' },
+  ]
+})
+
 export const roleData = createListCollection({
   items: [
     {
@@ -59,17 +88,21 @@ export const roleData = createListCollection({
 
 export const data: (Applicant | Employee)[] = [
   {
+    id: 1,
     image: kareemAdetula,
     name: 'Kareem Adetula',
     email: 'Kareem@gmail.com',
     role: 'Maintenance Supervisor (Electrical)',
     recruiter: 'Jerry Uke',
     duration: '24hrs',
+    startDate:'30th June, 2025 - 12:00pm',
     dueDate: '20th June, 2025 - 12:00pm',
     caseStudy: 'Assessment text.pdf',
     phoneNumber: '09032439938',
     gender: 'Male',
+    experience: 'Senior Staff',
     qualification: 'BSc of Science',
+    requiredSkills: 'HTML, CSS, JavaScript',
     resume: 'Kareem CV.pdf',
     status: 'Selected',
     age: 32,
@@ -79,6 +112,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 2,
     image: olayemiOgunkoya,
     name: 'Olayemi Ogunkoya',
     email: 'olayemi@gmail.com',
@@ -89,6 +123,7 @@ export const data: (Applicant | Employee)[] = [
     caseStudy: 'Assessment text.pdf',
     phoneNumber: '09032439938',
     gender: 'Male',
+    experience: 'Senior Staff',
     qualification: 'BSc of Science',
     resume: 'Olayemi CV.pdf',
     status: 'Invited',
@@ -99,6 +134,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 3,
     image: confidenceLilian,
     name: 'Confidence Lilian',
     email: 'lilian@gmail.com',
@@ -119,6 +155,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 4,
     image: kareemAdetula,
     name: 'Kareem Adetula',
     email: 'Kareem@gmail.com',
@@ -139,6 +176,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 5,
     image: olayemiOgunkoya,
     name: 'Olayemi Ogunkoya',
     email: 'olayemi@gmail.com',
@@ -159,6 +197,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 6,
     image: confidenceLilian,
     name: 'Confidence Lilian',
     email: 'lilian@gmail.com',
@@ -179,6 +218,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 7,
     image: kareemAdetula,
     name: 'Kareem Adetula',
     email: 'Kareem@gmail.com',
@@ -199,6 +239,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 8,
     image: olayemiOgunkoya,
     name: 'Olayemi Ogunkoya',
     email: 'olayemi@gmail.com',
@@ -219,6 +260,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 9,
     image: confidenceLilian,
     name: 'Confidence Lilian',
     email: 'lilian@gmail.com',
@@ -239,6 +281,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 10,
     image: kareemAdetula,
     name: 'Kareem Adetula',
     email: 'Kareem@gmail.com',
@@ -259,6 +302,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 11,
     image: olayemiOgunkoya,
     name: 'Olayemi Ogunkoya',
     email: 'olayemi@gmail.com',
@@ -279,6 +323,7 @@ export const data: (Applicant | Employee)[] = [
     workStatus: 'Active',
   },
   {
+    id: 12,
     image: confidenceLilian,
     name: 'Confidence Lilian',
     email: 'lilian@gmail.com',

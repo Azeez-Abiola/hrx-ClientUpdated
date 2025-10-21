@@ -31,7 +31,19 @@ export const NewInterviews = () => {
                 <Divider />
                 <RHFSelect name="vacantJobRoles" control={control} width={'60%'} collection={roleData} label="Vacant Job Roles" placeholder="Select Vacant Job Roles" />
                 <Divider />
-                <RHFSelect control={control} name="interviewers" width={'60%'} collection={interviewers} label="Interviewers" placeholder="Select Interviewers" />
+                <RHFSelect control={control} avatar multiple name="interviewers" width={'60%'} collection={interviewers} label="Interviewers" placeholder="Select Interviewers" />
+                <Divider />
+                <RHFInput name="department" control={control} width={'60%'} label="Department" placeholder="Enter Department" />
+                <Divider />
+                <RHFSelect name="applicants" control={control} width={'60%'} collection={roleData} label="Applicants" placeholder="Select Applicants" />
+                <Divider />
+                <RHFInput name="interviewDate" control={control} width={'60%'} label="Interview Date" placeholder="Enter Interview Date" />
+                <Divider />
+                <RHFInput name="interviewStartTime" control={control} width={'60%'} label="Interview Start Time" placeholder="Enter Interview Start Time" />
+                <Divider />
+                <RHFInput name="interviewEndTime" control={control} width={'60%'} label="Interview End Time" placeholder="Enter Interview End Time" />
+                <Divider />
+                <RHFInput name="interviewVenue" control={control} width={'60%'} label="Interview Venue" placeholder="Enter Interview Venue" />
                 <Divider />
             </form>
         </>
@@ -44,8 +56,9 @@ const interviewTypes = createListCollection({
 
 const interviewers = createListCollection({
     items: [
-        { label: 'Callover Supervisor', value: 'Callover Supervisor', department: 'Electrical', status: 'Open', location: 'Kano', gender: 'Both' },
-        { label: 'Mill Electrical Engineer', value: 'Mill Electrical Engineer', department: 'Electrical', status: 'Open', location: 'Kano', gender: 'Both' },
-        { label: 'Area Sales Representative, Ikeja', value: 'Area Sales Representative, Ikeja', department: 'Sales', status: 'Open', location: 'Kano', gender: 'Both' },
+        { label: 'Jerry Uke', value: 'jerryuke', avatar: '/images/jerry.png' },
+        { label: 'Saleem Aliyu', value: 'saleemaliyu', avatar: '/images/teni.png' },
+        { label: 'Debira Adisa', value: 'debiraadisa', avatar: '/images/debira.png' },
     ],
 })
+

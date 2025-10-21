@@ -36,10 +36,11 @@ export interface UsersList {
 }
 
 export interface Staff {
-  profilePicture: string;
-  name: string;
+  avatar: string;
+  label: string;
+  value: string;
   email: string;
-  phoneNumber: string;
+  phone: string;
 }
 
 export interface Card {
@@ -58,12 +59,14 @@ export type Column<T = any> = {
 export type Columns = Column[];
 
 export type Applicant = {
+  id: number;
   image: string;
   name: string;
   email: string;
   role: string;
   recruiter: string;
   duration: string;
+  startDate: string;
   dueDate: string;
   caseStudy: string;
   phoneNumber: string;
@@ -72,9 +75,13 @@ export type Applicant = {
   age: number;
   qualification: string;
   resume: string;
+  experience: string;
+  position: string;
+  requiredSkills: string;
 };
 
 export type Employee = {
+  id: number;
   image: string;
   name: string;
   email: string;

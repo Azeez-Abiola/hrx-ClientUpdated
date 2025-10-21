@@ -10,7 +10,7 @@ export const useColumns = (handleOpenDrawer: (index: number) => void): ColumnDef
     {
       accessorKey: 'Select',
       header: () => (
-        <Checkbox.Root>
+        <Checkbox.Root >
           <Checkbox.HiddenInput />
           <Checkbox.Control />
         </Checkbox.Root>
@@ -90,12 +90,12 @@ export const useColumns = (handleOpenDrawer: (index: number) => void): ColumnDef
       ),
     },
     {
-      accessorKey: 'arrow',
+      accessorKey: 'id',
       header: '',
       cell: (row: any) => (
         <>
           <LuArrowRight
-            onClick={() => handleOpenDrawer(row.index)}
+            onClick={() => handleOpenDrawer(row.getValue('id'))}
             cursor="pointer"
             size="15px"
           />
