@@ -22,7 +22,7 @@ export const Drawers: React.FC<DrawerProps> = ({ component, isOpen, onclose }) =
             <Portal>
                 <Drawer.Backdrop bg={'#0C111D33'} />
                 <Drawer.Positioner>
-                    <Drawer.Content p={2} overflow={'scroll'}>
+                    <Drawer.Content bg={'white'} p={2} overflow={'scroll'}>
                         <Drawer.CloseTrigger onClick={onclose}>
                             <CloseButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} onClick={onclose} />
                         </Drawer.CloseTrigger>

@@ -12,7 +12,7 @@ export const FileUploads: React.FC<UploadProps> = ({ label }) => {
                 <Flex w={'100%'} >
                     <FileUpload.Label color={'#344054'} mr={20}>{label}</FileUpload.Label>
                     <Box w={'60%'}>
-                        <FileUpload.Dropzone border={'1px solid #EAECF0'} rounded={'12px'} shadow={'sm'} w={'100%'} placeSelf={'center'} >
+                        <FileUpload.Dropzone border={'1px solid #EAECF0'} bg={'white'} rounded={'12px'} shadow={'sm'} w={'100%'} placeSelf={'center'} >
                             <Icon border={'1px solid #EAECF0'} rounded={'8px'} padding={'10px'} className="size-[40px] shadow-sm" >
                                 <FiUploadCloud />
                             </Icon>
