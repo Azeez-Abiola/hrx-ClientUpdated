@@ -20,19 +20,48 @@ export interface UsersListResponse {
   limit: number;
   offset: number;
   pageCount: number;
-  results: UsersList[]
+  results: User[]
 }
 
-export interface UsersList {
+export interface User {
   _id: string;
   firstName: string;
   lastName: string;
+  department: string;
   role: string;
   email: string;
   phone: string;
   isActive: boolean;
   employeeId: string;
   userStatus: string;
+  homeAddress: string;
+  sex: string;
+  age: number | string;
+  dateOfBirth: string;
+  nationality: string;
+  stateOfOrigin: string;
+  socialLinks: string[];
+  createdAt: string;
+}
+
+export interface UserSessionsResponse {
+  total: number;
+  limit: number;
+  offset: number;
+  pageCount: number;
+  results: UserSession[];
+}
+
+export interface UserSession {
+  _id: string;
+  user: User;
+  ipAddress: string;
+  location: string;
+  deviceName: string;
+  userAgent: string;
+  isActive: boolean;
+  loginAt: string;
+  createdAt: string;
 }
 
 export interface Staff {

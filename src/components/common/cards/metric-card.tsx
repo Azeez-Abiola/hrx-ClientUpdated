@@ -62,7 +62,7 @@ const MetricCard = ({ cardData, defaultWidth = 'full', loading = false }: Metric
       {loading ? (
         <HStack>
           {[...Array(cardData?.length || 4)].map((_, index) => (
-            <Skeleton key={index} w="390px" height="188px" rounded='12px' variant='shine' />
+            <Skeleton key={index} w={defaultWidth} height="188px" rounded='12px' />
           ))}
         </HStack>
       ) : null}

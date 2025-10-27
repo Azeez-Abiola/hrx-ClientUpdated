@@ -9,7 +9,7 @@ interface StaffDetails {
   };
 }
 
-export const SettingsCards: React.FC<StaffDetails> = ({ staffs }) => {
+export const SettingsCard: React.FC<StaffDetails> = ({ staffs }) => {
   return (
     <Grid templateColumns={'repeat(3, 1fr)'} alignContent={'center'} justifyItems={'center'} mt={5} w={'100%'} gap={'10px'} >
       {staffs.items.map((staff) => {

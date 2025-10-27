@@ -6,7 +6,7 @@ import { Divider } from '../ui/divider';
 
 interface BioDataItemProps {
   label: string;
-  value: string | string[];
+  value: string | string[] | number;
   textarea?: boolean;
   select?: boolean;
 }

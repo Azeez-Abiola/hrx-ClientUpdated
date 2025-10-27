@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
-import { Flex, Image, Box, Heading, VStack, Text, Field, Input, Stack } from '@chakra-ui/react';
+import { Flex, Image, Box, Heading, VStack, Text, Stack } from '@chakra-ui/react';
 import { Button } from '@/components/ui/button';
 import { zodResolver } from '@hookform/resolvers/zod';
 
@@ -11,7 +11,7 @@ import { RHFInput } from '@/components/ui/rhf-fields';
 import { ForgotPasswordFormData, forgotPasswordSchema } from '@/schemas';
 
 const ForgotPassword = () => {
-  const { control, register, handleSubmit, watch, reset } = useForm<ForgotPasswordFormData>({
+  const { control } = useForm<ForgotPasswordFormData>({
     resolver: zodResolver(forgotPasswordSchema),
   });
 
@@ -33,12 +33,13 @@ const ForgotPassword = () => {
           <Box w={'360px'} h='full'>
             <VStack mb={3}>
               <Image src={logo} />
-              <Heading color='black'>Reset Password</Heading>
-              <Text color={'gray.700'}>Enter your email to reset your password</Text>
+              <Heading className='text-[#101828] text-[30px] font-bold mt-4'>Reset Password</Heading>
+              <Text color='#475467'>Enter your email to reset your password</Text>
             </VStack>
 
-            <Stack gap={4}>
+            <Stack gap={4} mt={6}>
               <RHFInput
+                orientation='vertical'
                 name='email'
                 type='email'
                 control={control}

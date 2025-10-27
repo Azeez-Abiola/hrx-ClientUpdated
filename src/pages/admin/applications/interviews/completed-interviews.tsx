@@ -1,4 +1,4 @@
-import { ListCard } from "@/components/common/cards/list-cards"
+import { ListCard } from "@/components/common/cards/list-card"
 import { PageTitle } from "@/components/common/page-title";
 import { MoreButton } from "@/components/ui/button";
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";

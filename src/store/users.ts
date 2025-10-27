@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import http from "@/services/http";
 import endpoints from "@/services/endpoints";
-import { UsersListResponse, UsersMetricsResponse } from "@/utils/model";
+import { UserSessionsResponse, UsersListResponse, UsersMetricsResponse } from "@/utils/model";
 import { showErrorToast } from "@/components/ui/toast";
 
 interface UserStore {
@@ -12,6 +12,11 @@ interface UserStore {
   fetchAllUsers: (params?: { page?: number; limit?: number }) => Promise<void>;
   disabled: boolean;
   disableUser: (userId: string) => Promise<void>;
+  userSessions: UserSessionsResponse | null;
+  fetchUserSessions: (params: { page?: number; limit?: number; userId: string }) => Promise<void>;
+  metricsError: string | null;
+  usersError: string | null;
+  sessionsError: string | null;
 }
 
 const useUserStore = create<UserStore>((set) => ({
@@ -19,6 +24,10 @@ const useUserStore = create<UserStore>((set) => ({
   usersMetrics: null,
   users: [],
   disabled: false,
+  userSessions: null,
+  metricsError: null,
+  usersError: null,
+  sessionsError: null,
 
   fetchUsersMetrics: async () => {
     try {
@@ -27,7 +36,7 @@ const useUserStore = create<UserStore>((set) => ({
       set({ usersMetrics: response.data });
     } catch (error: any) {
       const errorMsg = error?.response?.data?.message || "Failed to fetch user metrics. Try again.";
-      showErrorToast(errorMsg);
+      set({ metricsError: errorMsg });
     } finally {
       set({ loading: false });
     }
@@ -40,7 +49,7 @@ const useUserStore = create<UserStore>((set) => ({
       set({ users: response.data });
     } catch (error: any) {
       const errorMsg = error?.response?.data?.message || "Failed to fetch users. Try again.";
-      showErrorToast(errorMsg);
+      set({ usersError: errorMsg });
     } finally {
       set({ loading: false });
     }
@@ -57,7 +66,20 @@ const useUserStore = create<UserStore>((set) => ({
     } finally {
       set({ loading: false });
     }
-  }
+  },
+
+  fetchUserSessions: async ({ userId, page = 1, limit = 10 }: { userId: string; page?: number; limit?: number }) => {
+    try {
+      set({ loading: true });
+      const response = await http.get<UserSessionsResponse>(endpoints.userSessions(userId), { params: { page, limit } });
+      set({ userSessions: response.data });
+    } catch (error: any) {
+      const errorMsg = error?.response?.data?.message || "Failed to fetch user sessions. Try again.";
+      set({ sessionsError: errorMsg });
+    } finally {
+      set({ loading: false });
+    }
+  },
 }));
 
 export default useUserStore;

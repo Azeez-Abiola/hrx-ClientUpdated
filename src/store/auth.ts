@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { UserLogin } from "../utils/model";
 import { clearAuthTokens, storeRefreshToken, storeUserToken } from "../services/cookies";
+import { showInfoToast } from "@/components/ui/toast";
 
 export interface AuthStore {
     user: UserLogin | null;
@@ -21,6 +22,7 @@ const useAuthStore = create<AuthStore>()(
             logoutUser: () => {
                 clearAuthTokens();
                 set({ user: null })
+                showInfoToast('You have been logged out.');
             },
         }),
         {
@@ -30,9 +32,9 @@ const useAuthStore = create<AuthStore>()(
     )
 );
 
-export const isSuperAdmin = () => {
+export const isAdmin = () => {
     const user = useAuthStore.getState().user;
-    return user?.role === "super-admin";
+    return user?.role === "admin";
 };
 
 export default useAuthStore;

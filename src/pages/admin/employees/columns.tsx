@@ -1,12 +1,13 @@
 import { Checkbox, Stack, HStack } from '@chakra-ui/react';
-import type { UsersList } from '@/utils/model';
+import type { User } from '@/utils/model';
 import type { ColumnDef } from '@tanstack/react-table';
 import { LuArrowRight } from 'react-icons/lu';
 import { useNavigate } from 'react-router';
 import { UseAvatar } from '@/components/ui/avatar';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { formatDate } from '@/utils/lib';
 
-export const useColumns = (): ColumnDef<UsersList, unknown>[] => {
+export const useColumns = (): ColumnDef<User, unknown>[] => {
   const navigate = useNavigate();
 
   return [
@@ -34,7 +35,7 @@ export const useColumns = (): ColumnDef<UsersList, unknown>[] => {
           <HStack>
             <UseAvatar src='/images/anthony.png' alt='employee image' initials={initials} />
             <Stack>
-              <span className='font-semibold text-[#475467]'>{u.firstName} {u.lastName}</span>
+              <span className='font-semibold text-[#475467] capitalize'>{u.firstName} {u.lastName}</span>
               <span className='text-[#475467]'>{u.employeeId}</span>
             </Stack>
           </HStack>
@@ -58,8 +59,12 @@ export const useColumns = (): ColumnDef<UsersList, unknown>[] => {
       header: 'Role',
     },
     {
-      accessorKey: 'joined',
+      accessorKey: 'createdAt',
       header: 'Joined on',
+      cell: ({ row }) => {
+        const user = row.original;
+        return <span className='text-[#475467] text-sm'>{formatDate(user.createdAt)}</span>;
+      }
     },
     {
       accessorKey: 'userStatus',
@@ -85,7 +90,7 @@ export const useColumns = (): ColumnDef<UsersList, unknown>[] => {
             size={'15px'}
             onClick={(e) => {
               e.stopPropagation();
-              navigate(`employee/${u._id}`, { state: { user: u } });
+              navigate(`${u._id}`, { state: { user: u } });
             }} />
         );
       },

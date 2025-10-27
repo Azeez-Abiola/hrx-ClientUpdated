@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { refreshToken } from './auth';
-import { isErrorSuppressed, NETWORK_SUPPRESS_MS, startNetworkSuppression } from '@/utils/toast-guard';
 import { getUserToken, storeUserToken, storeRefreshToken, clearAuthTokens } from './cookies';
-import { showInfoToast } from '@/components/ui/toast';
+import { isErrorSuppressed, NETWORK_SUPPRESS_MS, startNetworkSuppression } from '@/utils/toast-guard';
+import { showErrorToast, showInfoToast } from '@/components/ui/toast';
 
 const axiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
@@ -20,10 +20,9 @@ const http = {
 let isRefreshing = false;
 let failedRequestsQueue: Array<() => void> = [];
 
-
 function showNetworkToastOnce() {
   if (!isErrorSuppressed()) {
-    console.log('Error in network connection. Check your internet and try again.');
+    showErrorToast('Error in network connection. Check your internet and try again.');
     startNetworkSuppression(NETWORK_SUPPRESS_MS);
   }
 }

@@ -4,13 +4,14 @@ import { PageTitle } from '@/components/common/page-title';
 import { SearchInput } from '@/components/ui/search-input';
 import { DownloadCsvButton, FilterButton } from '@/components/ui/button';
 import { DataTable, PaginationMeta } from '@/components/ui/data-table';
-import { UsersList } from '@/utils/model';
+import { User } from '@/utils/model';
 import { useColumns } from './columns';
 import useUserStore from '@/store/users';
+import { Error } from '@/components/ui/error';
 
 const EmployeesTable = () => {
   const columns = useColumns();
-  const { users, loading, fetchAllUsers } = useUserStore();
+  const { users, loading, fetchAllUsers, usersError } = useUserStore();
   const [page, setPage] = useState(1);
   const limit = 10;
 
@@ -30,6 +31,8 @@ const EmployeesTable = () => {
     pageSize: limit,
   };
 
+  if (usersError) return <Error />;
+
   return (
     <Box>
       <Flex justify='space-between' className='mt-10'>
@@ -41,7 +44,7 @@ const EmployeesTable = () => {
         </HStack>
       </Flex>
 
-      <DataTable<UsersList, unknown>
+      <DataTable<User, unknown>
         columns={columns}
         data={list}
         loading={loading}

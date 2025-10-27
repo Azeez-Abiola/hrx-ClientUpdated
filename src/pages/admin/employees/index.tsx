@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Flex, HStack } from '@chakra-ui/react';
 import { PageTitle } from '@/components/common/page-title';
 import { Button } from '@/components/ui/button';
@@ -8,6 +9,7 @@ import EmployeesTable from './table';
 import useUserStore from '@/store/users';
 
 const Employees = () => {
+  const navigate = useNavigate();
   const { usersMetrics, loading, fetchUsersMetrics } = useUserStore();
 
   useEffect(() => {
@@ -27,12 +29,6 @@ const Employees = () => {
       number: usersMetrics?.genderRatio?.ratio ?? '0:0',
       users,
     },
-    {
-      icon: '/icons/employees.svg',
-      title: 'Employee of the month',
-      number: usersMetrics?.employeeOfTheMonth ?? 0,
-      menu: true,
-    },
   ]), [usersMetrics]);
 
   return (
@@ -43,10 +39,10 @@ const Employees = () => {
           <Button variant='outline' icon={<FaPlus />}>
             Create New Department
           </Button>
-          <Button icon={<FaPlus />}>Onboard Employee</Button>
+          <Button icon={<FaPlus />} onClick={() => navigate('/admin/employees/onboard')}>Onboard Employee</Button>
         </HStack>
       </Flex>
-      <MetricCard cardData={cardData} loading={loading} />
+      <MetricCard cardData={cardData} loading={loading} defaultWidth='389px' />
       <EmployeesTable />
     </>
   );

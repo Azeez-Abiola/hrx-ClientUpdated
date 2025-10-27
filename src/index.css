@@ -24,6 +24,13 @@ body {
   background-color: white;
 }
 
+.gradient-button {
+  background: linear-gradient(to right, #406771, #B35661, #B34417, #8A29E7, #CCA2F5) !important;
+  border: none !important;
+  color: white !important;
+  border-radius: 8px !important;
+}
+
  [data-sonner-toast] [data-icon] {
   width: 38px !important;
   height: 38px !important;
@@ -39,4 +46,11 @@ body {
   cursor: 'pointer';
   font-size: 20px;
   padding: 8px;
+}
+
+.swal-cancel {
+  border: 1px solid #D0D5DD !important;
+  background: white !important;
+  color: black !important;
+  border-radius: 8px !important;
 }

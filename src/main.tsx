@@ -6,6 +6,7 @@ import routes from './routing/router.tsx';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import './index.css';
 import { ToasterHost } from './components/ui/toast.tsx';
+import NetworkListener from './components/system/network-listener.tsx';
 
 const queryClient = new QueryClient();
 const router = createBrowserRouter(routes);
@@ -15,6 +16,7 @@ createRoot(document.getElementById('root')!).render(
     <Provider>
       <QueryClientProvider client={queryClient}>
         <ToasterHost />
+        <NetworkListener />
         <RouterProvider router={router} />
       </QueryClientProvider>
     </Provider>

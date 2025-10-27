@@ -10,13 +10,13 @@ import SessionHistory from './session-history';
 import { PageTitle } from '@/components/common/page-title';
 import { Divider } from '@/components/ui/divider';
 import { UseAvatar } from '@/components/ui/avatar';
-import { UsersList } from '@/utils/model';
+import { User } from '@/utils/model';
 
 const EmployeeDetails = () => {
   const [activeTab, setActiveTab] = useState('bio-data');
   const { id } = useParams();
   const { state } = useLocation();
-  const user = (state?.user as UsersList | undefined) || undefined;
+  const user = (state?.user as User | undefined) || undefined;
 
   return (
     <>
@@ -46,23 +46,24 @@ const EmployeeDetails = () => {
             </Stack>
           </HStack>
 
-          <Tabs.List className='border border-color[#D0D5DD] rounded-lg shadow-sm'>
+          <Tabs.List className='border border-color[#D0D5DD] rounded-lg shadow-sm flex items-center h-[40px]'>
             <GradientTab
               variant='secondary'
               value='bio-data'
               activeTab={activeTab}
-              borderRight='1px solid #D0D5DD'
             >
               Bio Data
             </GradientTab>
+            <Divider orientation='vertical' h='40px' />
             <GradientTab
               variant='secondary'
               value='security-settings'
               activeTab={activeTab}
-              borderRight='1px solid #D0D5DD'
             >
               Security Settings
             </GradientTab>
+            <Divider orientation='vertical' h='40px' />
+
             <GradientTab variant='secondary' value='session-history' activeTab={activeTab}>
               Session History
             </GradientTab>
@@ -74,10 +75,10 @@ const EmployeeDetails = () => {
             <BioData user={user} />
           </AnimatedTabContent>
           <AnimatedTabContent value='security-settings'>
-            <SecuritySettings />
+            <SecuritySettings user={user} />
           </AnimatedTabContent>
           <AnimatedTabContent value='session-history'>
-            <SessionHistory />
+            <SessionHistory user={user} />
           </AnimatedTabContent>
         </Box>
       </Tabs.Root>

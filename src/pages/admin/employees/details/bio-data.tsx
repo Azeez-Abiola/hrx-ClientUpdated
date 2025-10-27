@@ -3,9 +3,9 @@ import { EmployeeDataItem } from '@/components/collection/employee-data-item';
 import { PageTitle } from '@/components/common/page-title';
 import { Button } from '@/components/ui/button';
 import { Flex, HStack, Stack } from '@chakra-ui/react';
-import { UsersList } from '@/utils/model';
+import { User } from '@/utils/model';
 
-const BioData = ({ user }: { user?: UsersList }) => {
+const BioData = ({ user }: { user?: User }) => {
   const navigate = useNavigate();
 
   return (
@@ -32,7 +32,7 @@ const BioData = ({ user }: { user?: UsersList }) => {
   );
 };
 
-const makeBioData = (u?: UsersList) => [
+const makeBioData = (u?: User) => [
   {
     label: 'Surname',
     value: u?.lastName ?? '_',
@@ -43,36 +43,35 @@ const makeBioData = (u?: UsersList) => [
   },
   {
     label: 'Home address',
-    value:
-      'Somewhere on the island shaaaaaaa. note to dev: this is a longer two/three linespaced textbox',
+    value: u?.homeAddress ?? '-',
   },
   {
     label: 'Telephone',
-    value: '+234 903 242 9938',
+    value: u?.phone ?? '-',
   },
   {
     label: 'Email',
-    value: 'uix.tamara@gmail.com',
+    value: u?.email ?? '-',
   },
   {
     label: 'Sex',
-    value: 'Male',
+    value: u?.sex ?? '-',
   },
   {
     label: 'Age',
-    value: '45',
+    value: u?.age ?? '-',
   },
   {
     label: 'Date of Birth',
-    value: '18th December, 2001',
+    value: u?.dateOfBirth ?? '-',
   },
   {
     label: 'Nationality',
-    value: 'Nigerian',
+    value: u?.nationality ?? '-',
   },
   {
     label: 'State of Origin',
-    value: 'Delta State',
+    value: u?.stateOfOrigin ?? '-',
   },
   {
     label: 'Social profiles',

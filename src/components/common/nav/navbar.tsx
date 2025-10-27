@@ -5,35 +5,51 @@ import { TbSettings } from 'react-icons/tb';
 import logo from '@/assets/images/logo.png';
 import { Button } from '@/components/ui/button';
 import { FaRegClock } from 'react-icons/fa6';
-import useAuthStore from '@/store/auth';
+import useAuthStore, { isAdmin } from '@/store/auth';
 import { UseAvatar } from '@/components/ui/avatar';
-import { showSuccessToast } from '@/components/ui/toast';
+import { showInfoToast, showSuccessToast } from '@/components/ui/toast';
+import Swal from "sweetalert2";
 
 const AdminNavbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const handleLogoClick = () => {
-    navigate('/admin/dashboard');
-  };
+
   const { user, logoutUser } = useAuthStore();
 
+  const handleLogoClick = () => {
+    navigate(isAdmin() ? '/admin/dashboard' : '/user/dashboard');
+  };
+
   const handleLogout = () => {
-    logoutUser();
-    setTimeout(() => {
-      navigate("/auth/login");
-    }, 2000);
+    Swal.fire({
+      icon: 'question',
+      text: 'Are you sure you want to log out?',
+      showCancelButton: true,
+      showConfirmButton: true,
+      confirmButtonText: 'Yes, log out',
+      cancelButtonText: 'Stay logged in',
+      customClass: {
+        confirmButton: 'gradient-button',
+        cancelButton: 'swal-cancel'
+      }
+    }).then((result) => {
+      if (result.isConfirmed) {
+        logoutUser();
+        navigate("/auth/login");
+      }
+    })
   };
 
   const initials = `${user?.firstName?.[0] || ''} ${user?.lastName?.[0] || ''}`.toUpperCase();
 
   const iconButtons = [
-    { icon: FiSearch, onClick: () => console.log('Search clicked') },
+    { icon: FiSearch, onClick: () => showInfoToast('Search clicked') },
     { icon: TbSettings, onClick: () => navigate('/profile-settings') },
-    { icon: FiBell, onClick: () => console.log('Notifications clicked') },
+    { icon: FiBell, onClick: () => showInfoToast('Notifications clicked') },
   ];
 
   return (
-    <Box bg='white' position='relative'>
+    <Box bg={isAdmin() ? 'white' : '#475467'} position='relative'>
       <Flex justify='space-between' pt={8} pb={4} px={10}>
         <HStack>
           <Image src={logo} alt='logo' onClick={handleLogoClick} cursor='pointer' />

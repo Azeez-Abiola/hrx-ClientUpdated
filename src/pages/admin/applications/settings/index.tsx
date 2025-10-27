@@ -1,4 +1,4 @@
-import { SettingsCards } from '@/components/common/cards/settings-cards';
+import { SettingsCard } from '@/components/common/cards/settings-card';
 import { PageTitle } from '@/components/common/page-title';
 import { Button, MoreButton } from '@/components/ui/button';
 import { Divider } from '@/components/ui/divider';
@@ -44,7 +44,7 @@ const Settings = () => {
             </HStack>
           </Flex>
 
-          <SettingsCards staffs={recruiters} /> :
+          <SettingsCard staffs={recruiters} /> :
 
         </Box> :
         <OrganizationalDetails readOnly />

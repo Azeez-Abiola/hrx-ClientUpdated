@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import {
   type ColumnDef,
   flexRender,
@@ -8,13 +8,10 @@ import {
 } from '@tanstack/react-table';
 import { cn } from '@/utils/lib';
 import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from './table';
-import {
-  PaginationContent,
-  PaginationPrevious,
-  PaginationNext,
-  PaginationItem,
-  Pagination,
-} from './pagination';
+
+import { MdOutlineHourglassEmpty } from "react-icons/md";
+import { Paginator } from './paginator';
+import { Skeleton } from '@chakra-ui/react';
 
 export type PaginationMeta = {
   total: number;
@@ -45,13 +42,7 @@ export function DataTable<TData, TValue>({
   const {
     getHeaderGroups,
     getRowModel,
-    nextPage,
-    previousPage,
-    getCanNextPage,
-    getCanPreviousPage,
-    // getPageCount,
     setPageIndex,
-    // getState,
   } = useReactTable({
     data: data ?? [],
     columns,
@@ -72,31 +63,6 @@ export function DataTable<TData, TValue>({
   useEffect(() => {
     setPageIndex(pagination?.currentPage ? pagination.currentPage - 1 : 0);
   }, [pagination?.currentPage, setPageIndex]);
-
-  const pageOptions = useMemo(() => {
-    const pageNumbers = [];
-    const totalPages = pagination?.totalPages || 1;
-    const currentPage = pagination?.currentPage || 1;
-
-    if (totalPages <= 6) {
-      for (let i = 1; i <= totalPages; i++) {
-        pageNumbers.push(i);
-      }
-    } else {
-      let startPage = Math.max(1, currentPage - 2);
-      const endPage = Math.min(totalPages, startPage + 5);
-
-      if (endPage - startPage < 5) {
-        startPage = Math.max(1, endPage - 5);
-      }
-
-      for (let i = startPage; i <= endPage; i++) {
-        pageNumbers.push(i);
-      }
-    }
-
-    return pageNumbers;
-  }, [pagination?.totalPages, pagination?.currentPage]);
 
   const isDataEmpty = !data || data?.length === 0;
 
@@ -133,9 +99,7 @@ export function DataTable<TData, TValue>({
                 <TableRow key={rowIndex}>
                   {columns.map((_, cellIndex) => (
                     <TableCell key={cellIndex}>
-                      <div className='flex animate-pulse'>
-                        <div className='h-8 w-full bg-[#f5f5f5]'></div>
-                      </div>
+                      <Skeleton className='h-8 w-full' />
                     </TableCell>
                   ))}
                 </TableRow>
@@ -146,7 +110,7 @@ export function DataTable<TData, TValue>({
                   <TableEmpty colSpan={columns.length} className=''>
                     <div className='flex flex-col items-center justify-center space-y-6'>
                       <div className='flex items-center justify-center'>
-                        <img src='/svgs/empty.svg' alt='empty-data' className='h-full w-full' />
+                        <MdOutlineHourglassEmpty size={45} />
                       </div>
 
                       <div className='flex flex-col items-center justify-center space-y-2'>
@@ -182,63 +146,19 @@ export function DataTable<TData, TValue>({
           </TableBody>
         </Table>
 
-        {data?.length && pagination ? (
-          <div className='mt-3 px-4 sm:mt-6'>
-            {pagination && (
-              <div className='w-full'>
-                <Pagination>
-                  <PaginationContent className='flex w-full items-center justify-between'>
-                    <p className='text-[10px] font-bold text-[#070A2C] sm:text-sm'>
-                      Page {pagination.currentPage} of {pagination.totalPages}
-                    </p>
-
-                    <div className='flex items-center space-x-1'>
-                      {pageOptions.map((number) => (
-                        <button
-                          key={number}
-                          onClick={() => onPage?.(number)}
-                          className={cn(
-                            'flex h-10 w-10 items-center justify-center rounded-md text-sm font-medium',
-                            pagination.currentPage === number
-                              ? 'border border-[#2C3ADF] text-black'
-                              : 'text-[#98A2B3]',
-                          )}
-                        >
-                          {number}
-                        </button>
-                      ))}
-                    </div>
-
-                    <div className='flex items-center'>
-                      <PaginationItem>
-                        <PaginationPrevious
-                          aria-disabled={!getCanPreviousPage()}
-                          disabled={!getCanPreviousPage()}
-                          onClick={() => {
-                            const newPage = (pagination?.currentPage || 1) - 1;
-                            previousPage();
-                            onPage?.(newPage);
-                          }}
-                        />
-                      </PaginationItem>
-
-                      <PaginationItem>
-                        <PaginationNext
-                          aria-disabled={!getCanNextPage()}
-                          disabled={!getCanNextPage()}
-                          onClick={() => {
-                            nextPage();
-                            onPage?.(pagination?.currentPage + 1);
-                          }}
-                        />
-                      </PaginationItem>
-                    </div>
-                  </PaginationContent>
-                </Pagination>
-              </div>
-            )}
+        {pagination ? (
+          <div className="mt-3 px-4 sm:mt-6">
+            <Paginator
+              current={pagination.currentPage}
+              total={pagination.totalPages}
+              onChange={(p) => {
+                setPageIndex(p - 1);
+                onPage?.(p);
+              }}
+            />
           </div>
         ) : null}
+
       </div>
     </>
   );

@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Controller, useForm } from 'react-hook-form';
 import { useMutation } from "@tanstack/react-query";
-import { Box, Flex, Heading, HStack, Image, Stack, Text, VStack } from '@chakra-ui/react';
+import { Box, Center, Flex, Heading, HStack, Image, Stack, Text, VStack } from '@chakra-ui/react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { RHFInput } from '@/components/ui/rhf-fields';
@@ -17,12 +17,10 @@ import { storeUserToken, storeRefreshToken } from '@/services/cookies';
 import { setAuthTokenHeader } from '@/services/http';
 import { formatErrorMessage } from '@/utils/lib';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Loading } from '@/components/ui/loading-state';
 
 const Login: React.FC = () => {
   const { loginUser: persistUser } = useAuthStore();
   const navigate = useNavigate();
-  const [showProgress, setShowProgress] = React.useState(false);
 
   const { control, formState, register, handleSubmit, setValue } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema) as any,
@@ -38,30 +36,21 @@ const Login: React.FC = () => {
       };
 
       if (response.data?.accessToken) {
-        setShowProgress(true);
-        setTimeout(() => {
-          persistUser(
-            response.data.user,
-            response.data.accessToken,
-            response.data.refreshToken,
-            variables.rememberMe
-          );
-          storeUserToken(response.data.accessToken, variables.rememberMe);
-          storeRefreshToken(response.data.refreshToken, variables.rememberMe);
-          setAuthTokenHeader(response.data.accessToken);
-          navigate('/admin/dashboard');
-        }, 2000);
-
+        persistUser(
+          response.data.user,
+          response.data.accessToken,
+          response.data.refreshToken,
+          variables.rememberMe
+        );
+        storeUserToken(response.data.accessToken, variables.rememberMe);
+        storeRefreshToken(response.data.refreshToken, variables.rememberMe);
+        setAuthTokenHeader(response.data.accessToken);
+        navigate('/admin/dashboard', { state: { from: '/auth/login' } });
       } else {
-        setShowProgress(false);
         navigate('/auth/admin/verify-otp', {
           state: { email: variables.email }
         });
       }
-    },
-
-    onError: () => {
-      setShowProgress(false);
     },
 
   });
@@ -75,7 +64,6 @@ const Login: React.FC = () => {
     }
   }, [setValue]);
 
-  if (showProgress) return <Loading />;
 
   return (
     <>
@@ -93,10 +81,10 @@ const Login: React.FC = () => {
           />
           <Flex justifyContent='center' alignItems='center'>
             <Box w={'360px'} h='full'>
-              <VStack mb={6}>
+              <VStack mb={6} gap={4}>
                 <Image src={logo} />
-                <Heading color='black'>Welcome Back</Heading>
-                <Text color={'gray.700'}>Welcome back! Please enter your details.</Text>
+                <Heading className='text-[#101828] text-[30px] font-bold mt-4'>Welcome Back</Heading>
+                <Text color='#475467'>Welcome back! Please enter your details.</Text>
               </VStack>
 
               <form onSubmit={handleSubmit((data) => mutation.mutate(data))} >
@@ -123,7 +111,7 @@ const Login: React.FC = () => {
                     {...register('password')}
                   />
 
-                  <HStack justify='space-between'>
+                  <HStack justify='space-between' py={2}>
                     <Controller
                       control={control}
                       name="rememberMe"
@@ -168,6 +156,9 @@ const Login: React.FC = () => {
                   />
                 </Stack>
               </form>
+              <Center className='absolute bottom-8'>
+                <span className='text-[#667085]'>&copy; {new Date().getFullYear()} 1879 Tech Hub. All rights reserved.</span>
+              </Center>
             </Box>
           </Flex>
         </Box>

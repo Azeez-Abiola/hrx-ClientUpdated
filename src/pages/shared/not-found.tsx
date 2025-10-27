@@ -1,4 +1,4 @@
-import { AbsoluteCenter, Box, Heading, Span, VStack } from '@chakra-ui/react';
+import { AbsoluteCenter, Box, Heading, VStack } from '@chakra-ui/react';
 
 export const NotFound = () => {
   return (
@@ -16,9 +16,9 @@ export const NotFound = () => {
             <Heading className='font-bold text-center' fontSize='60px'>
               We lost this page
             </Heading>
-            <Span className='text-center text-gray-500'>
+            <span className='text-center text-gray-500'>
               The page you are looking for doesn't exist or has been moved.
-            </Span>
+            </span>
           </VStack>
         </AbsoluteCenter>
       </Box>

@@ -1,15 +1,16 @@
 import { Navigate, Outlet, type RouteObject } from "react-router"
-import Employees from "@/pages/admin/employees"
-import Performance from "@/pages/admin/performance"
-import Leave from "@/pages/admin/leave"
-import Exits from "@/pages/admin/exits"
-import Reports from "@/pages/admin/reports"
+import Layout from "@/pages/shared/layout"
+import { NotFound } from "@/pages/shared/not-found"
 import Login from "@/pages/auth/login"
 import ForgotPassword from "@/pages/auth/forgot-password"
 import AdminDashboard from "@/pages/admin/admin-dashboard"
+import Employees from "@/pages/admin/employees"
+import Performance from "@/pages/admin/performance"
+import Leave from "@/pages/admin/leave"
+import Reports from "@/pages/admin/reports"
+import Exits from "@/pages/admin/exits"
 import JobApplications from "@/pages/admin/applications/job-applications"
 import NewApplications from "@/pages/admin/applications/job-applications/new-application"
-import { NotFound } from "@/pages/shared/not-found"
 import Dashboard from "@/pages/admin/applications/dashboard"
 import Documents from "@/pages/admin/applications/documents"
 import CaseStudy from "@/pages/admin/applications/case-study"
@@ -20,11 +21,14 @@ import { Interviews } from "@/pages/admin/applications/interviews"
 import { CompletedInterviews } from "@/pages/admin/applications/interviews/completed-interviews"
 import EmployeeDetails from "@/pages/admin/employees/details"
 import JobOpening from "@/pages/admin/applications/job-applications/job-opening"
-import EmployeePerformance from '@/pages/admin/performance/employee-performance';
+import EmployeePerformance from '@/pages/admin/performance/employee-performance'
 import DepartmentPerformanceDetails from "@/pages/admin/performance/dept-performance-details"
-import Layout from "@/pages/shared/layout"
 import ProfileSettings from "@/pages/shared/profile-settings"
 import { NewCaseStudy } from "@/pages/admin/applications/case-study/new-case-study"
+import OnboardEmployee from "@/pages/admin/employees/onboard-employee"
+import UserDashboard from "@/pages/user/user-dashboard"
+import { ProtectedRoute } from "./protected-route"
+import { Unauthorized } from "@/pages/shared/unauthorized"
 
 const routes: RouteObject[] = [
   {
@@ -35,6 +39,7 @@ const routes: RouteObject[] = [
       { path: 'profile-settings', element: <ProfileSettings /> },
       {
         path: 'admin',
+        element: <ProtectedRoute allowedRoles={['admin']} />,
         children: [
           { path: "dashboard", element: <AdminDashboard /> },
           {
@@ -73,7 +78,8 @@ const routes: RouteObject[] = [
             path: "employees",
             children: [
               { index: true, element: <Employees /> },
-              { path: "employee/:id", element: <EmployeeDetails /> }
+              { path: ":id", element: <EmployeeDetails /> },
+              { path: "onboard", element: <OnboardEmployee /> }
             ]
           },
           {
@@ -88,6 +94,14 @@ const routes: RouteObject[] = [
           { path: 'exits', element: <Exits /> },
           { path: 'reports', element: <Reports /> },
         ],
+      },
+
+      {
+        path: 'user',
+        element: <ProtectedRoute allowedRoles={['user']} />,
+        children: [
+          { path: 'dashboard', element: <UserDashboard /> }
+        ]
       },
     ],
   },
@@ -108,6 +122,10 @@ const routes: RouteObject[] = [
     ],
   },
   { path: '*', element: <NotFound /> },
+  {
+    path: '/unauthorized',
+    element: <Unauthorized />,
+  },
 ];
 
 export default routes;

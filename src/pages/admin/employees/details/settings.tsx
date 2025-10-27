@@ -5,8 +5,9 @@ import { PageTitle } from "@/components/common/page-title";
 import { Button } from "@/components/ui/button";
 import { Divider } from '@/components/ui/divider';
 import { RHFInput, RHFSelect } from '@/components/ui/rhf-fields';
+import { User } from '@/utils/model';
 
-const SecuritySettings = () => {
+const SecuritySettings = ({ user }: { user?: User }) => {
   const { control } = useForm();
   const navigate = useNavigate();
 
@@ -25,7 +26,7 @@ const SecuritySettings = () => {
 
         <HStack justify='space-between'>
           <Text className='text-dark font-medium text-sm'>Account Role</Text>
-          <RHFSelect readOnly collection={roles} name='role' control={control} placeholder='Admin Access' width='500px' />
+          <RHFSelect readOnly collection={roles} name='role' control={control} placeholder={user?.role} width='500px' />
         </HStack>
 
         <Divider />
@@ -33,11 +34,8 @@ const SecuritySettings = () => {
         <HStack justify='space-between'>
           <Text className='text-dark font-medium text-sm'>Password</Text>
           <Stack gap={4}>
-            <RHFInput control={control} type='password' placeholder='******' label='Current password' name='password' orientation='vertical' width='500px' readOnly />
-            <div>
-              <RHFInput control={control} type='password' placeholder='******' label='New Password' name='password' orientation='vertical' width='500px' readOnly />
-              <span className='text-gray-600 text-sm'>Your new password must be more than 8 characters.</span>
-            </div>
+            <RHFInput control={control} type='password' placeholder='******' label='New Password' name='password' orientation='vertical' width='500px' readOnly />
+            <span className='text-gray-600 text-sm'>New password must be more than 8 characters.</span>
             <RHFInput control={control} type='password' placeholder='******' label='Confirm new password' name='password' orientation='vertical' width='500px' readOnly />
           </Stack>
         </HStack>

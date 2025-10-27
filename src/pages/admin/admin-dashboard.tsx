@@ -1,3 +1,4 @@
+import { useEffect, useMemo } from 'react';
 import { Box, Flex, Heading, HStack, Stack, Text } from '@chakra-ui/react';
 import { PageTitle } from '@/components/common/page-title';
 import { Button } from '@/components/ui/button';
@@ -5,8 +6,48 @@ import flexBg from '@/assets/bgs/performance-bg.png';
 import AdminModules from '@/components/collection/admin-modules';
 import MetricCard from '@/components/common/cards/metric-card';
 import { showLoadingToast, showSuccessToast } from '@/components/ui/toast';
+import useUserStore from '@/store/users';
+import { Loading } from '@/components/ui/loading-state';
+import { useFromLogin } from '@/hooks/useFromRoute';
+import { Error } from '@/components/ui/error';
 
 function AdminDashboard() {
+  const fromLogin = useFromLogin()
+  const { usersMetrics, loading, fetchUsersMetrics, metricsError } = useUserStore();
+
+  useEffect(() => {
+    fetchUsersMetrics();
+  }, [fetchUsersMetrics]);
+
+  const cardData = useMemo(() => ([
+    {
+      icon: '/icons/users.svg',
+      title: 'Employees',
+      number: usersMetrics?.userCount ?? 0,
+      users,
+    },
+    {
+      icon: '/icons/briefcase.svg',
+      title: 'Open Applicants',
+      number: 12,
+    },
+    {
+      icon: '/icons/umbrella.svg',
+      title: 'Leave Requests',
+      number: 32,
+    },
+    {
+      icon: '/icons/document.svg',
+      title: 'Policies & Document',
+      number: 12,
+      button: true,
+      buttonText: 'Create New'
+    },
+  ]), [usersMetrics]);
+
+  if (loading && fromLogin) return <Loading />
+  if (metricsError) return <Error />;
+
   return (
     <Box maxW='1440px' margin='auto'>
       <Stack gap={8} px={12} py={6}>
@@ -21,7 +62,7 @@ function AdminDashboard() {
           </HStack>
         </Flex>
 
-        <MetricCard cardData={cardData} defaultWidth='311px' />
+        <MetricCard cardData={cardData} loading={loading} defaultWidth='311px' />
 
         <Box
           bgImage={`url(${flexBg})`}
@@ -86,32 +127,6 @@ const users = [
   '/images/taiwo.png',
   '/images/temara.png',
   '/images/teni.png',
-];
-
-const cardData = [
-  {
-    icon: '/icons/users.svg',
-    title: 'Employees',
-    number: 360,
-    users,
-  },
-  {
-    icon: '/icons/briefcase.svg',
-    title: 'Open Applicants',
-    number: 12,
-  },
-  {
-    icon: '/icons/umbrella.svg',
-    title: 'Leave Requests',
-    number: 32,
-  },
-  {
-    icon: '/icons/document.svg',
-    title: 'Policies & Document',
-    number: 12,
-    button: true,
-    buttonText: 'Create New'
-  },
 ];
 
 const performances = [

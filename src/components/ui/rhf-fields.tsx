@@ -118,89 +118,91 @@ export function RHFSelect<T extends FieldValues>({
             : [field.value ?? ''];
 
         return (
-          <Field.Root orientation={orientation} justifyContent={'start'} invalid={!!fieldState.error} {...fieldProps}>
-            <Box>
-              <Field.Label
-                m={2}
-                pb={0}
-                w={'fit'}
-                color='#344054'
-                display={'flex'}
-                alignItems={'flex-start'}
-                flexDirection={'column'}
+          <div>
+            <Field.Root orientation={orientation} justifyContent={'start'} invalid={!!fieldState.error} {...fieldProps}>
+              <Box>
+                <Field.Label
+                  m={2}
+                  pb={0}
+                  w={'fit'}
+                  color='#344054'
+                  display={'flex'}
+                  alignItems={'flex-start'}
+                  flexDirection={'column'}
+                >
+                  <Text>{label}</Text>
+                  {description && <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
+                    {description}
+                  </Text>}
+                </Field.Label>
+              </Box>
+              <Select.Root
+                multiple={multiple}
+                collection={collection}
+                name={field.name}
+                value={valueForSelect}
+                border={'1px solid #D0D5DD'}
+                rounded={'md'}
+                width={width}
+                disabled={disabled}
+                readOnly={readOnly}
+                color={readOnly ? '#475467' : 'black'}
+                bg={readOnly ? '#F9FAFB' : 'white'}
+                onInteractOutside={() => field.onBlur()}
+                onValueChange={(event) => {
+                  if (multiple) {
+                    field.onChange(event.value);
+                  } else {
+                    const v = event.value[0] ?? '';
+                    field.onChange(arrayValue ? [v] : v);
+                  }
+                }}
               >
-                <Text>{label}</Text>
-                {description && <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
-                  {description}
-                </Text>}
-              </Field.Label>
-            </Box>
-            <Select.Root
-              multiple={multiple}
-              collection={collection}
-              name={field.name}
-              value={valueForSelect}
-              border={'1px solid #D0D5DD'}
-              rounded={'md'}
-              width={width}
-              disabled={disabled}
-              readOnly={readOnly}
-              color={readOnly ? '#475467' : 'black'}
-              bg={readOnly ? '#F9FAFB' : 'white'}
-              onInteractOutside={() => field.onBlur()}
-              onValueChange={(event) => {
-                if (multiple) {
-                  field.onChange(event.value);
-                } else {
-                  const v = event.value[0] ?? '';
-                  field.onChange(arrayValue ? [v] : v);
-                }
-              }}
-            >
-              {multiple && <Select.HiddenSelect />}
-              <Select.Control>
-                <Select.Trigger h={triggerHeight}>
-                  {isLoading ? (
-                    <Text>Loading...</Text>
-                  ) : (
-                    avatar ? <SelectValue /> : <Select.ValueText placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828' />
-                  )}
-                </Select.Trigger>
-                <Select.IndicatorGroup>
-                  <Select.Indicator />
-                </Select.IndicatorGroup>
-              </Select.Control>
+                {multiple && <Select.HiddenSelect />}
+                <Select.Control>
+                  <Select.Trigger h={triggerHeight}>
+                    {isLoading ? (
+                      <Text>Loading...</Text>
+                    ) : (
+                      avatar ? <SelectValue /> : <Select.ValueText placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828' />
+                    )}
+                  </Select.Trigger>
+                  <Select.IndicatorGroup>
+                    <Select.Indicator />
+                  </Select.IndicatorGroup>
+                </Select.Control>
 
-              <Portal>
-                <Select.Positioner>
-                  <Select.Content p={2} zIndex='9999' bg='white'>
-                    {collection.items.map((item: Option) => (
-                      <Select.Item
-                        justifyContent={'start'}
-                        item={item as any}
-                        key={item.value ?? item.label}
-                        p={1}
-                        mb={1}
-                        color='black'
-                      >
-                        {avatar &&
-                          <UseAvatar
-                            initials={item.label || item.title}
-                            src={item.avatar}
-                            alt={item.label}
-                            size='xs'
-                          />
-                        }
-                        {renderItem ? renderItem(item) : item.label || item.title}
-                        <Select.ItemIndicator />
-                      </Select.Item>
-                    ))}
-                  </Select.Content>
-                </Select.Positioner>
-              </Portal>
-            </Select.Root>
-            {errorMsg && <Field.ErrorText>{errorMsg}</Field.ErrorText>}
-          </Field.Root>
+                <Portal>
+                  <Select.Positioner>
+                    <Select.Content p={2} zIndex='9999' bg='white'>
+                      {collection.items.map((item: Option) => (
+                        <Select.Item
+                          justifyContent={'start'}
+                          item={item as any}
+                          key={item.value ?? item.label}
+                          p={1}
+                          mb={1}
+                          color='black'
+                        >
+                          {avatar &&
+                            <UseAvatar
+                              initials={item.label || item.title}
+                              src={item.avatar}
+                              alt={item.label}
+                              size='xs'
+                            />
+                          }
+                          {renderItem ? renderItem(item) : item.label || item.title}
+                          <Select.ItemIndicator />
+                        </Select.Item>
+                      ))}
+                    </Select.Content>
+                  </Select.Positioner>
+                </Portal>
+              </Select.Root>
+              {errorMsg && <Field.ErrorText>{errorMsg}</Field.ErrorText>}
+            </Field.Root>
+          </div>
         );
       }}
     />
@@ -226,53 +228,54 @@ export function RHFInput<T extends FieldValues>({
 }: InputProps<T>) {
   const { field, fieldState } = useController({ name, control });
   return (
-    <Field.Root orientation={orientation} justifyContent={'start'} invalid={!!fieldState.error} {...fieldProps}>
-      <Box>
-        <Field.Label
-          m={2}
-          w={'fit'}
-          color='#344054'
-          display={'flex'}
-          alignItems={'flex-start'}
-          flexDirection={'column'}
-        >
-          <Text color={'#344054'}>{label}</Text>
-          {description && <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
-            {description}
-          </Text>}
-        </Field.Label>
-      </Box>
-      <Input
-        {...inputProps}
-        type={type}
-        name={field.name}
-        ref={field.ref}
-        value={field.value ?? value}
-        onChange={(e) => field.onChange(e.target.value)}
-        onBlur={(e) => {
-          if (trimOnBlur) {
-            const v = (e.target.value ?? '').trim();
-            if (v !== field.value) field.onChange(v);
-          }
-          field.onBlur();
-        }}
-        disabled={disabled}
-        placeholder={placeholder}
-        readOnly={readOnly}
-        color={readOnly ? '#475467' : 'black'}
-        bg={readOnly ? '#F9FAFB' : 'white'}
-        p={3}
-        h={height}
-        w={width}
-        border={'1px solid #D0D5DD'}
-        rounded={'8px'}
-        fontSize={"14px"}
-        _active={{
-          border: '',
-        }}
-      />
-      {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
-    </Field.Root >
+    <div>
+      <Field.Root orientation={orientation} justifyContent={'start'} invalid={!!fieldState.error} {...fieldProps}>
+        <Box>
+          <Field.Label
+            w={'fit'}
+            color='#344054'
+            display={'flex'}
+            alignItems={'flex-start'}
+            flexDirection={'column'}
+          >
+            <Text color={'#344054'}>{label}</Text>
+            {description && <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
+              {description}
+            </Text>}
+          </Field.Label>
+        </Box>
+        <Input
+          {...inputProps}
+          type={type}
+          name={field.name}
+          ref={field.ref}
+          value={field.value ?? value}
+          onChange={(e) => field.onChange(e.target.value)}
+          onBlur={(e) => {
+            if (trimOnBlur) {
+              const v = (e.target.value ?? '').trim();
+              if (v !== field.value) field.onChange(v);
+            }
+            field.onBlur();
+          }}
+          disabled={disabled}
+          placeholder={placeholder}
+          readOnly={readOnly}
+          color={readOnly ? '#475467' : 'black'}
+          bg={readOnly ? '#F9FAFB' : 'white'}
+          p={3}
+          h={height}
+          w={width}
+          border={'1px solid #D0D5DD'}
+          rounded={'8px'}
+          fontSize={"14px"}
+          _active={{
+            border: '',
+          }}
+        />
+        {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
+      </Field.Root >
+    </div>
   );
 }
 
