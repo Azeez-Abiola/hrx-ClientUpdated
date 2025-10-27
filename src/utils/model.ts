@@ -107,6 +107,9 @@ export type Applicant = {
   experience: string;
   position: string;
   requiredSkills: string;
+  rating: number;
+  comments: string;
+  sum: number;
 };
 
 export type Employee = {

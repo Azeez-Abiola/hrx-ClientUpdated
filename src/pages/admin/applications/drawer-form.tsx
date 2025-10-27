@@ -39,21 +39,21 @@ export const DrawerForm = () => {
                 <Divider />
                 <RHFInput name="postionTitle" control={control} width={'70%'} label="Position Title" readOnly value={candidate.position} />
                 <Divider />
-                <RHFInput name="startDateTime" control={control} width={'70%'} label="Start Date and Time" readOnly value={candidate.startDate} />
+                <RHFInput name="startDateTime" control={control} width={'70%'} label="Start Date and Time" readOnly value={'startDate' in candidate && candidate.startDate} />
                 <Divider />
-                <RHFInput name="expectedCompletedDate" control={control} width={'70%'} label="Expected Completed Date" readOnly value={candidate.dueDate} />
+                <RHFInput name="expectedCompletedDate" control={control} width={'70%'} label="Expected Completed Date" readOnly value={'dueDate' in candidate && candidate.dueDate} />
                 <Divider />
-                <RHFInput name="experienceLevel" control={control} width={'70%'} label="Experience Level" readOnly value={candidate.experience} />
+                <RHFInput name="experienceLevel" control={control} width={'70%'} label="Experience Level" readOnly value={'experience' in candidate && candidate.experience} />
                 <Divider />
-                <RHFInput name="qualification" control={control} width={'70%'} label="Qualification" readOnly value={candidate.qualification} />
+                <RHFInput name="qualification" control={control} width={'70%'} label="Qualification" readOnly value={'qualification' in candidate && candidate.qualification} />
                 <Divider />
-                <RHFInput name="requiredSkill" control={control} width={'70%'} label="Required Skill" readOnly value={candidate.requiredSkills} />
+                <RHFInput name="requiredSkill" control={control} width={'70%'} label="Required Skill" readOnly value={'requiredSkills' in candidate && candidate.requiredSkills} />
                 <Divider />
-                <RHFInput name="dateCreated" control={control} width={'70%'} label="Date Created" readOnly value={candidate.joined} />
+                <RHFInput name="dateCreated" control={control} width={'70%'} label="Date Created" readOnly value={'joined' in candidate && candidate.joined} />
                 <Divider />
                 <RHFInput name="interviewAssessmentForm" control={control} width={'70%'} label="Interview Assessment Form" readOnly />
                 <Divider />
-                <RHFInput name="lineManager" control={control} width={'70%'} label="Line Manager" readOnly value={candidate.lineManager} />
+                <RHFInput name="lineManager" control={control} width={'70%'} label="Line Manager" readOnly value={'lineManager' in candidate && candidate.lineManager} />
                 <Divider />
                 <RHFInput name="budget" control={control} width={'70%'} label="Budget" readOnly />
                 <Divider />

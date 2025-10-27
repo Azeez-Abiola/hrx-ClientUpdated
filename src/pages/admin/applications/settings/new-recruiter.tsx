@@ -1,9 +1,10 @@
 
+import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
 import { FileUploads } from "@/components/ui/file-upload"
 import { RHFInput } from "@/components/ui/rhf-fields"
 import { RecruiterFormData } from "@/schemas"
-import { Flex, IconButton, Text } from "@chakra-ui/react"
+import { Flex, HStack, IconButton, Text } from "@chakra-ui/react"
 import { useForm } from "react-hook-form"
 import { FiChevronsRight } from "react-icons/fi"
 
@@ -27,6 +28,10 @@ export const NewRecruiter = () => {
                 <Divider />
                 <FileUploads label="Photo" />
             </form>
+            <HStack placeSelf={'flex-end'} w={'100%'} mt={'24px'}>
+                <Button variant='outline' onClick={() => window.history.back()} >Cancel</Button>
+                <Button variant='primary'>Submit</Button>
+            </HStack>
 
         </>
     )

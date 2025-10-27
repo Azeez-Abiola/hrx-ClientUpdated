@@ -20,6 +20,12 @@ export type PaginationMeta = {
   pageSize?: number;
 };
 
+export type stageProps<TData> = {
+  title: string,
+  data: TData[],
+  emptyMessage?: string
+}
+
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[] | null;
@@ -28,6 +34,8 @@ interface DataTableProps<TData, TValue> {
   onPage?: (page: number) => void;
   loading?: boolean;
   tableName?: string;
+  stages?: stageProps<TData>[]
+  showStages?: boolean
 }
 
 export function DataTable<TData, TValue>({
@@ -38,13 +46,18 @@ export function DataTable<TData, TValue>({
   onPage,
   loading = false,
   tableName,
+  stages,
+  showStages = false
 }: DataTableProps<TData, TValue>) {
+
+  const tableData = showStages && stages ? stages.flatMap(stage => stage.data) : (data ?? []);
+
   const {
     getHeaderGroups,
     getRowModel,
     setPageIndex,
   } = useReactTable({
-    data: data ?? [],
+    data: tableData,
     columns,
     initialState: {
       ...(pagination !== undefined && {
@@ -64,9 +77,55 @@ export function DataTable<TData, TValue>({
     setPageIndex(pagination?.currentPage ? pagination.currentPage - 1 : 0);
   }, [pagination?.currentPage, setPageIndex]);
 
-  const isDataEmpty = !data || data?.length === 0;
+  const isDataEmpty = showStages
+    ? !stages || stages.every(stage => stage.data.length === 0)
+    : !data || data.length === 0
 
   const skeletonData = new Array(5).fill(null);
+
+  const renderMultipleTableSections = (stageData: TData[], stageIndex: number) => {
+    if (stageData.length === 0) {
+      return (
+        <TableRow>
+          <TableCell colSpan={columns.length} className='text-center py-4 text-[#6A6C88] italic"'>
+            No data found for this stage
+          </TableCell>
+        </TableRow>
+      )
+    }
+
+    return stageData.map((item, itemIndex) => {
+      const globalIndex = stageIndex * 1000 + itemIndex; // Create unique index
+      return (
+        <TableRow
+          key={`stage-${stageIndex}-row-${itemIndex}`}
+          onClick={() => onRowClick?.(item)}
+          className={cn(
+
+            itemIndex % 2 === 1 ? 'bg-[#F7F7F7]' : 'bg-white',
+            'hover:bg-[#F7F7F7] cursor-pointer',
+          )}
+        >
+          {columns.map((column, colIndex) => (
+            <TableCell key={`cell-${colIndex}`} color='#475467'>
+              {flexRender(
+                column.cell,
+                {
+                  row: { original: item, index: globalIndex } as any,
+                  column: { id: column.id } as any,
+                  cell: {} as any,
+                  getValue: () => (item as any)[column.id as string],
+                  renderValue: () => (item as any)[column.id as string],
+                  table: {} as any,
+                }
+              )}
+            </TableCell>
+          ))}
+        </TableRow>
+      );
+    });
+  }
+
 
   return (
     <>
@@ -122,6 +181,25 @@ export function DataTable<TData, TValue>({
                       </div>
                     </div>
                   </TableEmpty>
+                ) : showStages && stages ? (
+                  <>
+                    {stages.map((stage, stageIndex) => (
+                      <>
+                        <TableRow key={`stage-header-${stageIndex}`} className="bg-[#F0F1F4]">
+                          <TableCell
+                            colSpan={columns.length}
+                            className="font-bold text-[#070A2C] py-3 px-4 text-base"
+                          >
+                            {stage.title}
+                          </TableCell>
+                        </TableRow>
+
+                        {renderMultipleTableSections(stage.data, stageIndex)}
+
+
+                      </>
+                    ))}
+                  </>
                 ) : (
                   getRowModel().rows.map((row) => (
                     <TableRow

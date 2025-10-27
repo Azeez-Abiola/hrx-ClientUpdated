@@ -22,7 +22,7 @@ export const CaseStudyDrawer = () => {
                 </HStack>
             </Flex>
             <form>
-                <RHFInput control={control} name="role" width={'60%'} label="Role" placeholder="Select Roles" readOnly value={candidate.role} />
+                <RHFInput control={control} name="role" width={'60%'} label="Role" placeholder="Select Roles" readOnly value={'role' in candidate && candidate.role} />
                 <Divider />
                 <Flex p={2}>
                     <Text color='#344054' fontWeight={'medium'}>Applicant Name</Text>
@@ -34,34 +34,34 @@ export const CaseStudyDrawer = () => {
                     </Flex>
                 </Flex>
                 <Divider />
-                <RHFInput control={control} name="department" width={'60%'} label="Department" placeholder="Select Department" readOnly value={candidate.department} />
+                <RHFInput control={control} name="department" width={'60%'} label="Department" placeholder="Select Department" readOnly value={'department' in candidate && candidate.department} />
                 <Divider />
-                <RHFInput name="applicationStage" control={control} width={'60%'} label="Application Stage" placeholder="Select Application Stage" readOnly value={candidate.status} />
+                <RHFInput name="applicationStage" control={control} width={'60%'} label="Application Stage" placeholder="Select Application Stage" readOnly value={'status' in candidate && candidate.status} />
                 <Divider />
-                <RHFInput name="recruiter" control={control} width={'60%'} label="Recruiter" placeholder="Select Recruiter" readOnly value={candidate.recruiter} />
+                <RHFInput name="recruiter" control={control} width={'60%'} label="Recruiter" placeholder="Select Recruiter" readOnly value={'recruiter' in candidate && candidate.recruiter} />
                 <Divider />
-                <RHFInput name="duration" control={control} width={'60%'} label="Duration" placeholder="Enter Duration" readOnly value={candidate.duration} />
+                <RHFInput name="duration" control={control} width={'60%'} label="Duration" placeholder="Enter Duration" readOnly value={'duration' in candidate && candidate.duration} />
                 <Divider />
-                <RHFInput name="dueDate" control={control} width={'60%'} label="Due Date" placeholder="Enter Due Date" readOnly value={candidate.dueDate} />
+                <RHFInput name="dueDate" control={control} width={'60%'} label="Due Date" placeholder="Enter Due Date" readOnly value={'dueDate' in candidate && candidate.dueDate} />
                 <Divider />
                 <Flex p={2}>
                     <Text color='#344054' fontWeight={'medium'}>Case Study</Text>
                     <Flex w={'90%'} fontSize={'14px'} border={'1px solid #D0D5DD'} alignItems={'center'} bg={'#F9FAFB'} rounded={'8px'} padding={'10px 16px'}>
                         <HStack bg={'#EAECF0'} px={'12px'} py={'4px'} rounded={'16px'} gap={2}>
                             <Image src={FileType} boxSize='20px' />
-                            <Text fontSize={'12px'}>{candidate.caseStudy}</Text>
+                            <Text fontSize={'12px'}>{'caseStudy' in candidate && candidate.caseStudy}</Text>
                         </HStack> </Flex>
                 </Flex>
 
                 <Divider />
-                <RHFInput name="submitedDate" control={control} width={'60%'} label="Submited on" placeholder="Enter Submited Date" readOnly value={candidate.joined} />
+                <RHFInput name="submitedDate" control={control} width={'60%'} label="Submited on" placeholder="Enter Submited Date" readOnly value={'joined' in candidate && candidate.joined} />
                 <Divider />
                 <Flex p={2}>
                     <Text color='#344054' fontWeight={'medium'} mr={2}>Submision</Text>
                     <Flex w={'90%'} fontSize={'14px'} border={'1px solid #D0D5DD'} alignItems={'center'} bg={'#F9FAFB'} rounded={'8px'} padding={'10px 16px'}>
                         <HStack bg={'#EAECF0'} px={'12px'} py={'4px'} rounded={'16px'} gap={2}>
                             <Image src={FileType} boxSize='20px' />
-                            <Text fontSize={'12px'}>{candidate.caseStudy}</Text>
+                            <Text fontSize={'12px'}>{'caseStudy' in candidate && candidate.caseStudy}</Text>
                         </HStack> </Flex>
                 </Flex>
 
