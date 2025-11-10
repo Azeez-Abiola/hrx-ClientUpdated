@@ -2,14 +2,14 @@ import { useEffect, useMemo } from 'react';
 import { Box, Flex, Heading, HStack, Stack, Text } from '@chakra-ui/react';
 import { PageTitle } from '@/components/common/page-title';
 import { Button } from '@/components/ui/button';
-import flexBg from '@/assets/bgs/performance-bg.png';
+import flexBg from '@/assets/bgs/gradient-bg.png';
 import AdminModules from '@/components/collection/admin-modules';
 import MetricCard from '@/components/common/cards/metric-card';
 import { showLoadingToast, showSuccessToast } from '@/components/ui/toast';
 import useUserStore from '@/store/users';
-import { Loading } from '@/components/ui/loading-state';
 import { useFromLogin } from '@/hooks/useFromRoute';
 import { Error } from '@/components/ui/error';
+import { Loader } from '@/components/ui/loader';
 
 function AdminDashboard() {
   const fromLogin = useFromLogin()
@@ -45,7 +45,7 @@ function AdminDashboard() {
     },
   ]), [usersMetrics]);
 
-  if (loading && fromLogin) return <Loading />
+  if (loading && fromLogin) return <Loader />
   if (metricsError) return <Error />;
 
   return (

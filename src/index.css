@@ -8,7 +8,6 @@
 * {
   font-family: 'Inter', sans-serif;
   scrollbar-width: none;
-  color: black;
 }
 
 *::-webkit-scrollbar {
@@ -22,6 +21,8 @@ html {
 body {
   background: white;
   background-color: white;
+  color: #344054;
+
 }
 
 .gradient-button {
@@ -53,4 +54,8 @@ body {
   background: white !important;
   color: black !important;
   border-radius: 8px !important;
+}
+
+.white-icon {
+  color: white !important;
 }

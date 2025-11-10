@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Box, Flex, HStack } from '@chakra-ui/react';
 import { Divider } from '../ui/divider';
 
-export const Footer = () => {
+const Footer = () => {
   return (
     <Box px={12} pt={8} bg='#FCFCFD' maxW='1440px' margin='auto'>
       <Divider />
@@ -23,3 +23,5 @@ export const Footer = () => {
     </Box>
   );
 };
+
+export default Footer;

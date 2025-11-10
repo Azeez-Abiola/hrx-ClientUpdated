@@ -2,6 +2,8 @@ import _ from "lodash";
 import http from "./http";
 import { UserLogin } from "@/utils/model";
 import { getRefreshToken } from "./cookies";
+import Swal from "sweetalert2";
+import useAuthStore from '@/store/auth';
 
 interface LoginPayload {
     email: string;
@@ -42,7 +44,28 @@ export const loginUser = (payload: LoginPayload) => {
 export const refreshToken = () => {
     const refreshTokenValue = getRefreshToken();
     if (!refreshTokenValue) throw new Error("No refresh token available, please login again");
-  return http.get<RefreshTokenResponse>('/auth/refresh-token', {
-    params: { refreshToken: refreshTokenValue },
-  });
+    return http.get<RefreshTokenResponse>('/auth/refresh-token', {
+        params: { refreshToken: refreshTokenValue },
+    });
+};
+
+export const handleLogout = (navigate: (path: string) => void) => {
+    Swal.fire({
+        icon: 'question',
+        text: 'Are you sure you want to log out?',
+        showCancelButton: true,
+        showConfirmButton: true,
+        confirmButtonText: 'Yes, log out',
+        cancelButtonText: 'Stay logged in',
+        customClass: {
+            confirmButton: 'gradient-button',
+            cancelButton: 'swal-cancel'
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            const { logoutUser } = useAuthStore.getState();
+            logoutUser();
+            navigate("/auth/login");
+        }
+    })
 };

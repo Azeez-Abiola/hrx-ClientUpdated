@@ -37,4 +37,6 @@ export const isAdmin = () => {
     return user?.role === "admin";
 };
 
+export const isUser = location.pathname.includes('/user');
+
 export default useAuthStore;

@@ -1,8 +1,9 @@
 import { useForm } from 'react-hook-form';
-import { Box, HStack, Stack, Text, InputGroup } from '@chakra-ui/react';
+import { Box, HStack, Stack, Text } from '@chakra-ui/react';
 import { RHFInput, RHFTextarea } from '../ui/rhf-fields';
 import { FiCopy } from 'react-icons/fi';
 import { Divider } from '../ui/divider';
+import { InputGroup } from '../ui/input-group';
 
 interface BioDataItemProps {
   label: string;

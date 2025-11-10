@@ -1,12 +1,13 @@
-import { Box, CloseButton, Drawer, Portal } from "@chakra-ui/react"
 import React, { useEffect, useState } from "react"
+import { Box, Drawer, Portal } from "@chakra-ui/react"
+import { CloseButton } from "./close-button";
 
 interface DrawerProps {
     component: React.ReactNode;
     isOpen?: boolean
-    onclose?: () => void
+    onClose?: () => void
 }
-export const Drawers: React.FC<DrawerProps> = ({ component, isOpen, onclose }) => {
+export const SideDrawer: React.FC<DrawerProps> = ({ component, isOpen, onClose }) => {
     const [Open, setIsOpen] = useState(false)
 
     useEffect(() => {
@@ -16,20 +17,21 @@ export const Drawers: React.FC<DrawerProps> = ({ component, isOpen, onclose }) =
         else {
             setIsOpen(false)
         }
-    }, [isOpen])
+    }, [isOpen]);
+
     return (
-        <><Drawer.Root size={'md'} open={Open}>
+        <Drawer.Root size={'md'} open={Open}>
             <Portal>
                 <Drawer.Backdrop bg={'#0C111D33'} />
                 <Drawer.Positioner>
-                    <Drawer.Content bg={'white'} p={2} overflow={'scroll'}>
-                        <Drawer.CloseTrigger onClick={onclose}>
-                            <CloseButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} onClick={onclose} />
+                    <Drawer.Content bg={'white'} p={3} overflow={'scroll'} roundedTopLeft='xl'>
+                        <Drawer.CloseTrigger position='absolute' right={6} top={6} onClick={onClose} asChild>
+                            <CloseButton size='lg' />
                         </Drawer.CloseTrigger>
                         <Box mt={0}>{component}</Box>
                     </Drawer.Content>
                 </Drawer.Positioner>
             </Portal>
-        </Drawer.Root></>
+        </Drawer.Root>
     )
 }

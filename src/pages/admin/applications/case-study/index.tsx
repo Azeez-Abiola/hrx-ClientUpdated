@@ -2,7 +2,7 @@ import { PageTitle } from '@/components/common/page-title';
 import { useColumns } from '@/components/hiring-requests/columns';
 import { Button } from '@/components/ui/button';
 import { DataTable } from '@/components/ui/data-table';
-import { Drawers } from '@/components/ui/drawer';
+import { SideDrawer } from '@/components/ui/drawer';
 import { SearchInput } from '@/components/ui/search-input';
 import { data } from '@/utils/data';
 import { Applicant } from '@/utils/model';
@@ -40,7 +40,7 @@ const CaseStudy = () => {
           (item): item is Applicant => (item as Applicant).recruiter !== undefined,
         )}
       />
-      <Drawers component={<CaseStudyDrawer />} isOpen={openDrawer !== null} onclose={handleCloseDrawer} />
+      <SideDrawer component={<CaseStudyDrawer />} isOpen={openDrawer !== null} onClose={handleCloseDrawer} />
 
 
     </>

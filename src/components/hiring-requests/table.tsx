@@ -9,7 +9,7 @@ import { FaPlus } from 'react-icons/fa6';
 import { SearchInput } from '../ui/search-input';
 import { Applicant } from '@/utils/model';
 import { useState } from 'react';
-import { Drawers } from '../ui/drawer';
+import { SideDrawer } from '../ui/drawer';
 import { DrawerForm } from '@/pages/admin/applications/drawer-form';
 
 const HiringRequestsTable = () => {
@@ -34,9 +34,9 @@ const HiringRequestsTable = () => {
           <SearchInput />
           <DownloadCsvButton onClick={() => { }} />
           <Button
+            variant='primary'
             icon={<FaPlus />}
             onClick={() => navigate('/admin/applications/new')}
-            iconColor='white'
           >
             Create Application
           </Button>
@@ -52,7 +52,7 @@ const HiringRequestsTable = () => {
           )}
         />
       </Box>
-      <Drawers component={<DrawerForm />} isOpen={openDrawer !== null} onclose={handleCloseDrawer} />
+      <SideDrawer component={<DrawerForm />} isOpen={openDrawer !== null} onClose={handleCloseDrawer} />
     </Box>
   );
 }

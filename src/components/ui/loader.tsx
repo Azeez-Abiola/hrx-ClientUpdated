@@ -1,7 +1,7 @@
 import { Box, Heading, Image, VStack } from "@chakra-ui/react"
 import { ProgressBar, ProgressRoot } from "./progress"
 
-export const Loading = () => {
+export const Loader = () => {
   return (
     <Box className='bg-white h-[100vh] flex items-center justify-center z-100'>
       <VStack gap={10}>

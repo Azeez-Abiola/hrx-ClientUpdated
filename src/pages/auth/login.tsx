@@ -45,7 +45,7 @@ const Login: React.FC = () => {
         storeUserToken(response.data.accessToken, variables.rememberMe);
         storeRefreshToken(response.data.refreshToken, variables.rememberMe);
         setAuthTokenHeader(response.data.accessToken);
-        navigate('/admin/dashboard', { state: { from: '/auth/login' } });
+        navigate('/user/dashboard', { state: { from: '/auth/login' } });
       } else {
         navigate('/auth/admin/verify-otp', {
           state: { email: variables.email }

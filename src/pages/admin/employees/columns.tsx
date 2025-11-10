@@ -3,9 +3,9 @@ import type { User } from '@/utils/model';
 import type { ColumnDef } from '@tanstack/react-table';
 import { LuArrowRight } from 'react-icons/lu';
 import { useNavigate } from 'react-router';
-import { UseAvatar } from '@/components/ui/avatar';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { formatDate } from '@/utils/lib';
+import { Avatar } from '@/components/ui/avatar';
 
 export const useColumns = (): ColumnDef<User, unknown>[] => {
   const navigate = useNavigate();
@@ -30,10 +30,10 @@ export const useColumns = (): ColumnDef<User, unknown>[] => {
       header: 'Employee Name',
       cell: ({ row }) => {
         const u = row.original;
-        const initials = `${u.firstName?.[0] || ''} ${u.lastName?.[0] || ''}`.toUpperCase();
+        const initials = `${u.firstName || ''} ${u.lastName || ''}`.toUpperCase();
         return (
           <HStack>
-            <UseAvatar src='/images/anthony.png' alt='employee image' initials={initials} />
+            <Avatar src='/images/anthony.png' name={initials} />
             <Stack>
               <span className='font-semibold text-[#475467] capitalize'>{u.firstName} {u.lastName}</span>
               <span className='text-[#475467]'>{u.employeeId}</span>

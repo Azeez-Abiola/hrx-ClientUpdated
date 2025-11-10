@@ -1,5 +1,5 @@
 import { Image, Text, HStack, Checkbox, Center, Box, Flex } from '@chakra-ui/react';
-import FileType from '@/assets/images/file-type-icon.png';
+import FileType from '/icons/pdf.png';
 import { LuArrowRight } from 'react-icons/lu';
 import type { Applicant } from '@/utils/model';
 import type { ColumnDef } from '@tanstack/react-table';

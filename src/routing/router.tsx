@@ -1,11 +1,17 @@
 import { Navigate, Outlet, type RouteObject } from "react-router"
 import Layout from "@/pages/shared/layout"
 import { NotFound } from "@/pages/shared/not-found"
+import { Unauthorized } from "@/pages/shared/unauthorized"
+import { ProtectedRoute } from "./protected-route"
+import ProfileSettings from "@/pages/shared/profile-settings"
+
+// ***AUTH***
 import Login from "@/pages/auth/login"
 import ForgotPassword from "@/pages/auth/forgot-password"
+
+// ***ADMIN***
 import AdminDashboard from "@/pages/admin/admin-dashboard"
 import Employees from "@/pages/admin/employees"
-import Performance from "@/pages/admin/performance"
 import Leave from "@/pages/admin/leave"
 import Reports from "@/pages/admin/reports"
 import Exits from "@/pages/admin/exits"
@@ -23,12 +29,16 @@ import EmployeeDetails from "@/pages/admin/employees/details"
 import JobOpening from "@/pages/admin/applications/job-applications/job-opening"
 import EmployeePerformance from '@/pages/admin/performance/employee-performance'
 import DepartmentPerformanceDetails from "@/pages/admin/performance/dept-performance-details"
-import ProfileSettings from "@/pages/shared/profile-settings"
 import { NewCaseStudy } from "@/pages/admin/applications/case-study/new-case-study"
 import OnboardEmployee from "@/pages/admin/employees/onboard-employee"
+import PerformanceManagement from "@/pages/admin/performance"
+
+// ***USER***
 import UserDashboard from "@/pages/user/user-dashboard"
-import { ProtectedRoute } from "./protected-route"
-import { Unauthorized } from "@/pages/shared/unauthorized"
+import OKR from "@/pages/user/performance/okr"
+import DepartmentPerformance from "@/pages/user/performance/dept-performance"
+import Appraisal from "@/pages/user/performance/appraisal"
+import CreateOkr from "@/pages/user/performance/okr/create-okr"
 
 const routes: RouteObject[] = [
   {
@@ -85,7 +95,7 @@ const routes: RouteObject[] = [
           {
             path: 'performance',
             children: [
-              { index: true, element: <Performance /> },
+              { index: true, element: <PerformanceManagement /> },
               { path: 'details/department', element: <DepartmentPerformanceDetails /> },
               { path: 'details/department/employee', element: <EmployeePerformance /> },
             ]
@@ -98,9 +108,24 @@ const routes: RouteObject[] = [
 
       {
         path: 'user',
-        element: <ProtectedRoute allowedRoles={['user']} />,
+        // element: <ProtectedRoute allowedRoles={['user']} />,
         children: [
-          { path: 'dashboard', element: <UserDashboard /> }
+          { path: 'dashboard', element: <UserDashboard /> },
+          {
+            path: 'performance',
+            children: [
+              { index: true, element: <OKR /> },
+              {
+                path: 'okr',
+                children: [
+                  { index: true, element: <OKR /> },
+                  { path: 'new', element: <CreateOkr /> }
+                ]
+              },
+              { path: 'department', element: <DepartmentPerformance /> },
+              { path: 'appraisal', element: <Appraisal /> },
+            ]
+          }
         ]
       },
     ],

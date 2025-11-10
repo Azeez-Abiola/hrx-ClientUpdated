@@ -9,8 +9,8 @@ import SecuritySettings from './settings';
 import SessionHistory from './session-history';
 import { PageTitle } from '@/components/common/page-title';
 import { Divider } from '@/components/ui/divider';
-import { UseAvatar } from '@/components/ui/avatar';
 import { User } from '@/utils/model';
+import { Avatar } from '@/components/ui/avatar';
 
 const EmployeeDetails = () => {
   const [activeTab, setActiveTab] = useState('bio-data');
@@ -37,8 +37,8 @@ const EmployeeDetails = () => {
       >
         <Flex justify='space-between' align='center' py={5}>
           <HStack gap={4}>
-            <UseAvatar
-              initials={`${user?.firstName?.[0] ?? ''}${user?.lastName?.[0] ?? ''}`.toUpperCase()}
+            <Avatar
+              name={`${user?.firstName?.[0] ?? ''}${user?.lastName?.[0] ?? ''}`.toUpperCase()}
               src='/images/anthony.png' size='2xl' />
             <Stack gap={3}>
               <PageTitle title={user ? `${user.firstName} ${user.lastName}` : 'Employee'} />
@@ -46,7 +46,7 @@ const EmployeeDetails = () => {
             </Stack>
           </HStack>
 
-          <Tabs.List className='border border-color[#D0D5DD] rounded-lg shadow-sm flex items-center h-[40px]'>
+          <Tabs.List borderColor='#D0D5DD' className='border rounded-lg shadow-sm flex items-center h-[40px]'>
             <GradientTab
               variant='secondary'
               value='bio-data'

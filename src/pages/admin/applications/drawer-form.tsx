@@ -4,24 +4,24 @@ import { DrawerFormData } from "@/schemas";
 import { useForm } from "react-hook-form";
 import { data } from "@/utils/data";
 import { Box, Flex, HStack, IconButton, Image, Text } from "@chakra-ui/react";
-import { FiChevronsRight, FiArrowLeft, FiArrowRight } from "react-icons/fi";
+import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
+import { BiSolidChevronsRight } from "react-icons/bi";
 
 export const DrawerForm = () => {
     const candidate = data[0]
     const { control } = useForm<DrawerFormData>();
     return (
         <>
-            <Flex justifyContent={'space-between'} mb={8} alignContent={'center'} borderBottom={'1px solid #EAECF0'} py={'1rem'}>
-                <HStack>
-                    <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} >
-                        <FiChevronsRight color="#98A2B3" />
-                    </IconButton>
-                    <Divider bg={'#E8ECF0'} color={'red'} w={'2px'} h={'28px'} orientation="vertical" />
-                    <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} > <FiArrowLeft color="#98A2B3" /> </IconButton>
-                    <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} > <FiArrowRight color="#98A2B3" /> </IconButton>
-                </HStack>
-            </Flex>
-            <form >
+            <HStack>
+                <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'}>
+                    <BiSolidChevronsRight color="#98A2B3" />
+                </IconButton>
+                <Divider bg={'#E8ECF0'} color={'red'} w={'2px'} h={'28px'} orientation="vertical" />
+                <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} > <FaArrowLeft color="#98A2B3" className="!text-[#98A2B3]" /> </IconButton>
+                <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} > <FaArrowRight color="#98A2B3" /> </IconButton>
+            </HStack>
+            <Divider my={2} />
+            <form className='mt-4'>
                 <Flex p={2}>
                     <Text color='#344054' fontWeight={'medium'}>Full Name</Text>
                     <Flex w={'90%'} fontSize={'14px'} border={'1px solid #D0D5DD'} alignItems={'center'} bg={'#F9FAFB'} rounded={'8px'} padding={'10px 16px'}>

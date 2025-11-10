@@ -1,11 +1,14 @@
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { Flex, HStack, Box, Text, createListCollection, Stack, InputGroup, Switch, Input } from "@chakra-ui/react";
+import { Flex, HStack, Box, Text, createListCollection, Stack, Input } from "@chakra-ui/react";
 import { PageTitle } from "@/components/common/page-title";
 import { Button } from "@/components/ui/button";
 import { Divider } from '@/components/ui/divider';
 import { RHFInput, RHFSelect } from '@/components/ui/rhf-fields';
 import { User } from '@/utils/model';
+import { InputGroup } from '@/components/ui/input-group';
+import { Switch } from '@/components/ui/switch';
+
 
 const SecuritySettings = ({ user }: { user?: User }) => {
   const { control } = useForm();
@@ -45,13 +48,8 @@ const SecuritySettings = ({ user }: { user?: User }) => {
         <HStack justify='space-between'>
           <Text className='text-dark font-medium text-sm'>Two-Factor Authentication</Text>
           <InputGroup
-            className='bg-[#F9FAFB] border border-color[#D0D5DD] h-[3rem] rounded-[8px] px-3'
-            endElement={
-              <Switch.Root colorPalette='purple' size='lg'>
-                <Switch.HiddenInput />
-                <Switch.Control />
-              </Switch.Root>
-            }
+            className='bg-[#F9FAFB] border border-[#D0D5DD] h-[3rem] rounded-[8px] px-3'
+            endElement={<Switch colorPalette='purple' size='lg' />}
             w='500px'
           >
             <Input name='2fa' readOnly placeholder='Active' />
@@ -64,25 +62,15 @@ const SecuritySettings = ({ user }: { user?: User }) => {
           <Text className='text-dark font-medium text-sm'>Login Notifications</Text>
           <Stack>
             <InputGroup
-              className='bg-[#F9FAFB] border border-color[#D0D5DD] h-[3rem] rounded-[8px] px-3'
-              endElement={
-                <Switch.Root colorPalette='purple' size='lg'>
-                  <Switch.HiddenInput />
-                  <Switch.Control />
-                </Switch.Root>
-              }
+              className='bg-[#F9FAFB] border border-[#D0D5DD] h-[3rem] rounded-[8px] px-3'
+              endElement={<Switch colorPalette='purple' size='lg' />}
               w='500px'
             >
               <Input name='notifications' readOnly placeholder='Email Notifications' />
             </InputGroup>
             <InputGroup
-              className='bg-[#F9FAFB] border border-color[#D0D5DD] h-[3rem] rounded-[8px] px-3'
-              endElement={
-                <Switch.Root colorPalette='purple' size='lg'>
-                  <Switch.HiddenInput />
-                  <Switch.Control />
-                </Switch.Root>
-              }
+              className='bg-[#F9FAFB] border border-[#D0D5DD] h-[3rem] rounded-[8px] px-3'
+              endElement={<Switch colorPalette='purple' size='lg' />}
               w='500px'
             >
               <Input name='push' readOnly placeholder='Push Notifications' />

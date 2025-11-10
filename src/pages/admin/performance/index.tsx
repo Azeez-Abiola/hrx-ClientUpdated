@@ -7,7 +7,7 @@ import { SearchInput } from "@/components/ui/search-input";
 import { Divider } from "@/components/ui/divider";
 import { useNavigate } from "react-router-dom";
 
-const Performance = () => {
+const PerformanceManagement = () => {
   const [dateRange, setDateRange] = useState({ startDate: '', endDate: '' });
   const navigate = useNavigate()
 
@@ -144,4 +144,4 @@ const deptData = [
   },
 ]
 
-export default Performance;
+export default PerformanceManagement;

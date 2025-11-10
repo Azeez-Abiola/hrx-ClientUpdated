@@ -32,7 +32,7 @@ const DepartmentPerformanceTable = () => {
         variant='subtle'
       >
         <Flex className='justify-between items-center border border color[#EAECF0] p-2 rounded-md'>
-          <Tabs.List className='flex items-center h-[40px] gap-x-4 p-6 border border-color[#EAECF0] rounded-md font-medium text-gray-500'>
+          <Tabs.List className='flex items-center h-[40px] gap-x-4 p-6 border border-[#EAECF0] rounded-md font-medium text-gray-500'>
             {TAB_ITEMS.map(({ value, label }, index) => (
               <>
                 <Tabs.Trigger

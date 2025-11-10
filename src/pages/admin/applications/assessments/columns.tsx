@@ -1,4 +1,3 @@
-
 import { Image, Text, Center, Box, Flex } from '@chakra-ui/react';
 import { LuArrowRight } from 'react-icons/lu';
 import type { Applicant } from '@/utils/model';

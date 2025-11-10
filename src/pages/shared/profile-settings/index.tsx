@@ -41,7 +41,7 @@ const ProfileSettings = () => {
         unmountOnExit
         variant='plain'
       >
-        <Tabs.List className='gap-x-10 w-full p-2 border border-color[#EAECF0] bg-[#F9FAFB] rounded-xl font-semibold text-[#667085]'>
+        <Tabs.List className='gap-x-10 w-full p-2 border bg-[#F9FAFB] rounded-xl font-semibold text-[#667085]' borderColor='#EAECF0'>
           {TAB_ITEMS.map(({ value, label }) => (
             <Tabs.Trigger key={value} value={value}
               transition='all 0.2s'

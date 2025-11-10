@@ -4,15 +4,16 @@ import { Button, MoreButton } from '@/components/ui/button';
 import { Divider } from '@/components/ui/divider';
 import { SearchInput } from '@/components/ui/search-input';
 import { recruiters } from '@/utils/data';
-import { Box, Flex, HStack, IconButton, Input, Text, InputGroup } from '@chakra-ui/react';
+import { Box, Flex, HStack, IconButton, Input, Text } from '@chakra-ui/react';
 import { useState } from 'react';
-import { BsPlus } from 'react-icons/bs';
+import { FaPlus } from 'react-icons/fa6';
 import { NewRecruiter } from './new-recruiter';
-import { Drawers } from '@/components/ui/drawer';
+import { SideDrawer } from '@/components/ui/drawer';
 import { RHFInput } from '@/components/ui/rhf-fields';
 import { OrganizationalDetailsFormData } from '@/schemas';
 import { useForm } from 'react-hook-form';
 import { FiChevronsRight, FiEdit } from 'react-icons/fi';
+import { InputGroup } from '@/components/ui/input-group';
 
 
 const Settings = () => {
@@ -21,6 +22,7 @@ const Settings = () => {
   const handleCloseDrawer = () => {
     setOpenDrawer(null)
   }
+
   return (
     <>
       <Flex justify={'space-between'}>
@@ -38,7 +40,7 @@ const Settings = () => {
             <HStack>
               <SearchInput />
               <MoreButton bg={'#F9FAFB'} />
-              <Button icon={<BsPlus />} iconColor='white' variant='primary' onClick={() => { setOpenDrawer(1) }}>
+              <Button icon={<FaPlus />} variant='primary' onClick={() => { setOpenDrawer(1) }}>
                 Add Recruiters
               </Button>
             </HStack>
@@ -49,7 +51,7 @@ const Settings = () => {
         </Box> :
         <OrganizationalDetails readOnly />
       }
-      <Drawers component={<NewRecruiter />} isOpen={openDrawer !== null} onclose={handleCloseDrawer} />
+      <SideDrawer component={<NewRecruiter />} isOpen={openDrawer !== null} onClose={handleCloseDrawer} />
 
     </>
   );
@@ -83,11 +85,14 @@ const OrganizationalDetails: React.FC<OrganizationalDetailsProps> = ({ readOnly 
   }
   return (
     <>
-      {readOnly ? null : <><Flex alignItems={'center'} justifyContent={'space-between'} w={'60%'}>
-        <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} ><FiChevronsRight color="#98A2B3" /> </IconButton>
-        <Text font={'18px'} fontWeight={'medium'}> Edit organizational details</Text>
-      </Flex >
-        <Divider /></>
+      {readOnly ? null :
+        <>
+          <Flex alignItems={'center'} justifyContent={'space-between'} w={'60%'}>
+            <IconButton bg={'#F9FAFB'} variant='outline' size='sm' color={'#98A2B3'} ><FiChevronsRight color="#98A2B3" /> </IconButton>
+            <Text font={'18px'} fontWeight={'medium'}> Edit organizational details</Text>
+          </Flex >
+          <Divider />
+        </>
       }
       <form>
         <HStack>
@@ -108,8 +113,8 @@ const OrganizationalDetails: React.FC<OrganizationalDetailsProps> = ({ readOnly 
             p={3}
             w={'60%'}
             border={'1px solid #D0D5DD'}
-            rounded={'8px'} startAddon="https://"
-            startAddonProps={{
+            rounded={'8px'} startElement="https://"
+            startElementProps={{
               bg: 'transparent',
               color: 'gray.400',
               px: 3,
@@ -118,7 +123,8 @@ const OrganizationalDetails: React.FC<OrganizationalDetailsProps> = ({ readOnly 
               fontWeight: 'medium',
               fontSize: 'sm',
             }}
-            className='border border-color[#D0D5DD] rounded-[8px] shadow-sm h-[3rem] w-[245px]'
+            borderColor='#D0D5DD'
+            className='border rounded-[8px] shadow-sm h-[3rem] w-[245px]'
           >
             <Input
               {...register('organizationWebsite')}
@@ -126,7 +132,8 @@ const OrganizationalDetails: React.FC<OrganizationalDetailsProps> = ({ readOnly 
           </InputGroup>
         </HStack>
         <Divider />
-        <Drawers component={<DrawerForm />} isOpen={openDrawer !== null} onclose={handleCloseDrawer} />
-      </form></>
+        <SideDrawer component={<DrawerForm />} isOpen={openDrawer !== null} onClose={handleCloseDrawer} />
+      </form>
+    </>
   )
 }

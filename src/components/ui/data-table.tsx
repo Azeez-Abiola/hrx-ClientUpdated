@@ -126,7 +126,6 @@ export function DataTable<TData, TValue>({
     });
   }
 
-
   return (
     <>
       <div

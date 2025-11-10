@@ -4,7 +4,7 @@ import { CaseStudyFormData } from "@/schemas"
 import { data } from "@/utils/data"
 import { Box, Flex, HStack, IconButton, Image, Text } from "@chakra-ui/react"
 import { useForm } from "react-hook-form"
-import FileType from '@/assets/images/file-type-icon.png';
+import FileType from '/icons/pdf.png';
 import { FiArrowLeft, FiArrowRight, FiChevronsRight } from "react-icons/fi"
 
 export const CaseStudyDrawer = () => {

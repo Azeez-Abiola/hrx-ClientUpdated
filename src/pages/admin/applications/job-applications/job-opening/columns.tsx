@@ -1,7 +1,7 @@
 import type { Applicant } from '@/utils/model';
 import { Box, Center, Flex, HStack, Image, Text } from '@chakra-ui/react';
 import type { ColumnDef } from '@tanstack/react-table';
-import FileType from '@/assets/images/file-type-icon.png';
+import FileType from '/icons/pdf.png';
 import { LuArrowRight } from 'react-icons/lu';
 
 const statuses = [

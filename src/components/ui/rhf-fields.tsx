@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { Control, FieldPath, FieldValues, Controller, useController } from 'react-hook-form';
 import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box, useSelectContext } from '@chakra-ui/react';
-import { UseAvatar } from './avatar';
+import { Avatar } from './avatar';
+// import { UseAvatar } from './custom-avatar';
 
 const isMobile = window.innerWidth < 500;
 type BaseProps<T extends FieldValues> = {
@@ -16,6 +17,7 @@ type BaseProps<T extends FieldValues> = {
   readOnly?: boolean;
   width?: string | number;
   orientation?: 'horizontal' | 'vertical';
+  bg?: string
 };
 
 type Option = { label: string; value: string } & Record<string, any>;
@@ -81,7 +83,8 @@ export function RHFSelect<T extends FieldValues>({
   readOnly,
   width,
   orientation = 'horizontal',
-  avatar
+  avatar,
+  bg = 'white'
 }: RHFSelectProps<T>) {
   const SelectValue = () => {
     const select = useSelectContext()
@@ -98,7 +101,7 @@ export function RHFSelect<T extends FieldValues>({
     const { label, avatar } = items[0]
     return (
       <Select.ValueText display={'flex'} justifyContent={'center'} alignItems={'center'} placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828'>
-        <UseAvatar src={avatar} alt='employee image' initials={label} />
+        <Avatar src={avatar} name={label} />
         <Text ml={2}>{label}</Text>
       </Select.ValueText>
     )
@@ -147,7 +150,7 @@ export function RHFSelect<T extends FieldValues>({
                 disabled={disabled}
                 readOnly={readOnly}
                 color={readOnly ? '#475467' : 'black'}
-                bg={readOnly ? '#F9FAFB' : 'white'}
+                bg={readOnly ? '#F9FAFB' : bg}
                 onInteractOutside={() => field.onBlur()}
                 onValueChange={(event) => {
                   if (multiple) {
@@ -185,10 +188,9 @@ export function RHFSelect<T extends FieldValues>({
                           color='black'
                         >
                           {avatar &&
-                            <UseAvatar
-                              initials={item.label || item.title}
+                            <Avatar
+                              name={item.label || item.title}
                               src={item.avatar}
-                              alt={item.label}
                               size='xs'
                             />
                           }

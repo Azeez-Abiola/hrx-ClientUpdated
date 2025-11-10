@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {},
     fontFamily: {
-      'dm-sans': '"Sen", sans-serif',
+      'dm-sans': '"Inter", sans-serif',
     },
   },
   plugins: [],

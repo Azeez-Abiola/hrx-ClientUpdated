@@ -1,15 +1,17 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
-import AdminNavbar from '@/components/common/nav/navbar';
+import Navbar from '@/components/common/nav/navbar';
 import { Box } from '@chakra-ui/react';
-import { Footer } from '@/components/common/footer';
+import Footer from '@/components/common/footer';
 import Applications from '../admin/applications';
 import useUserStore from '@/store/users';
 import { useFromLogin } from '@/hooks/useFromRoute';
+import Performance from '../user/performance';
 
 function Layout() {
   const { pathname } = useLocation();
   const isAts = pathname.includes('/admin/applications');
+  const isUserPerformance = pathname.includes('/user/performance')
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -22,8 +24,9 @@ function Layout() {
 
   return (
     <Box>
-      {!hideChrome && <AdminNavbar />}
+      {!hideChrome && <Navbar />}
       {!hideChrome && isAts && <Applications />}
+      {!hideChrome && isUserPerformance && <Performance />}
       <Box bg='#FCFCFD'>
         <Box maxW='1440px' margin='auto' py={6} px={6}>
           <Outlet />

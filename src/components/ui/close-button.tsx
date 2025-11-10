@@ -10,7 +10,7 @@ export const CloseButton = React.forwardRef<
   CloseButtonProps
 >(function CloseButton(props, ref) {
   return (
-    <ChakraIconButton variant="ghost" aria-label="Close" ref={ref} {...props} color='gray.500'>
+    <ChakraIconButton variant="ghost" aria-label="Close" ref={ref} {...props} color='#98A2B3'>
       {props.children ?? <LuX />}
     </ChakraIconButton>
   )

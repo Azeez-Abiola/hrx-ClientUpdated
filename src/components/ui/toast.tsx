@@ -27,7 +27,7 @@ const baseStyle: React.CSSProperties = {
 const Icons: Record<ToastVariant, React.ReactNode | null> = {
   success: <img src="/icons/toast/success.svg" alt="success" />,
   error: <img src="/icons/toast/error.svg" alt="error" />,
-  info: <img src="/icons/toast/info.svg" alt="info" />,
+  info: <img src="/icons/toast/warning.svg" alt="info" />,
   loading: <img src="/icons/toast/loading.svg" alt="loading" />,
 };
 

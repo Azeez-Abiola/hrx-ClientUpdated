@@ -37,15 +37,15 @@ export const PageBreadcrumb: React.FC<AppBreadcrumbProps> = ({
                   {item.label}
                 </Breadcrumb.CurrentLink>
               ) : item.to ? (
-                <Breadcrumb.Link asChild>
+                <Breadcrumb.Link asChild fontWeight='medium'>
                   <RouterLink to={item.to}>{item.label}</RouterLink>
                 </Breadcrumb.Link>
               ) : item.href ? (
-                <Breadcrumb.Link href={item.href} cursor='pointer'>
+                <Breadcrumb.Link href={item.href} cursor='pointer' fontWeight='medium'>
                   {item.label}
                 </Breadcrumb.Link>
               ) : (
-                <Breadcrumb.Link cursor='pointer'>{item.label}</Breadcrumb.Link>
+                <Breadcrumb.Link cursor='pointer' fontWeight='medium'>{item.label}</Breadcrumb.Link>
               )}
             </Breadcrumb.Item>
             {idx < fullItems.length - 1 && <Breadcrumb.Separator color='#D0D5DD' />}
@@ -54,4 +54,4 @@ export const PageBreadcrumb: React.FC<AppBreadcrumbProps> = ({
       </Breadcrumb.List>
     </Breadcrumb.Root>
   );
-};
+}

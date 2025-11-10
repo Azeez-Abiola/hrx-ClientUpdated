@@ -1,10 +1,11 @@
 import { useForm } from "react-hook-form"
 import { PageTitle } from "@/components/common/page-title"
-import { UseAvatar } from "@/components/ui/avatar"
 import { Divider } from "@/components/ui/divider"
 import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields"
-import { createListCollection, Flex, HStack, Input, InputGroup, Stack, Text } from "@chakra-ui/react"
+import { createListCollection, Flex, HStack, Input, Stack, Text } from "@chakra-ui/react"
 import { Button } from "@/components/ui/button"
+import { InputGroup } from "@/components/ui/input-group"
+import { Avatar } from "@/components/ui/avatar"
 
 export const Profile = () => {
   const { control } = useForm();
@@ -25,7 +26,7 @@ export const Profile = () => {
             fontSize='14px'
             subText='This will be displayed on your profile.'
           />
-          <UseAvatar initials='JD' src='/images/anthony.png' w='64px' h='64px' />
+          <Avatar name='JD' src='/images/anthony.png' w='64px' h='64px' />
         </HStack>
 
         <HStack gap={4}>
@@ -72,8 +73,8 @@ export const Profile = () => {
           <HStack>
             <Stack>
               <Text className="font-semibold text-[#101828] text-sm">Phone</Text>
-              <InputGroup startAddon="+234"
-                startAddonProps={{
+              <InputGroup startElement="+234"
+                startElementProps={{
                   bg: 'transparent',
                   color: 'gray.400',
                   px: 3,
@@ -82,15 +83,15 @@ export const Profile = () => {
                   fontWeight: 'medium',
                   fontSize: 'sm',
                 }}
-                className='border border-color[#D0D5DD] rounded-[8px] shadow-sm h-[3rem] w-[245px]'
+                className='border border-[#D0D5DD] rounded-[8px] shadow-sm h-[3rem] w-[245px]'
               >
                 <Input placeholder="903456789" readOnly className='ml-2' focusRing='none' />
               </InputGroup>
             </Stack>
             <Stack>
               <Text className="font-semibold text-[#101828] text-sm">Alt Phone</Text>
-              <InputGroup startAddon="+234"
-                startAddonProps={{
+              <InputGroup startElement="+234"
+                startElementProps={{
                   bg: 'transparent',
                   color: 'gray.400',
                   px: 3,
@@ -99,7 +100,7 @@ export const Profile = () => {
                   fontWeight: 'medium',
                   fontSize: 'sm',
                 }}
-                className='border border-color[#D0D5DD] rounded-[8px] shadow-sm h-[3rem] w-[245px]'
+                className='border border-[#D0D5DD] rounded-[8px] shadow-sm h-[3rem] w-[245px]'
               >
                 <Input placeholder="903456789" readOnly className='ml-2' focusRing='none' />
               </InputGroup>

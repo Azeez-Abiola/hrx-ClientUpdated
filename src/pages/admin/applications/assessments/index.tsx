@@ -3,13 +3,13 @@ import { Button } from '@/components/ui/button';
 import { DataTable } from '@/components/ui/data-table';
 import { SearchInput } from '@/components/ui/search-input';
 import { Flex, HStack } from '@chakra-ui/react';
-import { BsPlus } from 'react-icons/bs';
 import { useColumns } from './columns';
 import { data } from '@/utils/data';
 import { Applicant } from '@/utils/model';
-import { Drawers } from '@/components/ui/drawer';
+import { SideDrawer } from '@/components/ui/drawer';
 import { DrawerItem } from './drawer-item';
 import { useState } from 'react';
+import { FaPlus } from 'react-icons/fa6';
 
 const Assessments = () => {
   const [openDrawer, setOpenDrawer] = useState<number | null>(null);
@@ -33,7 +33,7 @@ const Assessments = () => {
         <PageTitle title='Assessments' subText='View all the assessments taken by every applicant below' />
         <HStack>
           <SearchInput />
-          <Button icon={<BsPlus />} iconColor='white' variant='primary'>Start Assessment</Button>
+          <Button icon={<FaPlus />} variant='primary'>Start Assessment</Button>
         </HStack>
       </Flex>
       <DataTable columns={columns} data={null} showStages stages={[
@@ -55,7 +55,7 @@ const Assessments = () => {
           ).filter((item) => item.status === statuses[0].status)
         }
       ]} />
-      <Drawers component={<DrawerItem />} isOpen={openDrawer !== null} onclose={handleCloseDrawer} />
+      <SideDrawer component={<DrawerItem />} isOpen={openDrawer !== null} onClose={handleCloseDrawer} />
     </>
   );
 };
