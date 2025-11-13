@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
-import { FileUploads } from "@/components/ui/file-upload"
+import { FileUploadInput } from "@/components/ui/file-upload"
 import { RHFInput } from "@/components/ui/rhf-fields"
 import { RecruiterFormData } from "@/schemas"
 import { Flex, HStack, IconButton, Text } from "@chakra-ui/react"
@@ -26,7 +26,7 @@ export const NewRecruiter = () => {
                 <Divider />
                 <RHFInput name="phoneNumber" control={control} width={'70%'} label="Phone Number" placeholder="Enter Phone Number" />
                 <Divider />
-                <FileUploads label="Photo" />
+                <FileUploadInput label="Photo" />
             </form>
             <HStack placeSelf={'flex-end'} w={'100%'} mt={'24px'}>
                 <Button variant='outline' onClick={() => window.history.back()} >Cancel</Button>

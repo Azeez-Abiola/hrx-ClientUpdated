@@ -1,7 +1,7 @@
 import { PageTitle } from "@/components/common/page-title"
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
-import { FileUploads } from "@/components/ui/file-upload"
+import { FileUploadInput } from "@/components/ui/file-upload"
 import { RHFInput, RHFSelect } from "@/components/ui/rhf-fields"
 import { CaseStudyFormData } from "@/schemas"
 import { applicationStages, department, recruiters, roleData } from "@/utils/data"
@@ -32,7 +32,7 @@ export const NewCaseStudy = () => {
                 <Divider />
                 <RHFInput name="dueDate" control={control} width={'60%'} label="Due Date" placeholder="Enter Due Date" />
                 <Divider />
-                <FileUploads label="Upload Case Study" />
+                <FileUploadInput label="Upload Case Study" />
             </form>
 
             <HStack placeSelf={'flex-end'} mt={'24px'}>

@@ -16,7 +16,8 @@ export const CompletedInterviews = () => {
                 my={4}
                 items={[
                     { label: 'Interviews', to: '/admin/applications/interviews' },
-                    { label: 'New Interviews', to: '/admin/applications/interviews/completed-interviews' }]} />
+                    { label: 'New Interviews', to: '/admin/applications/interviews/completed-interviews' }]}
+            />
             <Flex justify="space-between" mb={4} my={2} py={10} borderBottom={'1px solid #EAECF0'} >
                 <PageTitle title="Completed Interviews" fontSize={'30px'} /> </Flex>
             <Box bg="white" border="1px solid #EAECF0" rounded="16px" my={6} px={6} py={4}>

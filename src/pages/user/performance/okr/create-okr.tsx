@@ -1,12 +1,17 @@
+import { Box, createListCollection, Flex, HStack, Image, Input, Stack, Text } from "@chakra-ui/react";
 import { PageTitle } from "@/components/common/page-title";
-import { Box, createListCollection, Flex, HStack, Input, Stack } from "@chakra-ui/react";
+import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
 import { SectionBox } from "@/components/ui/section-box";
 import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields";
-import { useForm } from "react-hook-form";
 import { InputGroup } from "@/components/ui/input-group";
+import { FileUploadInput } from "@/components/ui/file-upload";
+import pdfIcon from '/icons/pdf.png'
+import purpleCheck from '/icons/purple-check.svg'
+import { AddKeyResult } from "./add-key-result";
+import { Modal } from "@/components/ui/modal";
 
 const CreateOkr = () => {
   const { control } = useForm();
@@ -50,7 +55,7 @@ const CreateOkr = () => {
 
             <HStack align='end'>
               <Stack>
-                <span className="text-dark text-sm font-medium">Total weight</span>
+                <Text className="text-dark text-sm font-medium">Total weight</Text>
                 <InputGroup
                   className='bg-white border border-[#D0D5DD] h-[3rem] rounded-[8px] pl-3'
                 >
@@ -86,7 +91,11 @@ const CreateOkr = () => {
       <SectionBox p={0} mt={5}>
         <Box bg='#FAFBFD' p={4} roundedTop='12px' className="flex items-center justify-between">
           <PageTitle title='Key Results' fontSize='20px' />
-          <Button variant="outline" children='Add Key Result' />
+          <Modal
+            triggerContent="Add Key Result"
+            triggerVariant="outline"
+            modalContent={<AddKeyResult />}
+          />
         </Box>
         <Divider my={0} />
         <SectionBox m={4}>
@@ -99,9 +108,29 @@ const CreateOkr = () => {
           <PageTitle title='Documents' fontSize='20px' />
         </Box>
         <Divider my={0} />
-        <SectionBox m={4}>
-          hii
-        </SectionBox>
+        <Stack m={4} gap={3}>
+          <SectionBox className="flex items-center justify-between">
+            <HStack>
+              <Image src={pdfIcon} />
+              <Stack gap={0}>
+                <Text className="text-[#344054] font-medium font-sm">Tech design requirements.pdf</Text>
+                <Text className="text-[#475467] font-sm">200 KB – 100% uploaded</Text>
+              </Stack>
+            </HStack>
+            <Image src={purpleCheck} alt='check' />
+          </SectionBox>
+          <SectionBox className="flex items-center justify-between">
+            <HStack>
+              <Image src={pdfIcon} />
+              <Stack gap={0}>
+                <Text className="text-[#344054] font-medium font-sm">Tech design requirements.pdf</Text>
+                <Text className="text-[#475467] font-sm">200 KB – 100% uploaded</Text>
+              </Stack>
+            </HStack>
+            <Image src={purpleCheck} alt='check' />
+          </SectionBox>
+          <FileUploadInput />
+        </Stack>
       </SectionBox>
 
       <Flex justify='end' mt={5} gap={4}>
@@ -115,8 +144,10 @@ const CreateOkr = () => {
 
 const weightTypes = createListCollection({
   items: [
-    { label: '%Percentage', value: 'percentage' },
-    { label: 'Point based', value: 'points' },
+    { label: '% Percentage', value: 'percentage' },
+    { label: '# Number', value: 'points' },
+    { label: 'Rating Scale', value: 'rating-scale' },
+    { label: 'Yes/No', value: 'yes/no' },
   ]
 })
 

@@ -6,11 +6,11 @@ import { MoreButton } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";
 import { MdOutlineHourglassEmpty } from "react-icons/md";
 import useUserStore from "@/store/users";
-import _ from "lodash";
 import { formatDateTime } from "@/utils/lib";
 import { User } from "@/utils/model";
 import { Paginator } from "@/components/ui/paginator";
 import { Error } from '@/components/ui/error';
+import _ from "lodash";
 
 interface SessionHistoryItemProps {
   icon: string;

@@ -6,7 +6,7 @@ import { IoMdMore } from 'react-icons/io';
 import { LuListFilter } from 'react-icons/lu';
 import { IoChevronDownOutline } from 'react-icons/io5';
 
-type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'purple' | 'plain' | 'darkGhost' | 'purplePlain';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'purple' | 'plain' | 'darkGhost' | 'purplePlain';
 type ButtonSize = 'sm' | 'md' | 'lg' | 'xl' | 'auto';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -41,7 +41,7 @@ const sizeStyles: Record<ButtonSize, string> = {
   auto: 'w-auto',
 };
 
-export const Button = ({
+export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button({
   children,
   variant = 'primary',
   size = 'auto',
@@ -52,14 +52,13 @@ export const Button = ({
   loadingText,
   fullWidth,
   ...props
-}: ButtonProps) => {
+}, ref) {
   const base =
     'cursor-pointer inline-flex items-center justify-center px-4 py-2 h-[40px] text-sm font-semibold rounded-[8px] border tracking-tight transition-colors duration-200 focus:outline-none focus:ring-0 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed';
 
   const combinedClassName = [base, variantStyles[variant], sizeStyles[size], props.className]
     .filter(Boolean)
     .join(' ');
-
 
   const renderIcon = (pos: 'left' | 'right') =>
     icon && iconPosition === pos
@@ -73,7 +72,7 @@ export const Button = ({
       : null;
 
   return (
-    <button type={props.type ?? 'button'} className={combinedClassName} {...props}>
+    <button ref={ref} type={props.type ?? 'button'} {...props} className={combinedClassName}>
       {loading ? (
         <>
           <CgSpinner size={12} className='mr-2 h-4 w-4 animate-spin' />
@@ -88,7 +87,7 @@ export const Button = ({
       )}
     </button>
   );
-};
+});
 
 type MoreButtonProps = Omit<IconButtonProps, 'aria-label'> & {
   bg?: string;

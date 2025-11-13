@@ -11,7 +11,8 @@ import Performance from '../user/performance';
 function Layout() {
   const { pathname } = useLocation();
   const isAts = pathname.includes('/admin/applications');
-  const isUserPerformance = pathname.includes('/user/performance')
+  const isUserPerformance = pathname.includes('/user/performance');
+  const isUserProfile = pathname.includes('/profile-settings');
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -27,7 +28,7 @@ function Layout() {
       {!hideChrome && <Navbar />}
       {!hideChrome && isAts && <Applications />}
       {!hideChrome && isUserPerformance && <Performance />}
-      <Box bg='#FCFCFD'>
+      <Box bg={(isUserPerformance || isUserProfile) ? 'white' : '#FCFCFD'}>
         <Box maxW='1440px' margin='auto' py={6} px={6}>
           <Outlet />
         </Box>

@@ -125,7 +125,6 @@ export function RHFSelect<T extends FieldValues>({
             <Field.Root orientation={orientation} justifyContent={'start'} invalid={!!fieldState.error} {...fieldProps}>
               <Box>
                 <Field.Label
-                  m={2}
                   pb={0}
                   w={'fit'}
                   color='#344054'
@@ -357,6 +356,8 @@ export function RHFNumberInput<T extends FieldValues>({
   height = '3rem',
   width = '6rem',
   step = 1,
+  readOnly,
+  placeholder
 }: NumberInputProps<T>) {
   const { field, fieldState } = useController({ name, control });
   const stringValue = field.value === undefined || field.value === null ? '' : String(field.value);
@@ -378,10 +379,14 @@ export function RHFNumberInput<T extends FieldValues>({
           <NumberInput.Control />
           <NumberInput.Input
             ref={field.ref}
-            color='black'
             p={2}
             h={height}
             w={width}
+            color={readOnly ? '#475467' : 'black'}
+            bg={readOnly ? '#F9FAFB' : 'white'}
+            border={'1px solid #D0D5DD'}
+            rounded={'8px'}
+            placeholder={placeholder}
             onChange={(e) => field.onChange(e.target.value)}
           />
         </NumberInput.Root>

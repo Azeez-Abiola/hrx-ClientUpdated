@@ -39,6 +39,7 @@ import OKR from "@/pages/user/performance/okr"
 import DepartmentPerformance from "@/pages/user/performance/dept-performance"
 import Appraisal from "@/pages/user/performance/appraisal"
 import CreateOkr from "@/pages/user/performance/okr/create-okr"
+import Objective from "@/pages/user/performance/okr/objective"
 
 const routes: RouteObject[] = [
   {
@@ -119,7 +120,8 @@ const routes: RouteObject[] = [
                 path: 'okr',
                 children: [
                   { index: true, element: <OKR /> },
-                  { path: 'new', element: <CreateOkr /> }
+                  { path: 'new', element: <CreateOkr /> },
+                  { path: 'objective', element: <Objective /> },
                 ]
               },
               { path: 'department', element: <DepartmentPerformance /> },

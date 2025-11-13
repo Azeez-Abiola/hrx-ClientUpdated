@@ -78,7 +78,7 @@ const Navbar = () => {
 
           <Menu.Root unmountOnExit lazyMount>
             <Menu.Trigger asChild>
-              <Button>
+              <Button variant='plain'>
                 <Avatar name={initials} src='/images/anthony.png' />
               </Button>
             </Menu.Trigger>

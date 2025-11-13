@@ -85,7 +85,7 @@ export const Profile = () => {
                 }}
                 className='border border-[#D0D5DD] rounded-[8px] shadow-sm h-[3rem] w-[245px]'
               >
-                <Input placeholder="903456789" readOnly className='ml-2' focusRing='none' />
+                <Input placeholder="" readOnly className='ml-2' focusRing='none' />
               </InputGroup>
             </Stack>
             <Stack>
@@ -102,7 +102,7 @@ export const Profile = () => {
                 }}
                 className='border border-[#D0D5DD] rounded-[8px] shadow-sm h-[3rem] w-[245px]'
               >
-                <Input placeholder="903456789" readOnly className='ml-2' focusRing='none' />
+                <Input placeholder="" readOnly className='ml-2' focusRing='none' />
               </InputGroup>
             </Stack>
           </HStack>

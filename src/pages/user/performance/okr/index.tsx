@@ -50,7 +50,7 @@ const OKR = () => {
           <Box p={4}>
             <Flex wrap='wrap' gap={3} justify='center'>
               {okrs.map((okr, i) => (
-                <SectionBox w='360px' p={0} key={i}>
+                <SectionBox w='360px' p={0} key={i} cursor='pointer' onClick={() => navigate('/user/performance/okr/objective')}>
                   <HStack px={3} gap={5} h='76px'>
                     <Badge colorPalette='green' size='lg' rounded='xl'>{okr.id}</Badge>
                     <PageTitle title={okr.title} fontSize='18px' />

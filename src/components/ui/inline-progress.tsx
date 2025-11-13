@@ -42,6 +42,8 @@ type InlineProgressProps = {
   rightSlot?: React.ReactNode;
   w?: number | string;
   bg?: string
+  border?: string
+  h?: string | number
 };
 
 export const InlineProgress: React.FC<InlineProgressProps> = ({
@@ -53,7 +55,9 @@ export const InlineProgress: React.FC<InlineProgressProps> = ({
   percentFormatter = (v) => `${Math.round(v)}%`,
   rightSlot,
   w,
-  bg = 'white'
+  bg = 'white',
+  border,
+  h = '52px'
 }) => {
   const percent = parseToPercent(value);
 
@@ -63,7 +67,7 @@ export const InlineProgress: React.FC<InlineProgressProps> = ({
       : percentFormatter(percent);
 
   return (
-    <HStack bg={bg} className="rounded-[8px] p-2 h-[52px]" {...containerProps}>
+    <HStack h={h} bg={bg} border={border} className="rounded-[8px] p-3" {...containerProps}>
       <ProgressRoot value={percent} max={100} w={w}>
         <ProgressBar {...trackProps} rangeProps={rangeProps} />
       </ProgressRoot>
