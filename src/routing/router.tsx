@@ -4,6 +4,7 @@ import { NotFound } from "@/pages/shared/not-found"
 import { Unauthorized } from "@/pages/shared/unauthorized"
 import { ProtectedRoute } from "./protected-route"
 import ProfileSettings from "@/pages/shared/profile-settings"
+import Onboarding from "@/pages/onboarding"
 
 // ***AUTH***
 import Login from "@/pages/auth/login"
@@ -11,7 +12,6 @@ import ForgotPassword from "@/pages/auth/forgot-password"
 
 // ***ADMIN***
 import AdminDashboard from "@/pages/admin/admin-dashboard"
-import Employees from "@/pages/admin/employees"
 import Leave from "@/pages/admin/leave"
 import Reports from "@/pages/admin/reports"
 import Exits from "@/pages/admin/exits"
@@ -30,8 +30,10 @@ import JobOpening from "@/pages/admin/applications/job-applications/job-opening"
 import EmployeePerformance from '@/pages/admin/performance/employee-performance'
 import DepartmentPerformanceDetails from "@/pages/admin/performance/dept-performance-details"
 import { NewCaseStudy } from "@/pages/admin/applications/case-study/new-case-study"
-import OnboardEmployee from "@/pages/admin/employees/onboard-employee"
 import PerformanceManagement from "@/pages/admin/performance"
+import EmployeesDB from "@/pages/admin/employees/all-employees"
+import PendingOnboarding from "@/pages/admin/employees/pending-onboarding"
+import OngoingOnboarding from "@/pages/admin/employees/ongoing-onboarding"
 
 // ***USER***
 import UserDashboard from "@/pages/user/user-dashboard"
@@ -88,9 +90,11 @@ const routes: RouteObject[] = [
           {
             path: "employees",
             children: [
-              { index: true, element: <Employees /> },
+              { index: true, element: <EmployeesDB /> },
+              { path: "all", element: <EmployeesDB /> },
               { path: ":id", element: <EmployeeDetails /> },
-              { path: "onboard", element: <OnboardEmployee /> }
+              { path: "pending-onboarding", element: <PendingOnboarding /> },
+              { path: "ongoing-onboarding", element: <OngoingOnboarding /> },
             ]
           },
           {
@@ -149,10 +153,8 @@ const routes: RouteObject[] = [
     ],
   },
   { path: '*', element: <NotFound /> },
-  {
-    path: '/unauthorized',
-    element: <Unauthorized />,
-  },
+  { path: '/unauthorized', element: <Unauthorized /> },
+  { path: '/onboarding', element: <Onboarding /> }
 ];
 
 export default routes;

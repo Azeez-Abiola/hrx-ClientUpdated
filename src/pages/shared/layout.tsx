@@ -7,10 +7,12 @@ import Applications from '../admin/applications';
 import useUserStore from '@/store/users';
 import { useFromLogin } from '@/hooks/useFromRoute';
 import Performance from '../user/performance';
+import Employees from '../admin/employees';
 
 function Layout() {
   const { pathname } = useLocation();
   const isAts = pathname.includes('/admin/applications');
+  const isEmployeesDb = pathname.includes('/admin/employees')
   const isUserPerformance = pathname.includes('/user/performance');
   const isUserProfile = pathname.includes('/profile-settings');
 
@@ -28,6 +30,7 @@ function Layout() {
       {!hideChrome && <Navbar />}
       {!hideChrome && isAts && <Applications />}
       {!hideChrome && isUserPerformance && <Performance />}
+      {!hideChrome && isEmployeesDb && <Employees />}
       <Box bg={(isUserPerformance || isUserProfile) ? 'white' : '#FCFCFD'}>
         <Box maxW='1440px' margin='auto' py={6} px={6}>
           <Outlet />

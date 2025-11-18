@@ -37,8 +37,12 @@ export const clearStoredCredentials = () => {
     localStorage.removeItem(REMEMBER_ME_KEY);
 };
 
+export const loginAsGuest = (email: string, otp: string) => {
+    return http.post<LoginResponse>('/auth/login/guest', { email, otp });
+};
+
 export const loginUser = (payload: LoginPayload) => {
-    return http.post<LoginResponse>('/auth/login', _.omit(payload, ['rememberMe']));
+    return http.post<LoginResponse>('/auth/login/user', _.omit(payload, ['rememberMe']));
 };
 
 export const refreshToken = () => {

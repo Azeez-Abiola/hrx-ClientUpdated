@@ -51,6 +51,46 @@ export const AtsNav = () => {
   );
 };
 
+
+export const EmployeesNav = () => {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  const getActiveTab = () => {
+    if (pathname.includes('/admin/employees/all') || pathname.includes('/admin/employees/:id')) return 'all-employees';
+    if (pathname.includes('/admin/employees/pending-onboarding')) return 'pending-onboarding';
+    if (pathname.includes('/admin/employees/ongoing-onboarding')) return 'ongoing-onboarding';
+    return 'all-employees';
+  };
+
+  const activeTab = getActiveTab();
+
+  const employeeModules = [
+    { label: 'Employees Database', value: 'all-employees', url: '/admin/employees/all' },
+    { label: 'Pending Onboarding', value: 'pending-onboarding', url: '/admin/employees/pending-onboarding' },
+    { label: 'Ongoing Onboarding', value: 'ongoing-onboarding', url: '/admin/employees/ongoing-onboarding' },
+  ];
+
+  return (
+    <Tabs.Root value={activeTab} lazyMount unmountOnExit variant='line'>
+      <Tabs.List className='flex justify-center p-4 bg-white' w='100vw'>
+        {employeeModules.map((em, index) => (
+          <GradientTab
+            key={index}
+            value={em.value}
+            variant='primary'
+            activeTab={activeTab}
+            onClick={() => navigate(em.url)}
+          >
+            {em.label}
+          </GradientTab>
+        ))}
+      </Tabs.List>
+    </Tabs.Root>
+  )
+};
+
+
 export const UserPerformanceNav = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();

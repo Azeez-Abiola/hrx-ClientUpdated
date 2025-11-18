@@ -63,7 +63,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
   const renderIcon = (pos: 'left' | 'right') =>
     icon && iconPosition === pos
       ? (
-        <Icon className={pos === 'left' ? 'mr-2' : 'ml-2'} color={iconColor}>
+        <Icon className={pos === 'left' ? 'mr-1' : 'ml-1'} color={iconColor}>
           {React.cloneElement(icon as React.ReactElement<any>, {
             style: { color: iconColor || 'currentColor' }
           })}

@@ -31,6 +31,7 @@ type RHFSelectProps<T extends FieldValues> = BaseProps<T> & {
   triggerHeight?: string;
   errorTextFallback?: string;
   avatar?: boolean;
+  value?: any;
 };
 
 type InputProps<T extends FieldValues> = BaseProps<T> & {
@@ -84,7 +85,8 @@ export function RHFSelect<T extends FieldValues>({
   width,
   orientation = 'horizontal',
   avatar,
-  bg = 'white'
+  bg = 'white',
+  value
 }: RHFSelectProps<T>) {
   const SelectValue = () => {
     const select = useSelectContext()
@@ -114,11 +116,13 @@ export function RHFSelect<T extends FieldValues>({
       render={({ field, fieldState }) => {
         const errorMsg = (fieldState.error?.message as string | undefined) ?? errorTextFallback;
 
+        const currentValue = field.value ?? value;
+
         const valueForSelect = multiple
-          ? (field.value ?? [])
+          ? (currentValue ?? [])
           : arrayValue
-            ? (field.value ?? [])
-            : [field.value ?? ''];
+            ? (currentValue ?? [])
+            : [currentValue ?? ''];
 
         return (
           <div>

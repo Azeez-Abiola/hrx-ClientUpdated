@@ -37,6 +37,11 @@ export const isAdmin = () => {
     return user?.role === "admin";
 };
 
+export const isGuest = () => {
+    const user = useAuthStore.getState().user;
+    return user?.role === "guest";
+};
+
 export const isUser = location.pathname.includes('/user');
 
 export default useAuthStore;

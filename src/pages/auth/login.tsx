@@ -11,7 +11,7 @@ import { LoginFormData, loginSchema } from '@/schemas';
 import heroImage from '@/assets/images/login-image.png';
 import logo from '@/assets/images/logo.svg';
 import patternBg from '@/assets/bgs/auth-bg.png';
-import useAuthStore from '@/store/auth';
+import useAuthStore, { isGuest } from '@/store/auth';
 import { clearStoredCredentials, getStoredCredentials, loginUser, saveCredentials } from '@/services/auth';
 import { storeUserToken, storeRefreshToken } from '@/services/cookies';
 import { setAuthTokenHeader } from '@/services/http';
@@ -47,7 +47,7 @@ const Login: React.FC = () => {
         setAuthTokenHeader(response.data.accessToken);
         navigate('/user/dashboard', { state: { from: '/auth/login' } });
       } else {
-        navigate('/auth/admin/verify-otp', {
+        navigate('/onboarding', {
           state: { email: variables.email }
         });
       }
@@ -83,8 +83,15 @@ const Login: React.FC = () => {
             <Box w={'360px'} h='full'>
               <VStack mb={6} gap={4}>
                 <Image src={logo} />
-                <Heading className='text-[#101828] text-[30px] font-bold mt-4'>Welcome Back</Heading>
-                <Text color='#475467'>Welcome back! Please enter your details.</Text>
+                <Heading className='text-[#101828] text-[30px] font-bold mt-4'>
+                  Welcome {`${isGuest() ? 'to UACN' : 'Back'}`}
+                </Heading>
+                <Text color='#475467'>
+                  {isGuest() ?
+                    'Log in with your email and the unique code sent to your email.' :
+                    'Welcome back! Please enter your details.'
+                  }
+                </Text>
               </VStack>
 
               <form onSubmit={handleSubmit((data) => mutation.mutate(data))} >
@@ -105,7 +112,7 @@ const Login: React.FC = () => {
                   <RHFInput
                     type='password'
                     control={control}
-                    label='Password'
+                    label={isGuest() ? 'Unique Code' : 'Password'}
                     placeholder='••••••••'
                     orientation='vertical'
                     {...register('password')}
@@ -150,7 +157,7 @@ const Login: React.FC = () => {
                   <Button
                     type='submit'
                     fullWidth={true}
-                    children={'Sign in'}
+                    children={isGuest() ? 'Start Onboarding' : 'Sign in'}
                     disabled={!formState.isValid || mutation.isPending}
                     loading={mutation.isPending}
                   />

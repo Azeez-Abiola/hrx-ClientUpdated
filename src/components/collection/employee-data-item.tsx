@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { Box, HStack, Stack, Text } from '@chakra-ui/react';
-import { RHFInput, RHFTextarea } from '../ui/rhf-fields';
+import { RHFInput, RHFSelect, RHFTextarea } from '../ui/rhf-fields';
 import { FiCopy } from 'react-icons/fi';
 import { Divider } from '../ui/divider';
 import { InputGroup } from '../ui/input-group';
@@ -10,6 +10,11 @@ interface BioDataItemProps {
   value: string | string[] | number;
   textarea?: boolean;
   select?: boolean;
+  readOnly?: boolean;
+  alignItems?: string;
+  collection?: any;
+  isDateInput?: boolean;
+  topDivider?: boolean;
 }
 
 const SocialProfiles = ({ links }: { links: string[] }) => {
@@ -33,33 +38,44 @@ const SocialProfiles = ({ links }: { links: string[] }) => {
   );
 };
 
-export const EmployeeDataItem = ({ label, value, textarea }: BioDataItemProps) => {
+export const EmployeeDataItem = ({ label, value, textarea, select, readOnly = false, alignItems = 'center', collection, isDateInput = false, topDivider = true }: BioDataItemProps) => {
   const { control } = useForm();
 
   const isSocial = label === 'Social profiles' && Array.isArray(value);
 
   return (
     <Box>
-      <Divider />
-      <HStack justify='space-between'>
+      {topDivider && <Divider />}
+      <HStack justify='space-between' alignItems={alignItems}>
         <Text className='text-dark font-medium text-sm'>{label}</Text>
         {isSocial ? (
           <SocialProfiles links={value as string[]} />
         ) : textarea ? (
           <RHFTextarea
-            readOnly
+            readOnly={readOnly}
             value={value as string}
             name={label}
             control={control!}
             width='500px'
           />
-        ) : (
-          <RHFInput
-            readOnly
+        ) : select ? (
+          <RHFSelect
+            readOnly={readOnly}
             value={value as string}
             name={label}
             control={control!}
             width='500px'
+            collection={collection}
+            arrayValue={false}
+          />
+        ) : (
+          <RHFInput
+            readOnly={readOnly}
+            value={value as string}
+            name={label}
+            control={control!}
+            width='500px'
+            type={isDateInput ? 'date' : 'text'}
           />
         )}
       </HStack>
