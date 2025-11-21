@@ -3,7 +3,7 @@ export interface UserLogin {
   firstName: string;
   lastName: string;
   email: string;
-  role: string
+  role: string;
 }
 
 export interface UsersMetricsResponse {
@@ -11,7 +11,7 @@ export interface UsersMetricsResponse {
   genderRatio: {
     ratio: string | number;
     model: string;
-  }
+  };
   employeeOfTheMonth: number;
 }
 
@@ -20,7 +20,7 @@ export interface UsersListResponse {
   limit: number;
   offset: number;
   pageCount: number;
-  results: User[]
+  results: User[];
 }
 
 export interface User {
@@ -129,4 +129,13 @@ export interface Card {
   title: string;
   number: string;
   images: string;
+}
+
+export interface FileTypes {
+  name: string;
+  type: string;
+  size: string;
+  dateCreated: string;
+  lastUpdated: string;
+  createdBy: Applicant | Employee;
 }

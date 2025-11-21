@@ -1,41 +1,83 @@
-import type { Applicant, Employee } from './model';
+import type { Applicant, Employee, FileTypes } from './model';
 import kareemAdetula from '@/assets/images/avatar-1.png';
 import olayemiOgunkoya from '@/assets/images/avatar-2.png';
 import confidenceLilian from '@/assets/images/avatar-3.png';
-import { createListCollection } from "@chakra-ui/react";
+import { createListCollection } from '@chakra-ui/react';
 
 export const users = [
-  "/images/teni.png",
-  "/images/jerry.png",
-  "/images/debira.png",
-  "/images/saturday.png",
-  "/images/taiwo.png",
-  "/images/admin.png",
-  "/images/anthony.png",
-  "/images/boss.png",
-  "/images/micheal.png",
-  "/images/temara.png",
+  '/images/teni.png',
+  '/images/jerry.png',
+  '/images/debira.png',
+  '/images/saturday.png',
+  '/images/taiwo.png',
+  '/images/admin.png',
+  '/images/anthony.png',
+  '/images/boss.png',
+  '/images/micheal.png',
+  '/images/temara.png',
 ];
 
 export const recruiters = createListCollection({
   items: [
-    { label: 'Jerry Uke', value: 'jerryuke', avatar: '/images/jerry.png', email: 'recruitment@uacnplc.com', phone: '+234 903 242 9938' },
-    { label: 'Saleem Aliyu', value: 'saleemaliyu', avatar: '/images/teni.png', email: 'dekekwe@uacnplc.com', phone: '+234 903 242 9938' },
-    { label: 'Debira Adisa', value: 'debiraadisa', avatar: '/images/debira.png', email: 'garaoye@uacnplc.com', phone: '+234 903 242 9938' },
-    { label: "Anthony Wolve", value: ' anthonywolve ', avatar: "/images/anthony.png", email: 'garaoye@uacnplc.com', phone: '+234 903 242 9938' },
-    { label: 'David Dogeni', value: 'daviddogeni', email: 'ddogeni@uacnplc.com', phone: '+234 903 242 9938', avatar: "/images/boss.png" },
-    { label: 'Micheal Adisa', value: 'michealadisa', email: 'michealadisa@uacnplc.com', phone: '+234 903 242 9938', avatar: "/images/micheal.png" },
-    { label: 'Tamara Jide', value: ' tamarajide', email: 'tamarajide@uacnplc.com', phone: '+234 903 242 9938', avatar: "/images/temara.png" },
+    {
+      label: 'Jerry Uke',
+      value: 'jerryuke',
+      avatar: '/images/jerry.png',
+      email: 'recruitment@uacnplc.com',
+      phone: '+234 903 242 9938',
+    },
+    {
+      label: 'Saleem Aliyu',
+      value: 'saleemaliyu',
+      avatar: '/images/teni.png',
+      email: 'dekekwe@uacnplc.com',
+      phone: '+234 903 242 9938',
+    },
+    {
+      label: 'Debira Adisa',
+      value: 'debiraadisa',
+      avatar: '/images/debira.png',
+      email: 'garaoye@uacnplc.com',
+      phone: '+234 903 242 9938',
+    },
+    {
+      label: 'Anthony Wolve',
+      value: ' anthonywolve ',
+      avatar: '/images/anthony.png',
+      email: 'garaoye@uacnplc.com',
+      phone: '+234 903 242 9938',
+    },
+    {
+      label: 'David Dogeni',
+      value: 'daviddogeni',
+      email: 'ddogeni@uacnplc.com',
+      phone: '+234 903 242 9938',
+      avatar: '/images/boss.png',
+    },
+    {
+      label: 'Micheal Adisa',
+      value: 'michealadisa',
+      email: 'michealadisa@uacnplc.com',
+      phone: '+234 903 242 9938',
+      avatar: '/images/micheal.png',
+    },
+    {
+      label: 'Tamara Jide',
+      value: ' tamarajide',
+      email: 'tamarajide@uacnplc.com',
+      phone: '+234 903 242 9938',
+      avatar: '/images/temara.png',
+    },
   ],
-})
+});
 
 export const applicationStages = createListCollection({
   items: [
     { label: 'New Applicants', value: 'new-applicants' },
     { label: 'Invited Applicants', value: 'invited-applicants' },
     { label: 'Recruitment Requests', value: 'recruitment-requests' },
-  ]
-})
+  ],
+});
 
 export const department = createListCollection({
   items: [
@@ -43,8 +85,8 @@ export const department = createListCollection({
     { label: 'Marketing', value: 'marketing' },
     { label: 'Sales', value: 'sales' },
     { label: 'Operations', value: 'operations' },
-  ]
-})
+  ],
+});
 
 export const roleData = createListCollection({
   items: [
@@ -54,7 +96,7 @@ export const roleData = createListCollection({
       users,
       location: 'UAC House Marina',
       time: '20th June, 2025 - 12th July, 20251',
-      type: 'Physical'
+      type: 'Physical',
     },
     {
       title: 'Mill Electrical Engineer',
@@ -62,7 +104,7 @@ export const roleData = createListCollection({
       users,
       location: 'UAC House Marina',
       time: '20th June, 2025 - 12th July, 20251',
-      type: 'Virtual'
+      type: 'Virtual',
     },
     {
       title: 'Area Sales Representative, Ikeja',
@@ -70,7 +112,7 @@ export const roleData = createListCollection({
       users,
       location: 'UAC House Marina',
       time: '20th June, 2025 - 12th July, 20251',
-      type: 'Virtual'
+      type: 'Virtual',
     },
     {
       title: 'Area Sales Representative, Ikeja',
@@ -78,12 +120,10 @@ export const roleData = createListCollection({
       users,
       location: 'UAC House Marina',
       time: '20th June, 2025 - 12th July, 20251',
-      type: 'Virtual'
+      type: 'Virtual',
     },
-
-  ]
-})
-
+  ],
+});
 
 export const data: (Applicant | Employee)[] = [
   {
@@ -377,5 +417,48 @@ export const data: (Applicant | Employee)[] = [
     position: 'Product Design',
     department: 'Tech Hub',
     workStatus: 'Active',
+  },
+];
+
+export const file: FileTypes[] = [
+  {
+    name: 'Consent Form.pdf',
+    type: 'pdf',
+    size: '200KB',
+    dateCreated: 'Jan 4, 2022',
+    lastUpdated: 'Jan 4, 2022',
+    createdBy: data[0],
+  },
+  {
+    name: 'Insurance.pdf',
+    type: 'pdf',
+    size: '720 KB',
+    dateCreated: 'Jan 4, 2022',
+    lastUpdated: 'Jan 4, 2022',
+    createdBy: data[2],
+  },
+  {
+    name: 'Emergency Contact.pdf',
+    type: 'pdf',
+    size: '16 MB',
+    dateCreated: 'Jan 2, 2022',
+    lastUpdated: 'Jan 2, 2022',
+    createdBy: data[1],
+  },
+  {
+    name: 'Medical Exam.pdf',
+    type: 'pdf',
+    size: '4.2 MB',
+    dateCreated: 'Jan 6, 2022',
+    lastUpdated: 'Jan 6, 2022',
+    createdBy: data[3],
+  },
+  {
+    name: 'Attestation.pdf',
+    type: 'pdf',
+    size: '400 KB',
+    dateCreated: 'Jan 8, 2022',
+    lastUpdated: 'Jan 8, 2022',
+    createdBy: data[4],
   },
 ];

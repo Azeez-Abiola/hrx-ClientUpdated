@@ -10,15 +10,19 @@ export const useColumns = (handleOpenDrawer: (index: number) => void): ColumnDef
     {
       accessorKey: 'Select',
       header: () => (
-        <Checkbox.Root >
+        <Checkbox.Root colorPalette={'purple'} border={'1px solid #D0D5DD'} rounded={'6px'} >
           <Checkbox.HiddenInput />
-          <Checkbox.Control />
+          <Checkbox.Control>
+            <Checkbox.Indicator />
+          </Checkbox.Control>
         </Checkbox.Root>
       ),
       cell: () => (
-        <Checkbox.Root>
+        <Checkbox.Root colorPalette={'purple'} border={'1px solid #D0D5DD'} rounded={'6px'} >
           <Checkbox.HiddenInput />
-          <Checkbox.Control />
+          <Checkbox.Control>
+            <Checkbox.Indicator />
+          </Checkbox.Control>
         </Checkbox.Root>
       ),
     },

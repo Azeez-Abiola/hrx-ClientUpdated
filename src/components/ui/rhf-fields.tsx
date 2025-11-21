@@ -32,6 +32,7 @@ type RHFSelectProps<T extends FieldValues> = BaseProps<T> & {
   errorTextFallback?: string;
   avatar?: boolean;
   value?: any;
+  labelWidth?: string | number;
 };
 
 type InputProps<T extends FieldValues> = BaseProps<T> & {
@@ -44,6 +45,7 @@ type InputProps<T extends FieldValues> = BaseProps<T> & {
   readOnly?: boolean;
   value?: any;
   description?: string;
+  labelWidth?: string | number;
 };
 
 type TextareaProps<T extends FieldValues> = BaseProps<T> & {
@@ -85,6 +87,7 @@ export function RHFSelect<T extends FieldValues>({
   width,
   orientation = 'horizontal',
   avatar,
+  labelWidth,
   bg = 'white',
   value
 }: RHFSelectProps<T>) {
@@ -94,7 +97,7 @@ export function RHFSelect<T extends FieldValues>({
 
     if (!items || items.length === 0) {
       return (
-        <Select.ValueText placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828'>
+        <Select.ValueText fontSize={'14px'} placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828'>
           {placeholder}
         </Select.ValueText>
       )
@@ -104,7 +107,7 @@ export function RHFSelect<T extends FieldValues>({
     return (
       <Select.ValueText display={'flex'} justifyContent={'center'} alignItems={'center'} placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828'>
         <Avatar src={avatar} name={label} />
-        <Text ml={2}>{label}</Text>
+        <Text fontSize={'14px'} ml={2}>{label}</Text>
       </Select.ValueText>
     )
   }
@@ -130,7 +133,7 @@ export function RHFSelect<T extends FieldValues>({
               <Box>
                 <Field.Label
                   pb={0}
-                  w={'fit'}
+                  w={labelWidth ?? 'fit'}
                   color='#344054'
                   display={'flex'}
                   alignItems={'flex-start'}
@@ -170,7 +173,7 @@ export function RHFSelect<T extends FieldValues>({
                     {isLoading ? (
                       <Text>Loading...</Text>
                     ) : (
-                      avatar ? <SelectValue /> : <Select.ValueText placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828' />
+                      avatar ? <SelectValue /> : <Select.ValueText placeholder={placeholder} fontSize={'14px'} p={2} _placeholder={{ color: '#667085' }} color='#101828' />
                     )}
                   </Select.Trigger>
                   <Select.IndicatorGroup>
@@ -180,7 +183,7 @@ export function RHFSelect<T extends FieldValues>({
 
                 <Portal>
                   <Select.Positioner>
-                    <Select.Content p={2} zIndex='9999' bg='white'>
+                    <Select.Content w={'full'} p={2} zIndex='9999' bg='white'>
                       {collection.items.map((item: Option) => (
                         <Select.Item
                           justifyContent={'start'}
@@ -188,7 +191,8 @@ export function RHFSelect<T extends FieldValues>({
                           key={item.value ?? item.label}
                           p={1}
                           mb={1}
-                          color='black'
+                          w={'full'}
+                          color='#101828'
                         >
                           {avatar &&
                             <Avatar
@@ -229,6 +233,7 @@ export function RHFInput<T extends FieldValues>({
   readOnly,
   value,
   description,
+  labelWidth,
   orientation = 'horizontal'
 }: InputProps<T>) {
   const { field, fieldState } = useController({ name, control });
@@ -237,7 +242,7 @@ export function RHFInput<T extends FieldValues>({
       <Field.Root orientation={orientation} justifyContent={'start'} invalid={!!fieldState.error} {...fieldProps}>
         <Box>
           <Field.Label
-            w={'fit'}
+            w={labelWidth ?? 'fit'}
             color='#344054'
             display={'flex'}
             alignItems={'flex-start'}
@@ -274,6 +279,7 @@ export function RHFInput<T extends FieldValues>({
           border={'1px solid #D0D5DD'}
           rounded={'8px'}
           fontSize={"14px"}
+          className='shadow-[0px_1px_2px_0px_#1018280D]'
           _active={{
             border: '',
           }}

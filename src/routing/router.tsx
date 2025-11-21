@@ -42,6 +42,7 @@ import DepartmentPerformance from "@/pages/user/performance/dept-performance"
 import Appraisal from "@/pages/user/performance/appraisal"
 import CreateOkr from "@/pages/user/performance/okr/create-okr"
 import Objective from "@/pages/user/performance/okr/objective"
+import { NewDocument } from "@/pages/admin/applications/documents/create-documents/index"
 
 const routes: RouteObject[] = [
   {
@@ -75,7 +76,11 @@ const routes: RouteObject[] = [
                     { path: 'completed', element: <CompletedInterviews /> }
                   ]
               },
-              { path: 'documents', element: <Documents /> },
+              {
+                path: 'documents', children: [
+                  { index: true, element: <Documents /> },
+                  { path: 'new', element: <NewDocument /> }]
+              },
               {
                 path: 'case-study', children:
                   [

@@ -4,6 +4,7 @@ const selectArrayField = (msg: string) => z.array(z.string()).min(1, msg).defaul
 const inputField = (msg: string) => z.string().min(1, msg);
 const number = (msg: string) => z.coerce.number().refine((v) => v > 0, { message: msg });
 
+
 export const loginSchema = z.object({
   email: inputField('Email is required'),
   password: inputField('Password is required'),
@@ -82,12 +83,36 @@ export const OrganizationalDetailsSchema = z.object({
   organizationWebsite: inputField('Enter organization website'),
 })
 
+export const ConsentFormSchema = z.object({
+  surname: inputField('Enter surname'),
+  otherNames: inputField('Enter other names'),
+  homeAddress: inputField('Enter home address'),
+  telephone: inputField('Enter telephone'),
+  email: inputField('Enter email'),
+  sex: selectArrayField('Enter sex'),
+  age: number('Enter age'),
+  dateOfBirth: inputField('Enter date of birth'),
+  nationality: inputField('Enter nationality'),
+  stateOfOrigin: inputField('Enter state of origin'),
+  maritalStatus: selectArrayField('Enter marital status'),
+  marraigeDate: inputField('Enter marraige date'),
+  spouseName: inputField('Enter spouse name'),
+  childrenNames: inputField('Enter children names'),
+  nextOfKinName: inputField("Enter next of kin's name"),
+  nextOfKinRelationship: selectArrayField("Enter next of kin's relationship"),
+  nextOfKinDateOfBirth: inputField("Enter next of kin's date of birth"),
+  nextOfKinContact: inputField("Enter next of kin's contact"),
+  nextOfKinAddress: inputField("Enter next of kin's address"),
+
+})
+
 export type OrganizationalDetailsFormData = z.infer<typeof OrganizationalDetailsSchema>
 export type RecruiterFormData = z.infer<typeof RecruiterSchema>
 export type CaseStudyFormData = z.infer<typeof CaseStudySchema>
 export type DrawerFormData = z.infer<typeof DrawerSchema>
 export type InterviewsFormData = z.infer<typeof NewInterviewsSchema>
 export type ApplicationFormData = z.infer<typeof NewApplicationSchema>
+export type ConsentFormFormData = z.infer<typeof ConsentFormSchema>
 
 export type LoginFormData = z.infer<typeof loginSchema>;
 export type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;
