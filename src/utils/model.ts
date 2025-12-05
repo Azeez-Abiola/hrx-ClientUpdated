@@ -91,6 +91,7 @@ export type Applicant = {
   id: number;
   image: string;
   name: string;
+  value: string;
   email: string;
   role: string;
   recruiter: string;
@@ -122,6 +123,26 @@ export type Employee = {
   position: string;
   joined: string;
   workStatus: string;
+};
+
+export type Leave = {
+  employee: Employee;
+  handover: Employee;
+  leaveType: string;
+  duration: string;
+  startDate: string;
+  returnDate: string;
+  hrApproval: string;
+};
+
+export type LeaveType = {
+  id: number;
+  name: string;
+  description: string;
+  accrual: string;
+  splitable: string;
+  visibleToEmployees: string;
+  hasAnyAllowance: string;
 };
 
 export interface Card {

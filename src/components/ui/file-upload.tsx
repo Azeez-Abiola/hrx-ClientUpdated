@@ -9,9 +9,10 @@ interface UploadProps {
     paddingX?: string | number;
     orientation?: 'vertical' | 'horizontal';
     file?: File | null;
-    h?: string | number
+    h?: string | number;
+    labelWidth?: string | number;
 }
-export const FileUploadInput: React.FC<UploadProps> = ({ label, w = '100%', h = 'auto', mr, paddingX, orientation = 'horizontal', file }) => {
+export const FileUploadInput: React.FC<UploadProps> = ({ label, w = '100%', h = 'auto', mr, paddingX, labelWidth, orientation = 'horizontal', file }) => {
     return (
         <div className={`w-${w}  flex flex-col justify-center items-center`}>
             <FileUpload.Root maxFiles={10} >
@@ -23,7 +24,7 @@ export const FileUploadInput: React.FC<UploadProps> = ({ label, w = '100%', h = 
                     gap={1}
                     w='full'
                 >
-                    <FileUpload.Label color={'#344054'} mr={mr}>{label}</FileUpload.Label>
+                    <FileUpload.Label width={labelWidth ?? 'fit'} color={'#344054'} mr={mr}>{label}</FileUpload.Label>
                     <div className='w-full'>
                         <FileUpload.Dropzone border={'1px solid #EAECF0'} bg={'white'} rounded={'12px'} w={w}>
                             <Icon border={'1px solid #EAECF0'} className="size-[40px] shadow-sm rounded-[8px] p-[10px]">

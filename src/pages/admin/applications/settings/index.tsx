@@ -46,8 +46,7 @@ const Settings = () => {
             </HStack>
           </Flex>
 
-          <SettingsCard staffs={recruiters} /> :
-
+          <SettingsCard staffs={recruiters} />
         </Box> :
         <OrganizationalDetails readOnly />
       }
@@ -95,19 +94,19 @@ const OrganizationalDetails: React.FC<OrganizationalDetailsProps> = ({ readOnly 
         </>
       }
       <form>
-        <HStack>
-          <RHFInput control={control} name='organizationName' label='Organization Name' readOnly={readOnly} value={details.organizationName} width={'60%'} />
-          {!readOnly ? null : <Button variant='outline' fullWidth icon={<FiEdit />} onClick={() => setOpenDrawer(1)} >Edit Details</Button>}
+        <HStack w={'full'}>
+          <RHFInput control={control} name='organizationName' labelWidth={'176px'} label='Organization Name' readOnly={readOnly} value={details.organizationName} width={'100%'} />
+          {!readOnly ? null : <Button variant='outline' icon={<FiEdit />} onClick={() => setOpenDrawer(1)} >Edit Details</Button>}
         </HStack>
         <Divider />
-        <RHFInput control={control} name='organizationAddress' label='Address' readOnly={readOnly} value={details.organizationAddress} width={'60%'} />
+        <RHFInput control={control} name='organizationAddress' labelWidth={'176px'} label='Address' readOnly={readOnly} value={details.organizationAddress} width={'60%'} />
         <Divider />
-        <RHFInput control={control} name='organizationEmail' label='Email' readOnly={readOnly} value={details.email} width={'60%'} />
+        <RHFInput control={control} name='organizationEmail' labelWidth={'176px'} label='Email' readOnly={readOnly} value={details.email} width={'60%'} />
         <Divider />
-        <RHFInput control={control} name='postalCode' label='Postal Code' readOnly={readOnly} value={details.postalCode} width={'60%'} />
+        <RHFInput control={control} name='postalCode' labelWidth={'176px'} label='Postal Code' readOnly={readOnly} value={details.postalCode} width={'60%'} />
         <Divider />
         <HStack>
-          <Text className="font-semibold text-[#101828] text-sm">Website</Text>
+          <Text w={'176px'} className="font-semibold text-[#101828] text-sm">Website</Text>
           <InputGroup color={'#475467'}
             bg={'#F9FAFB'}
             p={3}

@@ -103,8 +103,40 @@ export const ConsentFormSchema = z.object({
   nextOfKinDateOfBirth: inputField("Enter next of kin's date of birth"),
   nextOfKinContact: inputField("Enter next of kin's contact"),
   nextOfKinAddress: inputField("Enter next of kin's address"),
-
 })
+
+export const AssessmentFormDateSchema = z.object({
+  jobRole: selectArrayField('Enter job role'),
+  panelist: selectArrayField('Enter panelist'),
+  candidate: selectArrayField('Enter candidate'),
+  interviewStage: selectArrayField('Enter interview stage'),
+  candidateEmail: inputField('Enter candidate email'),
+  technicalSkill: selectArrayField('Enter technical skill'),
+  businessFinancials: selectArrayField('Enter business financials'),
+  relationship: selectArrayField('Enter relationship'),
+  leadership: selectArrayField('Enter leadership'),
+  overallRating: number('Enter overall rating'),
+})
+
+export const LeaveFormDataSchema = z.object({
+  policyName: inputField('Enter policy name'),
+  policyInfo: inputField('Enter policy info'),
+  leavePaymentMethod: selectArrayField('Enter leave payment method'),
+  policyDependent: selectArrayField('Enter policy dependent'),
+  employeeCategory: selectArrayField('Enter employee category'),
+  paygrade: selectArrayField('Enter paygrade'),
+  serviceEligiblity: selectArrayField('Enter service eligiblity'),
+  leavePolicyNature: selectArrayField('Enter leave policy nature'),
+  eligiblityGender: selectArrayField('Enter eligiblity gender'),
+  visibilityToEmployees: selectArrayField('Enter visibility to employees'),
+  restrictAccess: selectArrayField('Enter restrict access'),
+  backdateLeaveRequests: selectArrayField('Backdate leave requests'),
+  provideLeaveReason: selectArrayField('Provide leave reason'),
+  disableReliefOfficer: selectArrayField('Disable relief officer'),
+  includeWeekends: selectArrayField('Include weekends'),
+  includePublicHolidays: selectArrayField('Include public holidays'),
+})
+
 
 export type OrganizationalDetailsFormData = z.infer<typeof OrganizationalDetailsSchema>
 export type RecruiterFormData = z.infer<typeof RecruiterSchema>
@@ -113,6 +145,8 @@ export type DrawerFormData = z.infer<typeof DrawerSchema>
 export type InterviewsFormData = z.infer<typeof NewInterviewsSchema>
 export type ApplicationFormData = z.infer<typeof NewApplicationSchema>
 export type ConsentFormFormData = z.infer<typeof ConsentFormSchema>
+export type AssessmentFormData = z.infer<typeof AssessmentFormDateSchema>
+export type LeaveFormData = z.infer<typeof LeaveFormDataSchema>
 
 export type LoginFormData = z.infer<typeof loginSchema>;
 export type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;
