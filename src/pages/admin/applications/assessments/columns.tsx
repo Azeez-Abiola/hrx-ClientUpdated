@@ -32,7 +32,7 @@ export const useColumns = (handleOpenDrawer: (index: number) => void): ColumnDef
         {
             accessorKey: 'interviewers',
             header: 'Interviewers',
-            cell: (row: any) => {
+            cell: () => {
                 const displayUsers = users?.slice(0, 5) || [];
                 const extraCount = (users?.length || 0) - 5;
                 return (

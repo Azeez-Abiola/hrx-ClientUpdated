@@ -6,7 +6,6 @@ interface UploadProps {
     label?: string;
     w?: string | number;
     mr?: string | number;
-    paddingX?: string | number;
     orientation?: 'vertical' | 'horizontal';
     file?: File | null;
     h?: string | number;

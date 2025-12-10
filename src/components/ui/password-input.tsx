@@ -47,19 +47,19 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     return (
       <InputGroup
         width='full'
-        // endElement={
-        //   <VisibilityTrigger
-        //     disabled={rest.disabled}
-        //     onPointerDown={(e) => {
-        //       if (rest.disabled) return;
-        //       if (e.button !== 0) return;
-        //       e.preventDefault();
-        //       setVisible(!visible);
-        //     }}
-        //   >
-        //     {visible ? visibilityIcon.off : visibilityIcon.on}
-        //   </VisibilityTrigger>
-        // }
+        endElement={
+          <VisibilityTrigger
+            disabled={rest.disabled}
+            onPointerDown={(e) => {
+              if (rest.disabled) return;
+              if (e.button !== 0) return;
+              e.preventDefault();
+              setVisible(!visible);
+            }}
+          >
+            {visible ? visibilityIcon.off : visibilityIcon.on}
+          </VisibilityTrigger>
+        }
         {...rootProps}
       >
         <Input

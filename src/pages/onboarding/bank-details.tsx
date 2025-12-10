@@ -3,14 +3,15 @@ import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
 import { FileUploadInput } from "@/components/ui/file-upload"
 import { RHFInput } from "@/components/ui/rhf-fields"
+import { StepProps } from "@/utils/model"
 import { Box, Flex, Stack, Text } from "@chakra-ui/react"
 import { useForm } from "react-hook-form"
 
-export const BankDetails = () => {
+export const BankDetails = ({ goBack, goNext }: StepProps) => {
   const { control } = useForm()
   return (
     <Box bg='white'>
-      <PageTitle title='Employee Bank and Regulatory Deduction Details' subText="Information will remain confidential and used for administrative purposes." />
+      <PageTitle title='Employee Bank and Regulatory Deduction Details' subText="Information will remain confidential and used for administrative purposes." fontWeight='medium' />
       <Divider />
 
       <Flex justify='space-between'>
@@ -52,8 +53,9 @@ export const BankDetails = () => {
         <FileUploadInput w='500px' />
       </Flex>
       <Divider />
-      <Flex justify='end'>
-        <Button children='Save' />
+      <Flex justify='end' gap={3}>
+        <Button variant='outline' children='Back' onClick={goBack} />
+        <Button children='Next' onClick={goNext} />
       </Flex>
     </Box>
   )

@@ -5,7 +5,7 @@ import { AnimatedTabContent } from "@/components/common/animated-tab-content";
 import { Button } from "@/components/ui/button";
 import { FiPlus } from "react-icons/fi";
 
-type TabKey = "all" | "yours" | "shared";
+type TabKey = "employees" | "objectives";
 
 type TabItem = {
   label: string;
@@ -14,13 +14,12 @@ type TabItem = {
 };
 
 const TAB_ITEMS: TabItem[] = [
-  { label: "View All", value: "all", content: "all files" },
-  { label: "Your Files", value: "yours", content: "your files" },
-  { label: "Shared Files", value: "shared", content: "shared files" },
+  { label: "Department Employees", value: "employees", content: "all employees" },
+  { label: "Department Objectives", value: "objectives", content: "department objectives" },
 ];
 
 const DepartmentPerformanceTable = () => {
-  const [activeTab, setActiveTab] = useState<TabKey>('all');
+  const [activeTab, setActiveTab] = useState<TabKey>('employees');
 
   return (
     <Box>

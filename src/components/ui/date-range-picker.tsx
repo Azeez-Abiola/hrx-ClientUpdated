@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { format, parseISO } from 'date-fns';
+import { format } from 'date-fns';
 import { FiCalendar } from 'react-icons/fi';
 import { Button } from './button';
+import { parseISO } from 'date-fns/parseISO';
 
 interface DateRange {
   startDate: string;

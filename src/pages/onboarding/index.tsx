@@ -1,16 +1,19 @@
 import React from "react";
 import { Box, Heading, VStack, Tabs, Text } from "@chakra-ui/react";
 import { Divider } from "@/components/ui/divider";
+import { AnimatedTabContent } from "@/components/common/animated-tab-content";
 import { BioData } from "./biodata";
 import { DataConsentForm } from "./data-consent-form";
 import { BankDetails } from "./bank-details";
 import { EmergencyContactForm } from "./emergency-contact";
-import { AnimatedTabContent } from "@/components/common/animated-tab-content";
+import { MedicalConsent } from "./medical-consent";
+import { LifeInsurance } from "./life-insurance";
+import { Documents } from "./documents";
 
 type FormTab = {
   label: string;
   value: string;
-  component: React.ReactNode;
+  component: React.ReactElement<any>;
 };
 
 const formTabs: FormTab[] = [
@@ -18,13 +21,24 @@ const formTabs: FormTab[] = [
   { label: 'Data Consent', value: 'consent-form', component: <DataConsentForm /> },
   { label: 'Bank Details', value: 'bank-details', component: <BankDetails /> },
   { label: 'Emergency Contact', value: 'emergency-contact', component: <EmergencyContactForm /> },
-  { label: 'Medical Exam Consent', value: 'medical-exam', component: '' },
-  { label: 'Attestation', value: 'coc-attestation', component: '' },
-  { label: 'Insurance Form', value: 'insurance-form', component: '' },
-  { label: 'Documents', value: 'documents', component: '' }
+  { label: 'Medical Exam Consent', value: 'medical-exam', component: <MedicalConsent /> },
+  { label: 'Life Insurance', value: 'insurance-form', component: <LifeInsurance /> },
+  { label: 'Documents', value: 'documents', component: <Documents /> }
 ];
 
 const Onboarding = () => {
+  const [activeTab, setActiveTab] = React.useState("bio-data");
+
+  const getNext = (currentValue: string) => {
+    const index = formTabs.findIndex(t => t.value === currentValue);
+    return formTabs[index + 1]?.value ?? null;
+  };
+
+  const getPrev = (currentValue: string) => {
+    const index = formTabs.findIndex(t => t.value === currentValue);
+    return formTabs[index - 1]?.value ?? null;
+  };
+
   return (
     <Box className="bg-white mx-auto relative" maxW='1200px'>
       <Box className="pt-6 w-full bg-white" zIndex={100}>
@@ -41,7 +55,8 @@ const Onboarding = () => {
 
       <Box py={6}>
         <Tabs.Root
-          defaultValue="bio-data"
+          value={activeTab}
+          onValueChange={(details) => setActiveTab(details.value)}
           orientation="vertical"
           variant='plain'
           gap={10}
@@ -69,7 +84,23 @@ const Onboarding = () => {
           <Box flex={1} maxW='961px' ml='15rem' overflowY={'auto'}>
             {formTabs.map((tab, i) => (
               <AnimatedTabContent value={tab.value} key={i}>
-                {tab.component}
+                {React.cloneElement(
+                  tab.component as React.ReactElement<{
+                    goNext?: () => void;
+                    goBack?: () => void;
+                  }>,
+                  {
+                    goNext: () => {
+                      const next = getNext(tab.value);
+                      if (next) setActiveTab(next);
+                    },
+                    goBack: () => {
+                      const prev = getPrev(tab.value);
+                      if (prev) setActiveTab(prev);
+                    }
+                  }
+                )}
+                {/* {tab.component} */}
               </AnimatedTabContent>
             ))}
           </Box>

@@ -1,4 +1,4 @@
-export interface UserLogin {
+export interface UserLoginResponse {
   _id: string;
   firstName: string;
   lastName: string;
@@ -160,3 +160,8 @@ export interface FileTypes {
   lastUpdated: string;
   createdBy: Applicant | Employee;
 }
+
+export type StepProps = {
+  goNext?: () => void;
+  goBack?: () => void;
+};

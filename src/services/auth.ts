@@ -1,20 +1,24 @@
 import _ from "lodash";
 import http from "./http";
-import { UserLogin } from "@/utils/model";
+import { UserLoginResponse } from "@/utils/model";
 import { getRefreshToken } from "./cookies";
 import Swal from "sweetalert2";
 import useAuthStore from '@/store/auth';
 
+interface GuestLoginPayload {
+    email: string;
+    otp?: string;
+}
 interface LoginPayload {
     email: string;
-    password: string;
-    rememberMe: boolean;
+    password?: string;
+    rememberMe?: boolean;
 }
 
 interface LoginResponse {
     accessToken: string;
     refreshToken: string;
-    user: UserLogin
+    user: UserLoginResponse;
 }
 
 interface RefreshTokenResponse {
@@ -37,8 +41,8 @@ export const clearStoredCredentials = () => {
     localStorage.removeItem(REMEMBER_ME_KEY);
 };
 
-export const loginAsGuest = (email: string, otp: string) => {
-    return http.post<LoginResponse>('/auth/login/guest', { email, otp });
+export const loginAsGuest = (payload: GuestLoginPayload) => {
+    return http.post<LoginResponse>('/auth/login/guest', payload);
 };
 
 export const loginUser = (payload: LoginPayload) => {
