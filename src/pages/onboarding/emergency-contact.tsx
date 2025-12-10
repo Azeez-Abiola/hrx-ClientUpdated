@@ -4,12 +4,14 @@ import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
 import { RHFInput, RHFTextarea } from "@/components/ui/rhf-fields"
 import { Flex, HStack, Stack, Text } from "@chakra-ui/react"
+import { FileUploadInput } from "@/components/ui/file-upload"
+import { StepProps } from "@/utils/model"
 
-export const EmergencyContactForm = () => {
+export const EmergencyContactForm = ({ goBack, goNext }: StepProps) => {
   const { control } = useForm();
   return (
     <>
-      <PageTitle title='Emergency Contact Information' subText='Provide details of who to contact in case of an emergency.' />
+      <PageTitle title='Emergency Contact Information' subText='Provide details of who to contact in case of an emergency.' fontWeight='medium' />
       <Divider />
       <form>
         <HStack justify='space-between'>
@@ -76,18 +78,13 @@ export const EmergencyContactForm = () => {
         </HStack>
         <Divider />
         <HStack justify='space-between'>
-          <Text className='text-dark font-medium text-sm'>Consent and Authorization</Text>
-          <div className="w-[500px]">
-
-            <label className="text-dark">
-              <input type='checkbox' className="mr-1" />
-              I authorize the company to use the above emergency contact information in case of an emergency or when necessary for my well-being. I understand that this information will be kept confidential and used solely for emergency purposes.
-            </label>
-          </div>
+          <Text className='text-dark font-medium text-sm'>I authorize the company to use the above emergency contact information in case of an emergency or when necessary for my well-being. I understand that this information will be kept confidential and used solely for emergency purposes.</Text>
+          <FileUploadInput label="Attach your signature for consent and authorization" orientation="vertical" w='500px' />
         </HStack>
         <Divider />
-        <Flex justify='end'>
-          <Button children='Save' />
+        <Flex justify='end' gap={3}>
+          <Button variant='outline' children='Back' onClick={goBack} />
+          <Button children='Next' onClick={goNext} />
         </Flex>
       </form>
     </>

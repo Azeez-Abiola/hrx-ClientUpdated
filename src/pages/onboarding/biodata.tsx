@@ -9,6 +9,7 @@ import { EmployeeDataItem } from "@/components/collection/employee-data-item";
 import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields";
 import { FormProvider, useForm } from "react-hook-form";
 import { ConflictOfInterestDisclosure } from "@/components/collection/disclosures";
+import { StepProps } from "@/utils/model";
 
 type FormValues = {
   maritalStatus: string;
@@ -35,7 +36,7 @@ type FormValues = {
   referee2Email?: string;
 };
 
-export const BioData = () => {
+export const BioData = ({ goNext }: StepProps) => {
   const methods = useForm<FormValues>({
     defaultValues: {
       maritalStatus: "",
@@ -47,13 +48,7 @@ export const BioData = () => {
 
   return (
     <Box>
-      <HStack justify='space-between'>
-        <PageTitle title='Bio Data Form' subText='Carefully fill this form with accurate information.' />
-        <HStack>
-          <Button variant='outline' children='Back' />
-          <Button children='Next' />
-        </HStack>
-      </HStack>
+      <PageTitle title='Bio Data Form' subText='Carefully fill this form with accurate information.' fontWeight='medium' />
       <Divider />
       <AccordionRoot collapsible defaultValue={['personal-info']}>
         <AccordionItem value='personal-info' mb={4}>
@@ -198,11 +193,9 @@ export const BioData = () => {
                 />
                 <EmployeeDataItem label='Relationship with the concerned party/entity' value='' />
                 <Divider />
-                <Text className='text-dark font-medium text-sm'>I confirm that I am not conflicted in any of the above situations</Text>
-                <Stack gap={3} mt={2}>
-                  <RHFInput label="Name" orientation="vertical" name='name' control={control!} width='500px' />
-                  <FileUploadInput label='Signature Upload' orientation="vertical" w='500px' />
-                </Stack>
+
+                <FileUploadInput label='I confirm that I am not conflicted in any of the above situations' w='500px' />
+
               </Box>
             </AccordionItemContent>
           </SectionBox>
@@ -318,7 +311,7 @@ export const BioData = () => {
 
       </AccordionRoot>
       <Flex justify='flex-end' gap={3} mt={4}>
-        <Button children='Next' />
+        <Button children='Next' onClick={goNext} />
       </Flex>
     </Box>
   )

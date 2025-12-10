@@ -154,7 +154,14 @@ const routes: RouteObject[] = [
   },
   { path: '*', element: <NotFound /> },
   { path: '/unauthorized', element: <Unauthorized /> },
-  { path: '/onboarding', element: <Onboarding /> }
+  {
+    path: '/onboarding',
+    children: [
+      { index: true, element: <Onboarding /> },
+      { path: 'login', element: <Login /> },
+      { path: 'start', element: <Onboarding /> },
+    ],
+  },
 ];
 
 export default routes;

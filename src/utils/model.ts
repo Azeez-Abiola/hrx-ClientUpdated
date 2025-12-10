@@ -1,9 +1,9 @@
-export interface UserLogin {
+export interface UserLoginResponse {
   _id: string;
   firstName: string;
   lastName: string;
   email: string;
-  role: string
+  role: string;
 }
 
 export interface UsersMetricsResponse {
@@ -130,3 +130,8 @@ export interface Card {
   number: string;
   images: string;
 }
+
+export type StepProps = {
+  goNext?: () => void;
+  goBack?: () => void;
+};

@@ -44,4 +44,9 @@ export function formatDateTime(
   const dayPeriod = (parts.find(p => p.type === "dayPeriod")?.value ?? "").toLowerCase();
 
   return `${dm} at ${hour}:${minute}${dayPeriod}`;
-}
+};
+
+export const openPdfInNewTab = (pdfFile: any) => {
+  const pdfUrl = `/docs/${pdfFile}`;
+  window.open(pdfUrl, "_blank", "noopener,noreferrer");
+};

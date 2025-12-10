@@ -1,12 +1,12 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { UserLogin } from "../utils/model";
+import { UserLoginResponse } from "../utils/model";
 import { clearAuthTokens, storeRefreshToken, storeUserToken } from "../services/cookies";
 import { showInfoToast } from "@/components/ui/toast";
 
 export interface AuthStore {
-    user: UserLogin | null;
-    loginUser: (userData: UserLogin, accessToken: string, refreshToken: string, persistToken: boolean) => void;
+    user: UserLoginResponse | null;
+    loginUser: (userData: UserLoginResponse, accessToken: string, refreshToken: string, persistToken: boolean) => void;
     logoutUser: () => void;
 }
 
@@ -37,11 +37,15 @@ export const isAdmin = () => {
     return user?.role === "admin";
 };
 
+export const isUser = () => {
+    // typeof window !== 'undefined' && window.location.pathname.includes('/user');
+    const user = useAuthStore.getState().user;
+    return user?.role === "user";
+};
+
 export const isGuest = () => {
     const user = useAuthStore.getState().user;
     return user?.role === "guest";
 };
-
-export const isUser = location.pathname.includes('/user');
 
 export default useAuthStore;

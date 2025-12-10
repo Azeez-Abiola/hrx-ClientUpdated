@@ -31,22 +31,22 @@ const AllApplicantsTable = ({ selectedStatus }: { selectedStatus: string }) => {
             <Button variant='ghost' children='Filter' icon={<LuListFilter />} />
           </HStack>
         </Flex>
-        <DataTable data={data} showStages={false} columns={columns} />
+        <DataTable data={data} showStages={false} columns={columns as any} />
       </>
     );
   else if (selectedStatus === statuses[1].status)
     return (
       <DataTable
         showStages={false}
-        data={data.filter((item) => item.status === statuses[1].status)}
-        columns={columns}
+        data={data.filter((item) => 'status' in item && item.status === statuses[1].status)}
+        columns={columns as any}
       />
     );
   else if (selectedStatus === statuses[2].status)
     return (
       <DataTable
-        data={data.filter((item) => item.status === statuses[2].status)}
-        columns={columns}
+        data={data.filter((item) => 'status' in item && item.status === statuses[2].status)}
+        columns={columns as any}
       />
     );
 };

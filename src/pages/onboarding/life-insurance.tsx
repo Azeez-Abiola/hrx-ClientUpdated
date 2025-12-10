@@ -1,0 +1,109 @@
+import { useForm } from "react-hook-form";
+import { PageTitle } from "@/components/common/page-title"
+import { Divider } from "@/components/ui/divider"
+import { RHFInput } from "@/components/ui/rhf-fields";
+import { Flex, HStack, Stack, Text } from "@chakra-ui/react";
+import { Button } from "@/components/ui/button";
+import { FileUploadInput } from "@/components/ui/file-upload";
+import { StepProps } from "@/utils/model";
+
+type Nominee = {
+  fullName: string;
+  relationship: string;
+  percentage: number;
+};
+
+type LifeInsuranceFormValues = {
+  nominees: Nominee[];
+};
+
+type NomineeSectionProps = {
+  index: number;
+  control: any;
+};
+
+const NomineeSection: React.FC<NomineeSectionProps> = ({ index, control }) => {
+  const label = `Nominee ${index + 1}`;
+  const baseName = `nominees.${index}`;
+
+  return (
+    <>
+      <HStack justify="space-between">
+        <Text className="text-dark font-medium text-sm">
+          {label}
+        </Text>
+        <Stack gap={3}>
+          <RHFInput
+            label="Full Name"
+            orientation="vertical"
+            name={`${baseName}.fullName`}
+            control={control}
+            width="500px"
+          />
+          <RHFInput
+            label="Relationship"
+            orientation="vertical"
+            name={`${baseName}.relationship`}
+            control={control}
+            width="500px"
+          />
+          <RHFInput
+            label="Percentage of Benefit"
+            orientation="vertical"
+            name={`${baseName}.percentage`}
+            control={control}
+            type="number"
+          />
+        </Stack>
+      </HStack>
+      <Divider />
+    </>
+  );
+};
+
+export const LifeInsurance = ({ goBack, goNext }: StepProps) => {
+  const { control, handleSubmit } = useForm<LifeInsuranceFormValues>({
+    defaultValues: {
+      nominees: Array(5).fill({
+        fullName: "",
+        relationship: "",
+        percentage: 0,
+      }),
+    },
+  });
+
+  const onSubmit = (data: LifeInsuranceFormValues) => {
+    console.log(data);
+  };
+
+  return (
+    <>
+      <PageTitle title='Life Insurance Nomination Form' subText='Carefully read and fill in the correct details.' fontWeight='medium' />
+      <Divider />
+      <Text className="text-dark py-2">
+        I hereby request the Trustee of the scheme to pay any benefits in the name which shall become
+        due under the Rules of the Scheme to:
+      </Text>
+      <Divider />
+
+      <form onSubmit={handleSubmit(onSubmit)}>
+        {Array.from({ length: 5 }).map((_, index) => (
+          <NomineeSection key={index} index={index} control={control} />
+        ))}
+      </form>
+      <Text className="text-dark py-2">
+        In the proportion(s) indicated against the name of each nominee if more than ONE person is named
+        And I request the Trustee to record this nomination as my wish.
+      </Text>
+      <HStack justify='space-between'>
+        <Text className='text-dark font-medium text-sm'>Attach your signature for consent and authorization</Text>
+        <FileUploadInput orientation="vertical" w='500px' />
+      </HStack>
+      <Divider />
+      <Flex justify='flex-end' gap={3} mt={4}>
+        <Button variant='outline' children='Back' onClick={goBack} />
+        <Button children='Next' onClick={goNext} />
+      </Flex>
+    </>
+  )
+}

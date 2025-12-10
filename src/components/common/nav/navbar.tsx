@@ -39,17 +39,17 @@ const Navbar = () => {
   ];
 
   return (
-    <Box bg={!isUser ? 'white' : '#0C111D'} position='relative'>
+    <Box bg={isUser() ? '#0C111D' : 'white'} position='relative'>
       <Flex justify='space-between' pt={8} pb={4} px={10}>
         <HStack>
-          <Image src={isUser ? logoLight : logoDark} alt='logo' onClick={handleLogoClick} cursor='pointer' />
+          <Image src={isUser() ? logoLight : logoDark} alt='logo' onClick={handleLogoClick} cursor='pointer' />
           <HStack gap={8}>
-            {(isUser ? userNavLinks : adminNavLinks).map(({ url, label, hasDropdown = false }) => (
+            {(isUser() ? userNavLinks : adminNavLinks).map(({ url, label, hasDropdown = false }) => (
               <Link
                 key={url}
                 to={url}
                 style={{
-                  color: isUser ? 'white' : isActive(url) ? 'white' : '#344054',
+                  color: isUser() ? 'white' : isActive(url) ? 'white' : '#344054',
                   padding: isActive(url) ? '0.4rem 0.6rem' : '0.3rem',
                   background: isActive(url)
                     ? 'linear-gradient(to right, #406771, #B35661, #B34417, #8A29E7, #CCA2F5)'
@@ -67,12 +67,12 @@ const Navbar = () => {
 
         <HStack color='gray.500' gap={6}>
           {iconButtons.map(({ icon: Icon, onClick }, index) => (
-            <IconButton className={isUser ? 'bg-[#182230] rounded-[6px]' : 'bg-transparent'}>
-              <Icon key={index} size={20} cursor='pointer' color={isUser ? 'white' : '#667085'} onClick={onClick} />
+            <IconButton className={isUser() ? 'bg-[#182230] rounded-[6px]' : 'bg-transparent'} key={index}>
+              <Icon size={20} cursor='pointer' color={isUser() ? 'white' : '#667085'} onClick={onClick} />
             </IconButton>
           ))}
 
-          <Button variant={isUser ? 'darkGhost' : 'ghost'} icon={<FaRegClock />} iconPosition='right' onClick={() => showSuccessToast('clocked in!')}>
+          <Button variant={isUser() ? 'darkGhost' : 'ghost'} icon={<FaRegClock />} iconPosition='right' onClick={() => showSuccessToast('clocked in!')}>
             Clock in
           </Button>
 

@@ -5,10 +5,32 @@ const inputField = (msg: string) => z.string().min(1, msg);
 const number = (msg: string) => z.coerce.number().refine((v) => v > 0, { message: msg });
 
 export const loginSchema = z.object({
-  email: inputField('Email is required'),
-  password: inputField('Password is required'),
-  rememberMe: z.boolean().default(false)
-});
+  email: z.string().min(1, "Email is required").email("Invalid email address"),
+  password: z.string().optional(),
+  otp: z.string().optional(),
+  rememberMe: z.boolean().default(false),
+})
+  .superRefine((data, ctx) => {
+    const isOnboarding = window.location.pathname.includes("/onboarding");
+
+    if (isOnboarding) {
+      if (!data.otp || data.otp.trim() === "") {
+        ctx.addIssue({
+          code: "custom",
+          path: ["otp"],
+          message: "Unique code (OTP) is required",
+        });
+      }
+    } else {
+      if (!data.password || data.password.trim() === "") {
+        ctx.addIssue({
+          code: "custom",
+          path: ["password"],
+          message: "Password is required",
+        });
+      }
+    }
+  });
 
 export const forgotPasswordSchema = z.object({
   email: inputField('Email is required'),
@@ -89,5 +111,5 @@ export type DrawerFormData = z.infer<typeof DrawerSchema>
 export type InterviewsFormData = z.infer<typeof NewInterviewsSchema>
 export type ApplicationFormData = z.infer<typeof NewApplicationSchema>
 
-export type LoginFormData = z.infer<typeof loginSchema>;
-export type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;
+export type LoginFormData = z.input<typeof loginSchema>;
+export type ForgotPasswordFormData = z.input<typeof forgotPasswordSchema>;

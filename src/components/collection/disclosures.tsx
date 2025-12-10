@@ -34,9 +34,27 @@ export const DataConsentDisclosure = () => {
 
       <Text className="text-dark py-2">
         I also confirm that I have read and understood the <b>UACN PLC</b> Data Privacy and Protection Policy and the <b>UACN PLC</b> Employee Privacy Notice.<br /><br />
-        In consideration of all the information stated herein that are within my knowledge, I hereby consent to the collection, processing, use and transfer of my personal data for the purposes stated herein.<br /><br />
-        My details are as follows:
+        In consideration of all the information stated herein that are within my knowledge, I hereby consent to the collection, processing, use and transfer of my personal data for the purposes stated herein.
       </Text>
     </>
+  )
+};
+
+export const MedicalExamDisclosure = () => {
+  return (
+    <Text className="text-dark py-2">
+      I understand that as an employee of <b>UACN PLC</b>, I am required for Health, Safety and Environment reasons to undertake a physical medical examination by a medical examiner appointed by <b>UACN PLC</b>, certifying me to be medically and physically fit to perform the duties detailed in my job description. I also understand that I may provide the medical examiner additional information relating to my ability to perform the job.
+      By signing this consent form, I confirm that I have read and understood the contents of this form and that I voluntarily give my consent to undergo the medical examination as part of the pre-employment medical screening process and/or periodic medical examination during the course of my employment with UACN PLC.
+      <br /> <br />
+      In view of the above and in line with Section 26(2)(a) of the National Health Act, I voluntarily consent to a physical medical examination to be conducted at the request of UACN PLC. I also consent and grant permission for the medical report to be forwarded to you by Ikeja Medical Centre, Ikeja, Lagos.
+    </Text>
+  )
+};
+
+export const CodeOfConductDisclosure = () => {
+  return (
+    <Text className="text-dark py-2">
+      I acknowledge that I have received, read and I understand the contents of the Employee Handbook and Code of Conduct.
+    </Text>
   )
 };
