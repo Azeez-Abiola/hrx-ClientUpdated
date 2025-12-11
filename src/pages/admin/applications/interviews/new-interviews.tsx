@@ -1,4 +1,4 @@
-import { PageTitle } from "@/components/common/page-title"
+import { PageTitle } from "@/components/ui/page-title"
 import { Button } from "@/components/ui/button"
 import { RHFInput, RHFSelect } from "@/components/ui/rhf-fields"
 import { InterviewsFormData } from "@/schemas"

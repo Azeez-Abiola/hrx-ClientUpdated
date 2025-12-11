@@ -28,7 +28,6 @@ import { CompletedInterviews } from "@/pages/admin/applications/interviews/compl
 import EmployeeDetails from "@/pages/admin/employees/details"
 import JobOpening from "@/pages/admin/applications/job-applications/job-opening"
 import EmployeePerformance from '@/pages/admin/performance/employee-performance'
-import DepartmentPerformanceDetails from "@/pages/admin/performance/dept-performance-details"
 import { NewCaseStudy } from "@/pages/admin/applications/case-study/new-case-study"
 import PerformanceManagement from "@/pages/admin/performance"
 import EmployeesDB from "@/pages/admin/employees/all-employees"
@@ -42,6 +41,7 @@ import DepartmentPerformance from "@/pages/user/performance/dept-performance"
 import Appraisal from "@/pages/user/performance/appraisal"
 import CreateOkr from "@/pages/user/performance/okr/create-okr"
 import Objective from "@/pages/user/performance/okr/objective"
+import DepartmentDetails from "@/pages/admin/performance/department"
 
 const routes: RouteObject[] = [
   {
@@ -101,8 +101,8 @@ const routes: RouteObject[] = [
             path: 'performance',
             children: [
               { index: true, element: <PerformanceManagement /> },
-              { path: 'details/department', element: <DepartmentPerformanceDetails /> },
-              { path: 'details/department/employee', element: <EmployeePerformance /> },
+              { path: 'department/:id', element: <DepartmentDetails /> },
+              { path: 'department/employee', element: <EmployeePerformance /> },
             ]
           },
           { path: 'leave', element: <Leave /> },

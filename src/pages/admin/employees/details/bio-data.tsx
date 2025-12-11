@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { EmployeeDataItem } from '@/components/collection/employee-data-item';
-import { PageTitle } from '@/components/common/page-title';
+import { PageTitle } from '@/components/ui/page-title';
 import { Button } from '@/components/ui/button';
 import { Flex, HStack, Stack } from '@chakra-ui/react';
 import { User } from '@/utils/model';

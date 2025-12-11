@@ -6,6 +6,7 @@ type ModalProps = {
   className?: string;
   triggerVariant?: ButtonVariant
   triggerContent?: string
+  triggerIcon?: React.ReactElement
   modalContent: React.ReactNode
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -17,6 +18,7 @@ export const Modal = ({
   className,
   triggerVariant = 'primary',
   triggerContent,
+  triggerIcon,
   modalContent,
   open,
   onOpenChange,
@@ -27,7 +29,7 @@ export const Modal = ({
   return (
     <Dialog.Root size={size} open={open} onOpenChange={(e) => onOpenChange?.(e.open)} placement={placement}>
       <Dialog.Trigger asChild>
-        <Button variant={triggerVariant}>
+        <Button variant={triggerVariant} icon={triggerIcon}>
           {triggerContent}
         </Button>
       </Dialog.Trigger>

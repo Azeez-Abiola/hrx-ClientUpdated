@@ -1,5 +1,5 @@
 import { SettingsCard } from '@/components/common/cards/settings-card';
-import { PageTitle } from '@/components/common/page-title';
+import { PageTitle } from '@/components/ui/page-title';
 import { Button, MoreButton } from '@/components/ui/button';
 import { Divider } from '@/components/ui/divider';
 import { SearchInput } from '@/components/ui/search-input';

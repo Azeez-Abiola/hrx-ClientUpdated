@@ -4,7 +4,7 @@ import { Divider } from '../ui/divider';
 
 const Footer = () => {
   return (
-    <Box px={12} pt={8} bg='#FCFCFD' maxW='1440px' margin='auto'>
+    <Box px={12} bg='#FCFCFD' maxW='1440px' margin='auto'>
       <Divider />
       <Flex justify='space-between' pb={8}>
         <span className='text-[#667085]'>&copy; {new Date().getFullYear()} 1879 Tech Hub. All rights reserved.</span>

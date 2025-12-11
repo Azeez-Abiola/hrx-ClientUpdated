@@ -1,7 +1,7 @@
 import { Box, createListCollection, Flex, HStack, Image, Input, Stack, Text } from "@chakra-ui/react"
 import { CloseButton } from "@/components/ui/close-button"
 import bgCircles from '/bgs/circles.png'
-import { PageTitle } from "@/components/common/page-title"
+import { PageTitle } from "@/components/ui/page-title"
 import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields"
 import { useForm } from "react-hook-form"
 import { Button } from "@/components/ui/button"

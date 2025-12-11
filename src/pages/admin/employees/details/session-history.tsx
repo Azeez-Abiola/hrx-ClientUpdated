@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Box, Flex, HStack, Skeleton, Text, VStack } from "@chakra-ui/react";
-import { PageTitle } from "@/components/common/page-title";
+import { PageTitle } from "@/components/ui/page-title";
 import { MoreButton } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";
 import { MdOutlineHourglassEmpty } from "react-icons/md";

@@ -1,5 +1,5 @@
 import { Flex, HStack } from "@chakra-ui/react";
-import { PageTitle } from "@/components/common/page-title"
+import { PageTitle } from "@/components/ui/page-title"
 import { DownloadCsvButton } from "@/components/ui/button";
 import { SearchInput } from "@/components/ui/search-input";
 

@@ -1,4 +1,4 @@
-import { PageTitle } from "@/components/common/page-title"
+import { PageTitle } from "@/components/ui/page-title"
 import { Avatar } from "@/components/ui/avatar";
 import { DownloadCsvButton } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";

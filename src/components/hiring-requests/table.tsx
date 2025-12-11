@@ -3,7 +3,7 @@ import { Box, Flex, HStack } from '@chakra-ui/react';
 import { DataTable } from '../ui/data-table';
 import { useColumns } from './columns';
 import { data } from '@/utils/data';
-import { PageTitle } from '../common/page-title';
+import { PageTitle } from '../ui/page-title';
 import { Button, DownloadCsvButton, MoreButton } from '../ui/button';
 import { FaPlus } from 'react-icons/fa6';
 import { SearchInput } from '../ui/search-input';

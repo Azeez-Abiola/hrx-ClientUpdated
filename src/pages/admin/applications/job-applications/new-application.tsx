@@ -1,4 +1,4 @@
-import { PageTitle } from '@/components/common/page-title';
+import { PageTitle } from '@/components/ui/page-title';
 import { Button } from '@/components/ui/button';
 import { createListCollection, Flex, HStack } from '@chakra-ui/react';
 import { useForm } from 'react-hook-form';

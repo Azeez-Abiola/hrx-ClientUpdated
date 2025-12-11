@@ -7,7 +7,7 @@ import { AnimatedTabContent } from '@/components/common/animated-tab-content';
 import BioData from './bio-data';
 import SecuritySettings from './settings';
 import SessionHistory from './session-history';
-import { PageTitle } from '@/components/common/page-title';
+import { PageTitle } from '@/components/ui/page-title';
 import { Divider } from '@/components/ui/divider';
 import { User } from '@/utils/model';
 import { Avatar } from '@/components/ui/avatar';

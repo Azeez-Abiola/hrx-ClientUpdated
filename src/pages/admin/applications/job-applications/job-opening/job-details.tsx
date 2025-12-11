@@ -1,4 +1,4 @@
-import { PageTitle } from "@/components/common/page-title"
+import { PageTitle } from "@/components/ui/page-title"
 import { RHFInput } from "@/components/ui/rhf-fields"
 import type { ApplicationFormData } from "@/schemas"
 import { useForm } from "react-hook-form"
