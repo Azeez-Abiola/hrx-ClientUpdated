@@ -25,9 +25,10 @@ export interface UsersListResponse {
 
 export interface User {
   _id: string;
+  profilePhotoUrl: string;
   firstName: string;
   lastName: string;
-  department: string;
+  department: Department;
   role: string;
   email: string;
   phone: string;
@@ -62,6 +63,23 @@ export interface UserSession {
   isActive: boolean;
   loginAt: string;
   createdAt: string;
+}
+
+export interface PerformanceMetrics {
+  okrCompletionRate: number
+}
+export interface Departments {
+  total: number;
+  limit: number;
+  offset: number;
+  pageCount: number;
+  results: Department[];
+}
+
+export interface Department {
+  _id: string;
+  name: string;
+  description: string;
 }
 
 export interface Staff {

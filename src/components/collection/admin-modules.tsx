@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { Box, Flex, Stack, Image, Text } from '@chakra-ui/react';
-import { PageTitle } from '../common/page-title';
+import { PageTitle } from '../ui/page-title';
 
 const AdminModules = () => {
   const navigate = useNavigate();

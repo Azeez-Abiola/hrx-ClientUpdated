@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { Flex, Box, HStack, Text, Stack, Image } from "@chakra-ui/react";
 import { Button, MoreButton } from "@/components/ui/button";
-import { PageTitle } from "@/components/common/page-title";
+import { PageTitle } from "@/components/ui/page-title";
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
 import { FiEdit } from "react-icons/fi";
 import { Divider } from "@/components/ui/divider";

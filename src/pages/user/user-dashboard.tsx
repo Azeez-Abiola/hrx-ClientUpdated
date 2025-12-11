@@ -4,7 +4,7 @@ import { Box, HStack, Flex, Stack, Text, IconButton, Badge, Tabs } from "@chakra
 import { Button, MoreButton } from "@/components/ui/button";
 import { MdArrowOutward } from "react-icons/md";
 import { IoChevronForwardSharp } from "react-icons/io5";
-import { PageTitle } from "@/components/common/page-title";
+import { PageTitle } from "@/components/ui/page-title";
 import { ProgressBar, ProgressRoot } from "@/components/ui/progress";
 import { Divider } from "@/components/ui/divider";
 import { Avatar } from "@/components/ui/avatar";

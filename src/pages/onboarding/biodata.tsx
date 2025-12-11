@@ -1,5 +1,5 @@
 import { Box, createListCollection, Flex, HStack, Stack, Text } from "@chakra-ui/react"
-import { PageTitle } from "@/components/common/page-title"
+import { PageTitle } from "@/components/ui/page-title"
 import { Button } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider"
 import { SectionBox } from "@/components/ui/section-box"

@@ -23,7 +23,7 @@ const Login: React.FC = () => {
   const { loginUser: persistUser } = useAuthStore();
   const navigate = useNavigate();
 
-  const { control, formState, handleSubmit, setValue } = useForm<LoginFormData>({
+  const { control, handleSubmit, setValue } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: '',
@@ -186,7 +186,7 @@ const Login: React.FC = () => {
                   type='submit'
                   fullWidth={true}
                   children={isOnboarding ? 'Start Onboarding' : 'Sign in'}
-                  disabled={mutation.isPending || formState.isValid}
+                  disabled={mutation.isPending}
                   loading={mutation.isPending}
                 />
               </Stack>

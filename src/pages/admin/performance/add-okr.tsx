@@ -1,4 +1,4 @@
-import { PageTitle } from "@/components/common/page-title"
+import { PageTitle } from "@/components/ui/page-title"
 import { CloseButton } from "@/components/ui/close-button"
 import { Box, Center, Flex } from "@chakra-ui/react"
 

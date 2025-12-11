@@ -9,6 +9,7 @@ import { Avatar } from '@/components/ui/avatar';
 
 export const useColumns = (): ColumnDef<User, unknown>[] => {
   const navigate = useNavigate();
+  const isPerformanceModule = window.location.pathname.includes('performance');
 
   return [
     {
@@ -33,7 +34,7 @@ export const useColumns = (): ColumnDef<User, unknown>[] => {
         const initials = `${u.firstName || ''} ${u.lastName || ''}`.toUpperCase();
         return (
           <HStack>
-            <Avatar src='/images/anthony.png' name={initials} />
+            <Avatar src={u.profilePhotoUrl} name={initials} rounded='full' />
             <Stack>
               <span className='font-semibold text-[#475467] capitalize'>{u.firstName} {u.lastName}</span>
               <span className='text-[#475467]'>{u.employeeId}</span>
@@ -50,13 +51,22 @@ export const useColumns = (): ColumnDef<User, unknown>[] => {
       accessorKey: 'phone',
       header: 'Phone number',
     },
-    {
-      accessorKey: 'department',
-      header: 'Department',
-    },
+    ...(isPerformanceModule
+      ? []
+      : [
+        {
+          accessorKey: 'department.name',
+          header: 'Department',
+        }
+      ]
+    ),
     {
       accessorKey: 'role',
       header: 'Role',
+      cell: ({ row }) => {
+        const user = row.original;
+        return <span className='text-[#475467] text-sm capitalize'>{user.role}</span>;
+      }
     },
     {
       accessorKey: 'createdAt',

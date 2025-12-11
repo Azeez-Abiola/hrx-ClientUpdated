@@ -1,4 +1,4 @@
-import { PageTitle } from '@/components/common/page-title';
+import { PageTitle } from '@/components/ui/page-title';
 import { Box, Flex, HStack, IconButton } from '@chakra-ui/react';
 import { Button, MoreButton } from '@/components/ui/button';
 import { BsPlus } from 'react-icons/bs';

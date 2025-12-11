@@ -1,6 +1,6 @@
 import { ListCard } from "@/components/common/cards/list-card";
 import MetricCard from "@/components/common/cards/metric-card"
-import { PageTitle } from "@/components/common/page-title";
+import { PageTitle } from "@/components/ui/page-title";
 import { Button, MoreButton } from "@/components/ui/button";
 import { SearchInput } from "@/components/ui/search-input";
 import { Box, Flex, HStack, IconButton } from "@chakra-ui/react";

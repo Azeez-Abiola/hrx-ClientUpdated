@@ -1,4 +1,4 @@
-import { PageTitle } from '@/components/common/page-title';
+import { PageTitle } from '@/components/ui/page-title';
 import { useColumns } from '@/components/hiring-requests/columns';
 import { Button } from '@/components/ui/button';
 import { DataTable } from '@/components/ui/data-table';

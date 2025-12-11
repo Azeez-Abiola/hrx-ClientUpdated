@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Tabs } from '@chakra-ui/react';
-import { PageTitle } from '@/components/common/page-title';
+import { PageTitle } from '@/components/ui/page-title';
 import { GradientTab } from '@/components/common/gradient-tab';
 import { AnimatedTabContent } from '@/components/common/animated-tab-content';
 import AllApplicantsTable from './all-applicants';

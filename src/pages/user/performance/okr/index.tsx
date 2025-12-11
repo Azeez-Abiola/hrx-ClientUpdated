@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { PageTitle } from "@/components/common/page-title"
+import { PageTitle } from "@/components/ui/page-title"
 import { Button } from "@/components/ui/button";
 import { Badge, Box, Flex, HStack, Stack, Text, VStack } from "@chakra-ui/react";
 import { Divider } from "@/components/ui/divider";

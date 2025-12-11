@@ -1,4 +1,4 @@
-import { PageTitle } from "@/components/common/page-title"
+import { PageTitle } from "@/components/ui/page-title"
 import { Divider } from "@/components/ui/divider"
 import { MedicalExamDisclosure } from "@/components/collection/disclosures"
 import { Flex, HStack, Text } from "@chakra-ui/react"

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Flex, Stack } from '@chakra-ui/react';
-import { PageTitle } from '@/components/common/page-title';
+import { PageTitle } from '@/components/ui/page-title';
 import HiringRequestsTable from '@/components/hiring-requests/table';
 import DateRangePicker from '@/components/ui/date-range-picker';
 import MetricCard from '@/components/common/cards/metric-card';

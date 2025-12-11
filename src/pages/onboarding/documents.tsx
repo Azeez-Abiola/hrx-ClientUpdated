@@ -1,5 +1,5 @@
 import { CodeOfConductDisclosure } from "@/components/collection/disclosures";
-import { PageTitle } from "@/components/common/page-title"
+import { PageTitle } from "@/components/ui/page-title"
 import { Button, MoreButton } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider"
 import { FileUploadInput } from "@/components/ui/file-upload";
@@ -28,9 +28,9 @@ export const Documents = ({ goBack, goNext }: StepProps) => {
       <SectionBox bg='#F9FAFB' className="flex wrap gap-4">
         {docs.map((doc, index) => (
           <SectionBox onClick={() => openPdfInNewTab(doc.pdfFile)} key={index} className="p-0 cursor-pointer h-[322px] w-full relative" bgImage={`url(${doc.bg})`} bgSize='cover' bgRepeat='no-repeat'>
-            <Box className="absolute bottom-0 w-full">
+            <Box className="absolute bottom-0 left-0 w-full">
               <Divider my={0} />
-              <Flex justify='space-between' className="bg-white p-3">
+              <Flex justify='space-between' className="bg-white p-3" roundedBottom='lg'>
                 <HStack>
                   <img src='/icons/pdf.png' />
                   <Text className="text-dark">{doc.title}</Text>

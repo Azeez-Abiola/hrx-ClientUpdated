@@ -1,147 +1,109 @@
-import { useState } from "react";
-import { Flex } from "@chakra-ui/react";
-import { PageTitle } from "@/components/common/page-title";
+import { useEffect, useMemo, useState } from "react";
+import { Flex, HStack } from "@chakra-ui/react";
+import { PageTitle } from "@/components/ui/page-title";
 import MetricCard from "@/components/common/cards/metric-card";
 import DateRangePicker from '@/components/ui/date-range-picker';
 import { SearchInput } from "@/components/ui/search-input";
 import { Divider } from "@/components/ui/divider";
 import { useNavigate } from "react-router-dom";
+import { FaPlus } from "react-icons/fa6";
+import useDepartmentStore from "@/store/department";
+import { SectionLoader } from "@/components/ui/loader";
+import { Error } from '@/components/ui/error';
+import { Modal } from "@/components/ui/modal";
+import { AddDepartment } from "./department/add-dept";
+import usePerformanceStore from "@/store/performance";
 
 const PerformanceManagement = () => {
-  const [dateRange, setDateRange] = useState({ startDate: '', endDate: '' });
   const navigate = useNavigate()
+  const [dateRange, setDateRange] = useState({ startDate: '', endDate: '' });
+
+  const { fetchDepartments, departments, loading, departmentError } = useDepartmentStore();
+  const { fetching, performanceMetrics, fetchPerformanceMetrics } = usePerformanceStore();
+
+  useEffect(() => {
+    fetchPerformanceMetrics()
+    fetchDepartments();
+  }, [fetchPerformanceMetrics, fetchDepartments]);
+
+  const cardData = [
+    {
+      title: 'OKR Completion Rate',
+      isTitleBold: true,
+      number: performanceMetrics?.okrCompletionRate ?? 0,
+      menu: true,
+      graph: true,
+      trend: true,
+      trendChange: '75%',
+      trendText: 'vs last month',
+    },
+    {
+      icon: '/icons/trend.svg',
+      subText: 'Next Appraisal Date',
+      button: true,
+      buttonText: 'Set Appraisal Date',
+      date: '28th June, 2026'
+    },
+  ];
+
+  const deptData = useMemo(
+    () =>
+      departments.map((dept) => ({
+        id: dept._id,
+        icon: "/icons/stacks.svg",
+        title: dept.name,
+        isTitleBold: true,
+        subText:
+          dept.description
+            ?.split(" ")
+            .slice(0, 3)
+            .join(" ") + "...",
+      })),
+    [departments]
+  );
 
   return (
     <>
       <Flex justify='space-between' py={6}>
-        <PageTitle title='Reports' />
+        <PageTitle title='Performance Management' />
         <DateRangePicker value={dateRange} onChange={setDateRange} />
       </Flex>
 
-      <MetricCard cardData={cardData} />
+      <MetricCard cardData={cardData} loading={fetching} defaultWidth='389px' />
 
       <Flex justify='space-between' mt={10} mb={6}>
         <PageTitle title='Departments' fontSize='20px' />
-        <SearchInput />
+        <HStack>
+          <SearchInput />
+          <Modal
+            triggerContent="Add Department"
+            triggerIcon={<FaPlus />}
+            modalContent={<AddDepartment onClose={() => { }} />}
+          />
+        </HStack>
       </Flex>
 
       <Divider />
-      <div className='mt-8 cursor-pointer' onClick={() => navigate('details/department')}>
-        <MetricCard cardData={deptData} defaultWidth='286px' />
-      </div>
+
+      {loading ? (
+        <SectionLoader section='Departments' />
+      ) : departmentError ? (
+        <Error />
+      ) : (
+        <Flex gap={3} wrap='wrap'>
+          {deptData.map((dept) => (
+            <div
+              key={dept.id}
+              className="cursor-pointer"
+              onClick={() => navigate(`department/${dept.id}`)}
+            >
+              <MetricCard cardData={[dept]} defaultWidth="286px" />
+            </div>
+          ))}
+        </Flex>
+      )}
     </>
   );
 };
-
-const cardData = [
-  {
-    title: 'OKR Completion Rate',
-    isTitleBold: true,
-    number: '45%',
-    menu: true,
-    graph: true,
-    trend: true,
-    trendChange: '75%',
-    trendText: 'vs last month',
-  },
-  {
-    icon: '/icons/trend.svg',
-    subText: 'Next Appraisal Date',
-    button: true,
-    buttonText: 'Set Appraisal Date',
-    date: '28th June, 2025'
-  },
-  {
-    title: 'Views 24 hours',
-    isTitleBold: true,
-    number: '2,000',
-    graph: true,
-    trend: true,
-    trendChange: '100%',
-    trendText: 'vs last month',
-    menu: true
-  },
-];
-
-const deptData = [
-  {
-    icon: '/icons/meta.svg',
-    title: 'Tech Hub',
-    isTitleBold: true,
-    subText: 'Innovation through access',
-  },
-  {
-    icon: '/icons/meta.svg',
-    title: 'Legal and Regulatory',
-    isTitleBold: true,
-    subText: 'Innovation through access'
-  },
-  {
-    icon: '/icons/stacks.svg',
-    title: 'Investor Relations',
-    isTitleBold: true,
-    subText: 'Effective LLM'
-  },
-  {
-    icon: '/icons/meta.svg',
-    title: 'Admin and Facilities',
-    isTitleBold: true,
-    subText: 'Innovation through access'
-  },
-  {
-    icon: '/icons/meta.svg',
-    title: 'Admin and Facilities',
-    isTitleBold: true,
-    subText: 'Innovation through access'
-  },
-  {
-    icon: '/icons/stacks.svg',
-    title: 'Human Resources',
-    isTitleBold: true,
-    subText: 'Effective LLM'
-  },
-  {
-    icon: '/icons/meta.svg',
-    title: 'Corporate Affairs',
-    isTitleBold: true,
-    subText: 'Innovation through access'
-  },
-  {
-    icon: '/icons/meta.svg',
-    title: 'Finance',
-    isTitleBold: true,
-    subText: 'Innovation through access'
-  },
-  {
-    icon: '/icons/stacks.svg',
-    title: 'Risk and Compliance',
-    isTitleBold: true,
-    subText: 'Innovation through access'
-  },
-  {
-    icon: '/icons/meta.svg',
-    title: 'Tech Hub',
-    isTitleBold: true,
-    subText: 'Innovation through access'
-  },
-  {
-    icon: '/icons/meta.svg',
-    title: 'Investment',
-    isTitleBold: true,
-    subText: 'Innovation through access'
-  },
-  {
-    icon: '/icons/stacks.svg',
-    title: 'Internal Audit',
-    isTitleBold: true,
-    subText: 'Effective LLM'
-  },
-  {
-    icon: '/icons/meta.svg',
-    title: 'Talent Strategy',
-    isTitleBold: true,
-    subText: 'Innovation through access'
-  },
-]
 
 export default PerformanceManagement;

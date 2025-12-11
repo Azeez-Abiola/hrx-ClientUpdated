@@ -10,6 +10,8 @@ interface UserStore {
   fetchUsersMetrics: () => Promise<void>;
   users: UsersListResponse | [];
   fetchAllUsers: (params?: { page?: number; limit?: number }) => Promise<void>;
+  departmentFilter?: string | null;
+  setDepartmentFilter: (departmentId?: string | null) => void;
   disabled: boolean;
   disableUser: (userId: string) => Promise<void>;
   userSessions: UserSessionsResponse | null;
@@ -19,7 +21,7 @@ interface UserStore {
   sessionsError: string | null;
 }
 
-const useUserStore = create<UserStore>((set) => ({
+const useUserStore = create<UserStore>((set, get) => ({
   loading: false,
   usersMetrics: null,
   users: [],
@@ -28,6 +30,10 @@ const useUserStore = create<UserStore>((set) => ({
   metricsError: null,
   usersError: null,
   sessionsError: null,
+  departmentFilter: null,
+  setDepartmentFilter: (departmentId) => {
+    set({ departmentFilter: departmentId ?? null });
+  },
 
   fetchUsersMetrics: async () => {
     try {
@@ -45,7 +51,13 @@ const useUserStore = create<UserStore>((set) => ({
   fetchAllUsers: async ({ page = 1, limit = 10 } = {}) => {
     try {
       set({ loading: true });
-      const response = await http.get<UsersListResponse>(endpoints.getAllUsers, { params: { page, limit } });
+      const departmentId = get().departmentFilter;
+
+      const params: Record<string, any> = { page, limit };
+      if (departmentId) {
+        params.department = departmentId;
+      }
+      const response = await http.get<UsersListResponse>(endpoints.getAllUsers, { params });
       set({ users: response.data });
     } catch (error: any) {
       const errorMsg = error?.response?.data?.message || "Failed to fetch users. Try again.";
