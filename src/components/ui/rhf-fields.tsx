@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Control, FieldPath, FieldValues, Controller, useController } from 'react-hook-form';
-import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box, useSelectContext, Flex, RadioGroup, Fieldset, HStack, Stack, Checkbox, CheckboxGroup, CheckboxCard } from '@chakra-ui/react';
+import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box, useSelectContext, Flex, RadioGroup, Fieldset, Stack, Checkbox, CheckboxGroup, CheckboxCard } from '@chakra-ui/react';
 import { Avatar } from './avatar';
 
 const isMobile = window.innerWidth < 500;
@@ -496,17 +496,14 @@ export function RHFRadio<T extends FieldValues>({ name,
   control,
   options,
   label,
-  arrayValue = true,
   disabled = false,
   renderItem,
-  triggerHeight = '3rem',
   fieldProps,
   errorTextFallback,
   description,
   width,
   orientation = 'horizontal',
   buttonDirection = 'row',
-  avatar,
   labelWidth }: RadioButtonProps<T>) {
 
   return (
@@ -574,51 +571,44 @@ export function RHFCheckbox<T extends FieldValues>({ name,
   buttonDirection = 'row',
   avatar,
   labelWidth }: CheckboxProps<T>) {
+  const { field, fieldState } = useController({ name, control });
 
   return (
+    <Fieldset.Root justifyContent={'start'} invalid={!!fieldState.error} >
+      <CheckboxGroup value={field.value}
+        onValueChange={field.onChange} name={name} >
+        <Stack w={'full'} direction={'row'}>
+          <Fieldset.Legend
+            w={labelWidth ?? 'fit'}
+            color='#344054'
+            display={'flex'}
+            alignItems={'flex-start'}
+            flexDirection={'column'}
+          >
+            <Text color={'#344054'}>{label}</Text>
+            {description && <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
+              {description}
+            </Text>}
+          </Fieldset.Legend>
 
-    <Controller
-      name={name}
-      control={control}
-      render={({ field, fieldState }) => {
-        const errorMsg = (fieldState.error?.message as string | undefined) ?? errorTextFallback;
+          <Fieldset.Content color={'#475467'}
+            bg={'#F9FAFB'}
+            border={'1px solid #D0D5DD'}
+            rounded={'8px'} width={width} p={2}>
 
-        return (
-          <Fieldset.Root orientation={orientation} justifyContent={'start'} invalid={!!fieldState.error} {...fieldProps}>
-            <CheckboxGroup >
-              <Fieldset.Legend
-                w={labelWidth ?? 'fit'}
-                color='#344054'
-                display={'flex'}
-                alignItems={'flex-start'}
-                flexDirection={'column'}
-              >
-                <Text color={'#344054'}>{label}</Text>
-                {description && <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
-                  {description}
-                </Text>}
-              </Fieldset.Legend>
-              {options.map((option) => (
-                <CheckboxCard.Root key={option.value} my={3} colorPalette={'purple'} value={option.value} disabled={option.disabled} p={2}
-                  size={'md'}
-                  color={'#475467'}
-                  bg={'#F9FAFB'}
-                  border={'1px solid #D0D5DD'}
-                  rounded={'8px'} width={width} name={field.name}  >
+            {options.map((option) => (
+              <>
+                <Checkbox.Root variant={'solid'} key={option.value} my={3} colorPalette={'purple'} value={option.value} disabled={option.disabled}>
+                  <Checkbox.Control border={'1px solid #D0D5DD'} > <Checkbox.HiddenInput /></Checkbox.Control>
+                  {renderItem ? renderItem(option) : <Checkbox.Label>{option.label}</Checkbox.Label>}
+                </Checkbox.Root>
+                {fieldState.error && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
+              </>
 
-                  <Checkbox.Item key={option.value} my={3} colorPalette={'purple'} value={option.value} disabled={option.disabled}>
-                    <Checkbox.HiddenInput onBlur={field.onBlur} />
-                    <Checkbox.ItemIndicator border={'1px solid #D0D5DD'} />
-                    {renderItem ? renderItem(option) : <Checkbox.Label>{option.label}</Checkbox.Label>}
-                  </Checkbox.Item>
-
-                  {errorMsg && <Field.ErrorText>{errorMsg}</Field.ErrorText>}
-
-                </CheckboxCard.Root>))}
-            </CheckboxGroup>
-          </Fieldset.Root>
-        )
-      }}
-    />
+            ))}
+          </Fieldset.Content>
+        </Stack>
+      </CheckboxGroup>
+    </Fieldset.Root>
   )
 }

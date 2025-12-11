@@ -1,7 +1,7 @@
 import { PageTitle } from "@/components/common/page-title";
 import { Button } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";
-import { RHFInput, RHFRadio, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields";
+import { RHFCheckbox, RHFInput, RHFRadio, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields";
 import { LeaveFormData } from "@/schemas";
 import { leaveTypes } from "@/utils/data";
 import { LeaveType } from "@/utils/model";
@@ -41,7 +41,8 @@ export function LeavePolicyForm() {
                 <Divider />
                 <RHFInput name="paygrade" control={control} readOnly value={'All'} width={'70%'} labelWidth={'280px'} label="Paygrade" description="Select the paygrade that this policy is applicable to" />
                 <Divider />
-
+                <RHFCheckbox name="serviceEligiblity" control={control} readOnly labelWidth={'280px'} width={'70%'} label="Service Eligibility" options={[{ label: 'Add Length of Service Eligibility? (Optional)', value: 'true' }]} />
+                <Divider />
 
             </form>
         </div>
