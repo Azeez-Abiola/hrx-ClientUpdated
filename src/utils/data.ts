@@ -3,7 +3,6 @@ import kareemAdetula from '@/assets/images/avatar-1.png';
 import olayemiOgunkoya from '@/assets/images/avatar-2.png';
 import confidenceLilian from '@/assets/images/avatar-3.png';
 import { createListCollection } from '@chakra-ui/react';
-import { createListCollection } from '@chakra-ui/react';
 import { id } from 'zod/v4/locales';
 
 export const users = [

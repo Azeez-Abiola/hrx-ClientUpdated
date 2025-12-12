@@ -1,3 +1,4 @@
+import { PageTitle } from "@/components/ui/page-title"
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb"
