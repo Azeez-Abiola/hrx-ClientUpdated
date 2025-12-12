@@ -1,6 +1,6 @@
-import { PageTitle } from "@/components/common/page-title";
 import { Button } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";
+import { PageTitle } from "@/components/ui/page-title";
 import { RHFCheckbox, RHFInput, RHFRadio, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields";
 import { LeaveFormData } from "@/schemas";
 import { leaveTypes } from "@/utils/data";

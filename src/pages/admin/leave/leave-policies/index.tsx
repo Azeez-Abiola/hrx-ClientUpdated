@@ -1,4 +1,3 @@
-import { PageTitle } from "@/components/common/page-title"
 import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/data-table"
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb"
@@ -7,6 +6,7 @@ import { Box, Flex, HStack } from "@chakra-ui/react"
 import { BsPlus } from "react-icons/bs"
 import { useColumns } from "./columns"
 import { leaveTypes } from "@/utils/data"
+import { PageTitle } from "@/components/ui/page-title"
 
 export const LeavePolicies = () => {
     const columns = useColumns()

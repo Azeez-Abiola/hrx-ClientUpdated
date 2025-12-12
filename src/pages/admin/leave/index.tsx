@@ -1,12 +1,12 @@
 import { UserAvatars } from "@/components/collection/user-avatars";
 import MetricCard from "@/components/common/cards/metric-card";
-import { PageTitle } from "@/components/common/page-title";
 import { Button, DownloadCsvButton } from "@/components/ui/button";
 import { SearchInput } from "@/components/ui/search-input";
 import { users } from "@/utils/data";
 import { Box, HStack, Icon } from "@chakra-ui/react";
 import { TbChevronDown, TbChevronUp } from "react-icons/tb";
 import { LeaveRequestTable } from "./leave-request-table";
+import { PageTitle } from "@/components/ui/page-title";
 
 const Leave = () => {
   return <>

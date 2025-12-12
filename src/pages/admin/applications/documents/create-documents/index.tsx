@@ -1,4 +1,3 @@
-import { PageTitle } from "@/components/common/page-title"
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb"
 import { Box, Grid, GridItem, Icon, Tabs, Text } from "@chakra-ui/react"
 import { BiChevronDownSquare, BiLinkAlt, BiPhone, BiUser } from "react-icons/bi"
@@ -12,6 +11,7 @@ import { FiImage } from "react-icons/fi"
 import { LuPencilLine, LuUpload } from "react-icons/lu"
 import { PiAddressBook, PiFilmStripBold } from "react-icons/pi";
 import { ConsentForm } from "./consent-form"
+import { PageTitle } from "@/components/ui/page-title"
 
 export const NewDocument = () => {
     return (
