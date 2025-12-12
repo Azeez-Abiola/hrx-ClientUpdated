@@ -46,10 +46,6 @@ import { NewAssessment } from "@/pages/admin/applications/assessments/new-assess
 import { LeavePolicies } from "@/pages/admin/leave/leave-policies"
 import { LeavePolicyForm } from "@/pages/admin/leave/leave-policies/leave-policy-form"
 import DepartmentDetails from "@/pages/admin/performance/department"
-import { NewDocument } from "@/pages/admin/applications/documents/create-documents/index"
-import { NewAssessment } from "@/pages/admin/applications/assessments/new-assessment"
-import { LeavePolicies } from "@/pages/admin/leave/leave-policies"
-import { LeavePolicyForm } from "@/pages/admin/leave/leave-policies/leave-policy-form"
 
 const routes: RouteObject[] = [
   {
