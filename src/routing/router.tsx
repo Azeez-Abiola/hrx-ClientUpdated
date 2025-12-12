@@ -33,6 +33,11 @@ import PerformanceManagement from "@/pages/admin/performance"
 import EmployeesDB from "@/pages/admin/employees/all-employees"
 import PendingOnboarding from "@/pages/admin/employees/pending-onboarding"
 import OngoingOnboarding from "@/pages/admin/employees/ongoing-onboarding"
+import { NewDocument } from "@/pages/admin/applications/documents/create-documents/index"
+import { NewAssessment } from "@/pages/admin/applications/assessments/new-assessment"
+import { LeavePolicies } from "@/pages/admin/leave/leave-policies"
+import { LeavePolicyForm } from "@/pages/admin/leave/leave-policies/leave-policy-form"
+import DepartmentDetails from "@/pages/admin/performance/department"
 
 // ***USER***
 import UserDashboard from "@/pages/user/user-dashboard"
@@ -41,11 +46,6 @@ import DepartmentPerformance from "@/pages/user/performance/dept-performance"
 import Appraisal from "@/pages/user/performance/appraisal"
 import CreateOkr from "@/pages/user/performance/okr/create-okr"
 import Objective from "@/pages/user/performance/okr/objective"
-import { NewDocument } from "@/pages/admin/applications/documents/create-documents/index"
-import { NewAssessment } from "@/pages/admin/applications/assessments/new-assessment"
-import { LeavePolicies } from "@/pages/admin/leave/leave-policies"
-import { LeavePolicyForm } from "@/pages/admin/leave/leave-policies/leave-policy-form"
-import DepartmentDetails from "@/pages/admin/performance/department"
 
 const routes: RouteObject[] = [
   {
