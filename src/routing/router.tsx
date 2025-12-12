@@ -12,7 +12,6 @@ import ForgotPassword from "@/pages/auth/forgot-password"
 
 // ***ADMIN***
 import AdminDashboard from "@/pages/admin/admin-dashboard"
-import Leave from "@/pages/admin/leave"
 import Reports from "@/pages/admin/reports"
 import Exits from "@/pages/admin/exits"
 import JobApplications from "@/pages/admin/applications/job-applications"
@@ -35,9 +34,10 @@ import PendingOnboarding from "@/pages/admin/employees/pending-onboarding"
 import OngoingOnboarding from "@/pages/admin/employees/ongoing-onboarding"
 import { NewDocument } from "@/pages/admin/applications/documents/create-documents/index"
 import { NewAssessment } from "@/pages/admin/applications/assessments/new-assessment"
+import DepartmentDetails from "@/pages/admin/performance/department"
+import Leave from "@/pages/admin/leave"
 import { LeavePolicies } from "@/pages/admin/leave/leave-policies"
 import { LeavePolicyForm } from "@/pages/admin/leave/leave-policies/leave-policy-form"
-import DepartmentDetails from "@/pages/admin/performance/department"
 
 // ***USER***
 import UserDashboard from "@/pages/user/user-dashboard"
