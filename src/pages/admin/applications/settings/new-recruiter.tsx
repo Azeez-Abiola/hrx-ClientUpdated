@@ -18,19 +18,19 @@ export const NewRecruiter = () => {
             </Flex >
             <Divider />
             <form>
-                <RHFInput name="firstName" control={control} width={'70%'} label="First Name" placeholder="Enter First Name" />
+                <RHFInput name="firstName" control={control} labelWidth={'176px'} width={'70%'} label="First Name" placeholder="Enter First Name" />
                 <Divider />
-                <RHFInput name="lastName" control={control} width={'70%'} label="Last Name" placeholder="Enter Last Name" />
+                <RHFInput name="lastName" control={control} labelWidth={'176px'} width={'70%'} label="Last Name" placeholder="Enter Last Name" />
                 <Divider />
-                <RHFInput name="email" control={control} width={'70%'} label="Email" placeholder="Enter Email" />
+                <RHFInput name="email" control={control} labelWidth={'176px'} width={'70%'} label="Email" placeholder="Enter Email" />
                 <Divider />
-                <RHFInput name="phoneNumber" control={control} width={'70%'} label="Phone Number" placeholder="Enter Phone Number" />
+                <RHFInput name="phoneNumber" control={control} labelWidth={'176px'} width={'70%'} label="Phone Number" placeholder="Enter Phone Number" />
                 <Divider />
-                <FileUploadInput label="Photo" />
+                <FileUploadInput labelWidth={'246px'} label="Photo" />
             </form>
             <HStack placeSelf={'flex-end'} w={'100%'} mt={'24px'}>
-                <Button variant='outline' onClick={() => window.history.back()} >Cancel</Button>
-                <Button variant='primary'>Submit</Button>
+                <Button size="lg" variant='outline' onClick={() => window.history.back()} >Cancel</Button>
+                <Button size="lg" variant='primary'>Submit</Button>
             </HStack>
 
         </>

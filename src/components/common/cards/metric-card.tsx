@@ -20,6 +20,7 @@ interface CardProps {
   menu?: boolean;
   link?: boolean;
   linkText?: string;
+  linkUrl?: string;
   trend?: boolean;
   trendChange?: string;
   trendText?: string
@@ -117,7 +118,7 @@ const MetricCard = ({ cardData, defaultWidth = 'full', loading = false }: Metric
                 )}
 
                 {card.link && (
-                  <Link to='/' className='flex items-center gap-1 text-[#475467]'>
+                  <Link to={card.linkUrl ?? '#'} className='flex items-center gap-1 text-[#475467]'>
                     {card.linkText} <LuArrowRight />
                   </Link>
                 )}

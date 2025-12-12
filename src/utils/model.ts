@@ -11,7 +11,7 @@ export interface UsersMetricsResponse {
   genderRatio: {
     ratio: string | number;
     model: string;
-  }
+  };
   employeeOfTheMonth: number;
 }
 
@@ -20,7 +20,7 @@ export interface UsersListResponse {
   limit: number;
   offset: number;
   pageCount: number;
-  results: User[]
+  results: User[];
 }
 
 export interface User {
@@ -66,8 +66,9 @@ export interface UserSession {
 }
 
 export interface PerformanceMetrics {
-  okrCompletionRate: number
+  okrCompletionRate: number;
 }
+
 export interface Departments {
   total: number;
   limit: number;
@@ -109,6 +110,7 @@ export type Applicant = {
   id: number;
   image: string;
   name: string;
+  value: string;
   email: string;
   role: string;
   recruiter: string;
@@ -142,11 +144,40 @@ export type Employee = {
   workStatus: string;
 };
 
+export type Leave = {
+  employee: Employee;
+  handover: Employee;
+  leaveType: string;
+  duration: string;
+  startDate: string;
+  returnDate: string;
+  hrApproval: string;
+};
+
+export type LeaveType = {
+  id: number;
+  name: string;
+  description: string;
+  accrual: string;
+  splitable: string;
+  visibleToEmployees: string;
+  hasAnyAllowance: string;
+};
+
 export interface Card {
   icon: string;
   title: string;
   number: string;
   images: string;
+}
+
+export interface FileTypes {
+  name: string;
+  type: string;
+  size: string;
+  dateCreated: string;
+  lastUpdated: string;
+  createdBy: Applicant | Employee;
 }
 
 export type StepProps = {

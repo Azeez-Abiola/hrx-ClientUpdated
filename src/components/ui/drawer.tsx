@@ -20,7 +20,7 @@ export const SideDrawer: React.FC<DrawerProps> = ({ component, isOpen, onClose }
     }, [isOpen]);
 
     return (
-        <Drawer.Root size={'md'} open={Open}>
+        <Drawer.Root size={'lg'} open={Open}>
             <Portal>
                 <Drawer.Backdrop bg={'#0C111D33'} />
                 <Drawer.Positioner>

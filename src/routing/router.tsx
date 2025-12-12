@@ -41,7 +41,15 @@ import DepartmentPerformance from "@/pages/user/performance/dept-performance"
 import Appraisal from "@/pages/user/performance/appraisal"
 import CreateOkr from "@/pages/user/performance/okr/create-okr"
 import Objective from "@/pages/user/performance/okr/objective"
+import { NewDocument } from "@/pages/admin/applications/documents/create-documents/index"
+import { NewAssessment } from "@/pages/admin/applications/assessments/new-assessment"
+import { LeavePolicies } from "@/pages/admin/leave/leave-policies"
+import { LeavePolicyForm } from "@/pages/admin/leave/leave-policies/leave-policy-form"
 import DepartmentDetails from "@/pages/admin/performance/department"
+import { NewDocument } from "@/pages/admin/applications/documents/create-documents/index"
+import { NewAssessment } from "@/pages/admin/applications/assessments/new-assessment"
+import { LeavePolicies } from "@/pages/admin/leave/leave-policies"
+import { LeavePolicyForm } from "@/pages/admin/leave/leave-policies/leave-policy-form"
 
 const routes: RouteObject[] = [
   {
@@ -75,7 +83,11 @@ const routes: RouteObject[] = [
                     { path: 'completed', element: <CompletedInterviews /> }
                   ]
               },
-              { path: 'documents', element: <Documents /> },
+              {
+                path: 'documents', children: [
+                  { index: true, element: <Documents /> },
+                  { path: 'new', element: <NewDocument /> }]
+              },
               {
                 path: 'case-study', children:
                   [
@@ -83,7 +95,11 @@ const routes: RouteObject[] = [
                     { path: 'new', element: <NewCaseStudy /> }
                   ]
               },
-              { path: 'assessments', element: <Assessments /> },
+              {
+                path: 'assessments', children: [
+                  { index: true, element: <Assessments /> },
+                  { path: 'new', element: <NewAssessment /> },]
+              },
               { path: 'settings', element: <Settings /> },
             ],
           },
@@ -105,7 +121,19 @@ const routes: RouteObject[] = [
               { path: 'department/employee', element: <EmployeePerformance /> },
             ]
           },
-          { path: 'leave', element: <Leave /> },
+          {
+            path: 'leave', children:
+              [
+                { index: true, element: <Leave /> },
+                {
+                  path: 'leave-policies',
+                  children: [
+                    { index: true, element: <LeavePolicies /> },
+                    { path: ':id', element: <LeavePolicyForm /> }
+                  ]
+                },
+              ]
+          },
           { path: 'exits', element: <Exits /> },
           { path: 'reports', element: <Reports /> },
         ],
