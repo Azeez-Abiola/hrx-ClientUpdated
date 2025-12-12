@@ -1,11 +1,13 @@
 import MetricCard from "@/components/common/cards/metric-card";
-import { PageTitle } from "@/components/common/page-title";
+import { PageTitle } from "@/components/ui/page-title";
 
 const Exits = () => {
-  return <>
-    <PageTitle title="Exit Management System" />
-    <MetricCard cardData={cardData} />
-  </>;
+  return (
+    <>
+      <PageTitle title="Exit Management System" />
+      <MetricCard cardData={cardData} />
+    </>
+  );
 };
 
 export default Exits;
