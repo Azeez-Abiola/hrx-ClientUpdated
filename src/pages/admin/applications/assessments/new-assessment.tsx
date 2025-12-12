@@ -8,10 +8,8 @@ import { applications, recruiters, roleData } from "@/utils/data"
 import { createListCollection, Flex, HStack } from "@chakra-ui/react"
 import { useForm } from "react-hook-form"
 import { BsPlus } from "react-icons/bs"
-import { useNavigate } from "react-router-dom"
 
-export const NewAssessment = () => {
-    const navigate = useNavigate()
+export default function NewAssessment() {
     const {
         control
     } = useForm<AssessmentFormData>()

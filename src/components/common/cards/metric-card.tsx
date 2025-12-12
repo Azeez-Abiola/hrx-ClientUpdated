@@ -6,7 +6,7 @@ import graph from '/icons/graph.svg';
 import { LuArrowRight } from 'react-icons/lu';
 import greenArrow from "/icons/arrow-green.svg";
 import { cn } from '@/utils/lib';
-interface CardProps {
+export interface CardProps {
   icon?: string;
   title?: string;
   isTitleBold?: boolean;

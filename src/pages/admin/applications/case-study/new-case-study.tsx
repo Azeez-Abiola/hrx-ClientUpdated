@@ -8,7 +8,7 @@ import { applicationStages, department, recruiters, roleData } from "@/utils/dat
 import { Flex, HStack } from "@chakra-ui/react"
 import { useForm } from "react-hook-form"
 
-export const NewCaseStudy = () => {
+export default function NewCaseStudy() {
     const { control } = useForm<CaseStudyFormData>()
     return (
         <>

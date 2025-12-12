@@ -9,7 +9,7 @@ import { FiCheckCircle } from "react-icons/fi"
 import { GoColumns, GoRows } from "react-icons/go"
 import { useNavigate } from "react-router"
 
-export const Interviews = () => {
+export default function Interviews() {
   const [verticalCard, setVerticalCard] = useState(false)
   const navigate = useNavigate()
   return (<>

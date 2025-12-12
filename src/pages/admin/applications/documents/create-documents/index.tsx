@@ -13,7 +13,7 @@ import { PiAddressBook, PiFilmStripBold } from "react-icons/pi";
 import { ConsentForm } from "./consent-form"
 import { PageTitle } from "@/components/ui/page-title"
 
-export const NewDocument = () => {
+export default function NewDocument() {
     return (
         <>
             <Box bg={'white'} borderBottom={'1px solid #EAECF0'} pl={20} mt={-6} w={'full'} py={7}>
