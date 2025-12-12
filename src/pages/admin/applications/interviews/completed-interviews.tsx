@@ -8,7 +8,7 @@ import { useState } from "react";
 import { GoColumns, GoRows } from "react-icons/go";
 
 
-export const CompletedInterviews = () => {
+export default function CompletedInterviews() {
     const [verticalCard, setVerticalCard] = useState(false);
     return (
         <>

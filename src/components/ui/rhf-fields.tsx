@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Control, FieldPath, FieldValues, Controller, useController } from 'react-hook-form';
-import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box, useSelectContext, Flex, RadioGroup, Fieldset, Stack, Checkbox, CheckboxGroup, CheckboxCard } from '@chakra-ui/react';
+import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box, useSelectContext, Flex, RadioGroup, Fieldset, Stack, Checkbox, CheckboxGroup } from '@chakra-ui/react';
 import { Avatar } from './avatar';
 
 const isMobile = window.innerWidth < 500;
@@ -559,17 +559,10 @@ export function RHFCheckbox<T extends FieldValues>({ name,
   control,
   options,
   label,
-  arrayValue = true,
-  disabled = false,
   renderItem,
-  triggerHeight = '3rem',
-  fieldProps,
-  errorTextFallback,
   description,
   width,
   orientation = 'horizontal',
-  buttonDirection = 'row',
-  avatar,
   labelWidth }: CheckboxProps<T>) {
   const { field, fieldState } = useController({ name, control });
 

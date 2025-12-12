@@ -1,20 +1,18 @@
 import { Button } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";
 import { PageTitle } from "@/components/ui/page-title";
-import { RHFCheckbox, RHFInput, RHFRadio, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields";
+import { RHFCheckbox, RHFInput, RHFRadio, RHFTextarea } from "@/components/ui/rhf-fields";
 import { LeaveFormData } from "@/schemas";
 import { leaveTypes } from "@/utils/data";
 import { LeaveType } from "@/utils/model";
-import { createListCollection, Flex, HStack, Text } from "@chakra-ui/react";
+import { createListCollection, Flex, HStack } from "@chakra-ui/react";
 import { useForm } from "react-hook-form";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
-export function LeavePolicyForm() {
+export default function LeavePolicyForm() {
     const {
         control
     } = useForm<LeaveFormData>();
-
-    const { id } = useParams();
     const { state } = useLocation();
     const user = (state?.user as LeaveType | undefined) || undefined;
     return (

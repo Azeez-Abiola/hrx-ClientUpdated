@@ -1,8 +1,8 @@
 import avatar from '@/assets/images/avatar-1.png'
 import { Button } from '@/components/ui/button'
 import { InlineProgress } from '@/components/ui/inline-progress'
-import { Box, Collapsible, Flex, HStack, IconButton, Image, Span, Text } from '@chakra-ui/react'
-import { BiChevronRight, BiChevronUp } from 'react-icons/bi'
+import { Collapsible, Flex, HStack, IconButton, Image, Span, Text } from '@chakra-ui/react'
+import { BiChevronUp } from 'react-icons/bi'
 import { BsClock } from 'react-icons/bs'
 export const ExitCollapsibleCards = () => {
     return (

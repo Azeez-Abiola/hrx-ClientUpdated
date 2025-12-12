@@ -8,7 +8,7 @@ import { roleData } from "@/utils/data"
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb"
 import { Divider } from "@/components/ui/divider"
 
-export const NewInterviews = () => {
+export default function NewInterviews() {
     const { control } = useForm<InterviewsFormData>({
 
     })

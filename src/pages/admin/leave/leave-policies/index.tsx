@@ -8,7 +8,7 @@ import { useColumns } from "./columns"
 import { leaveTypes } from "@/utils/data"
 import { PageTitle } from "@/components/ui/page-title"
 
-export const LeavePolicies = () => {
+export default function LeavePolicies() {
     const columns = useColumns()
     return (
         <div>

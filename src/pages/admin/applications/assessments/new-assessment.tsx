@@ -2,17 +2,14 @@ import { PageTitle } from "@/components/ui/page-title"
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb"
-import { PageTitle } from "@/components/ui/page-title"
 import { RHFInput, RHFNumberInput, RHFSelect } from "@/components/ui/rhf-fields"
 import { AssessmentFormData } from "@/schemas"
 import { applications, recruiters, roleData } from "@/utils/data"
 import { createListCollection, Flex, HStack } from "@chakra-ui/react"
 import { useForm } from "react-hook-form"
 import { BsPlus } from "react-icons/bs"
-import { useNavigate } from "react-router-dom"
 
-export const NewAssessment = () => {
-    const navigate = useNavigate()
+export default function NewAssessment() {
     const {
         control
     } = useForm<AssessmentFormData>()
