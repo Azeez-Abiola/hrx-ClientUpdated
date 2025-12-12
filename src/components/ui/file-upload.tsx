@@ -11,7 +11,7 @@ interface UploadProps {
     h?: string | number;
     labelWidth?: string | number;
 }
-export const FileUploadInput: React.FC<UploadProps> = ({ label, w = '100%', h = 'auto', mr, paddingX, labelWidth, orientation = 'horizontal', file }) => {
+export const FileUploadInput: React.FC<UploadProps> = ({ label, w = '100%', mr, labelWidth, orientation = 'horizontal' }) => {
     return (
         <div className={`w-${w}  flex flex-col justify-center items-center`}>
             <FileUpload.Root maxFiles={10} >
