@@ -10,6 +10,7 @@ import { SideDrawer } from '@/components/ui/drawer';
 import { DrawerItem } from './drawer-item';
 import { useState } from 'react';
 import { FaPlus } from 'react-icons/fa6';
+import { useNavigate } from 'react-router-dom';
 
 const Assessments = () => {
   const [openDrawer, setOpenDrawer] = useState<number | null>(null);
@@ -20,6 +21,8 @@ const Assessments = () => {
   const handleCloseDrawer = () => {
     setOpenDrawer(null)
   }
+
+  const navigate = useNavigate();
 
   const statuses = [
     { status: 'Withheld', color: 'red.500' },
@@ -33,7 +36,7 @@ const Assessments = () => {
         <PageTitle title='Assessments' subText='View all the assessments taken by every applicant below' />
         <HStack>
           <SearchInput />
-          <Button icon={<FaPlus />} variant='primary'>Start Assessment</Button>
+          <Button icon={<FaPlus />} onClick={() => navigate('/admin/applications/assessments/new')} variant='primary'>Start Assessment</Button>
         </HStack>
       </Flex>
       <DataTable columns={columns} data={null} showStages stages={[

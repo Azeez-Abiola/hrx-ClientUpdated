@@ -11,11 +11,11 @@ interface StaffDetails {
 
 export const SettingsCard: React.FC<StaffDetails> = ({ staffs }) => {
   return (
-    <Grid templateColumns={'repeat(3, 1fr)'} alignContent={'center'} justifyItems={'center'} mt={5} w={'100%'} gap={'10px'} >
+    <Grid templateColumns={'repeat(3, 1fr)'} alignContent={'center'} justifyItems={'center'} mt={5} w={'100%'} maxWidth={'1440px'} gap={'10px'} >
       {staffs.items.map((staff) => {
         return <Flex
           direction={'column'}
-          w={'369.33px'}
+          w={'100%'}
           p={'20px'}
           rounded={'12px'}
           borderColor={'#EAECF0'}

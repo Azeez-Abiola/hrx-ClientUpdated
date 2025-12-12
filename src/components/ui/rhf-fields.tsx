@@ -1,8 +1,7 @@
 import * as React from 'react';
 import { Control, FieldPath, FieldValues, Controller, useController } from 'react-hook-form';
-import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box, useSelectContext } from '@chakra-ui/react';
+import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box, useSelectContext, Flex, RadioGroup, Fieldset, Stack, Checkbox, CheckboxGroup, CheckboxCard } from '@chakra-ui/react';
 import { Avatar } from './avatar';
-// import { UseAvatar } from './custom-avatar';
 
 const isMobile = window.innerWidth < 500;
 type BaseProps<T extends FieldValues> = {
@@ -32,6 +31,7 @@ type RHFSelectProps<T extends FieldValues> = BaseProps<T> & {
   errorTextFallback?: string;
   avatar?: boolean;
   value?: any;
+  labelWidth?: string | number;
 };
 
 type InputProps<T extends FieldValues> = BaseProps<T> & {
@@ -44,6 +44,7 @@ type InputProps<T extends FieldValues> = BaseProps<T> & {
   readOnly?: boolean;
   value?: any;
   description?: string;
+  labelWidth?: string | number;
 };
 
 type TextareaProps<T extends FieldValues> = BaseProps<T> & {
@@ -55,6 +56,7 @@ type TextareaProps<T extends FieldValues> = BaseProps<T> & {
   description?: string;
   readOnly?: boolean;
   value?: string;
+  labelWidth?: string | number;
 };
 
 type NumberInputProps<T extends FieldValues> = BaseProps<T> & {
@@ -64,6 +66,37 @@ type NumberInputProps<T extends FieldValues> = BaseProps<T> & {
   height?: string | number;
   parseAsNumber?: boolean;
   description?: string;
+  labelWidth?: string | number;
+};
+
+type RadioButtonProps<T extends FieldValues> = BaseProps<T> & {
+  options: Option[];
+  description?: string;
+  labelWidth?: string | number;
+  renderItem?: (item: Option) => React.ReactNode;
+  isLoading?: boolean;
+  multiple?: boolean;
+  arrayValue?: boolean;
+  triggerHeight?: string;
+  errorTextFallback?: string;
+  avatar?: boolean;
+  value?: any;
+  buttonDirection?: 'row' | 'column';
+};
+
+type CheckboxProps<T extends FieldValues> = BaseProps<T> & {
+  options: Option[];
+  description?: string;
+  labelWidth?: string | number;
+  renderItem?: (item: Option) => React.ReactNode;
+  isLoading?: boolean;
+  multiple?: boolean;
+  arrayValue?: boolean;
+  triggerHeight?: string;
+  errorTextFallback?: string;
+  avatar?: boolean;
+  value?: any;
+  buttonDirection?: 'row' | 'column';
 };
 
 export function RHFSelect<T extends FieldValues>({
@@ -85,29 +118,62 @@ export function RHFSelect<T extends FieldValues>({
   width,
   orientation = 'horizontal',
   avatar,
+  labelWidth,
   bg = 'white',
   value
 }: RHFSelectProps<T>) {
   const SelectValue = () => {
-    const select = useSelectContext()
-    const items = select.selectedItems as Array<{ label: string; avatar: string }>
+    const select = useSelectContext();
+    const items = select.selectedItems as Array<{
+      label: string;
+      avatar: string;
+      name: string;
+      image: string;
+    }>;
+
+    const [selectedItems, setSelectedItems] = React.useState<
+      Array<{ label: string; avatar: string; name: string; image: string }>
+    >([]);
+
+    React.useEffect(() => {
+      if (items) {
+        setSelectedItems(items);
+      }
+    }, [items]);
 
     if (!items || items.length === 0) {
       return (
-        <Select.ValueText placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828'>
+        <Select.ValueText
+          fontSize="14px"
+          placeholder={placeholder}
+          p={2}
+          _placeholder={{ color: "#667085" }}
+          color="#101828"
+        >
           {placeholder}
         </Select.ValueText>
-      )
+      );
     }
 
-    const { label, avatar } = items[0]
     return (
-      <Select.ValueText display={'flex'} justifyContent={'center'} alignItems={'center'} placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828'>
-        <Avatar src={avatar} name={label} />
-        <Text ml={2}>{label}</Text>
-      </Select.ValueText>
-    )
-  }
+      <Flex gap={2} h={'fit'} wrap="wrap" p={2}>
+        {selectedItems.map((item, index) => (
+          <Flex
+            key={index}
+            align="center"
+            border={'1px solid #D0D5DD'}
+            borderRadius="md"
+            p="4px 8px"
+          >
+            <Avatar className='size-6' src={item.avatar || item.image} name={item.label || item.name} />
+            <Text ml={2} fontWeight={'medium'} fontSize="14px">
+              {item.label || item.name}
+            </Text>
+          </Flex>
+        ))}
+      </Flex>
+    );
+  };
 
   return (
     <Controller
@@ -130,7 +196,7 @@ export function RHFSelect<T extends FieldValues>({
               <Box>
                 <Field.Label
                   pb={0}
-                  w={'fit'}
+                  w={labelWidth ?? 'fit'}
                   color='#344054'
                   display={'flex'}
                   alignItems={'flex-start'}
@@ -166,11 +232,11 @@ export function RHFSelect<T extends FieldValues>({
               >
                 {multiple && <Select.HiddenSelect />}
                 <Select.Control>
-                  <Select.Trigger h={triggerHeight}>
+                  <Select.Trigger h={avatar ? 'fit' : triggerHeight}>
                     {isLoading ? (
                       <Text>Loading...</Text>
                     ) : (
-                      avatar ? <SelectValue /> : <Select.ValueText placeholder={placeholder} p={2} _placeholder={{ color: '#667085' }} color='#101828' />
+                      avatar ? <SelectValue /> : <Select.ValueText placeholder={placeholder} fontSize={'14px'} p={2} _placeholder={{ color: '#667085' }} color='#101828' />
                     )}
                   </Select.Trigger>
                   <Select.IndicatorGroup>
@@ -179,25 +245,26 @@ export function RHFSelect<T extends FieldValues>({
                 </Select.Control>
 
                 <Portal>
-                  <Select.Positioner>
-                    <Select.Content p={2} zIndex='9999' bg='white'>
+                  <Select.Positioner w={width} >
+                    <Select.Content p={2} w={'96%'} zIndex='9999' bg='white'>
                       {collection.items.map((item: Option) => (
                         <Select.Item
                           justifyContent={'start'}
                           item={item as any}
-                          key={item.value ?? item.label}
+                          key={item.value ?? item.label ?? item.title ?? item.name}
                           p={1}
                           mb={1}
-                          color='black'
+                          w={'full'}
+                          color='#101828'
                         >
                           {avatar &&
                             <Avatar
-                              name={item.label || item.title}
-                              src={item.avatar}
+                              name={item.label || item.title || item.name}
+                              src={item.avatar || item.image}
                               size='xs'
                             />
                           }
-                          {renderItem ? renderItem(item) : item.label || item.title}
+                          {renderItem ? renderItem(item) : item.label || item.title || item.name}
                           <Select.ItemIndicator />
                         </Select.Item>
                       ))}
@@ -229,6 +296,7 @@ export function RHFInput<T extends FieldValues>({
   readOnly,
   value,
   description,
+  labelWidth,
   orientation = 'horizontal'
 }: InputProps<T>) {
   const { field, fieldState } = useController({ name, control });
@@ -237,7 +305,7 @@ export function RHFInput<T extends FieldValues>({
       <Field.Root orientation={orientation} justifyContent={'start'} invalid={!!fieldState.error} {...fieldProps}>
         <Box>
           <Field.Label
-            w={'fit'}
+            w={labelWidth ?? 'fit'}
             color='#344054'
             display={'flex'}
             alignItems={'flex-start'}
@@ -274,6 +342,7 @@ export function RHFInput<T extends FieldValues>({
           border={'1px solid #D0D5DD'}
           rounded={'8px'}
           fontSize={"14px"}
+          className='shadow-[0px_1px_2px_0px_#1018280D]'
           _active={{
             border: '',
           }}
@@ -361,19 +430,37 @@ export function RHFNumberInput<T extends FieldValues>({
   width = '6rem',
   step = 1,
   readOnly,
-  placeholder
+  placeholder,
+  description,
+  labelWidth,
+  orientation = 'horizontal'
 }: NumberInputProps<T>) {
   const { field, fieldState } = useController({ name, control });
   const stringValue = field.value === undefined || field.value === null ? '' : String(field.value);
   return (
     <div>
-      <Field.Root invalid={!!fieldState.error} {...fieldProps}>
-        <Field.Label color='black'>{label}</Field.Label>
+      <Field.Root orientation={orientation} justifyContent={'start'} invalid={!!fieldState.error} {...fieldProps}>
+        <Box>
+          <Field.Label
+            w={labelWidth ?? 'fit'}
+            color='#344054'
+            display={'flex'}
+            alignItems={'flex-start'}
+            flexDirection={'column'}
+          >
+            <Text color={'#344054'}>{label}</Text>
+            {description && <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
+              {description}
+            </Text>}
+          </Field.Label>
+        </Box>
         <NumberInput.Root
           defaultValue='1'
           min={min}
           max={max}
           step={step}
+          readOnly={readOnly}
+          w={width}
           value={stringValue}
           onValueChange={(e: any) => {
             const v = typeof e === 'string' ? e : (e?.value ?? '');
@@ -385,17 +472,143 @@ export function RHFNumberInput<T extends FieldValues>({
             ref={field.ref}
             p={2}
             h={height}
-            w={width}
+            w={'full'}
             color={readOnly ? '#475467' : 'black'}
             bg={readOnly ? '#F9FAFB' : 'white'}
             border={'1px solid #D0D5DD'}
             rounded={'8px'}
             placeholder={placeholder}
             onChange={(e) => field.onChange(e.target.value)}
+            fontSize={"14px"}
+            className='shadow-[0px_1px_2px_0px_#1018280D]'
+            _active={{
+              border: '',
+            }}
           />
         </NumberInput.Root>
         {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
       </Field.Root>
     </div>
   );
+}
+
+export function RHFRadio<T extends FieldValues>({ name,
+  control,
+  options,
+  label,
+  disabled = false,
+  renderItem,
+  fieldProps,
+  errorTextFallback,
+  description,
+  width,
+  orientation = 'horizontal',
+  buttonDirection = 'row',
+  labelWidth }: RadioButtonProps<T>) {
+
+  return (
+
+    <Controller
+      name={name}
+      control={control}
+      render={({ field, fieldState }) => {
+        const errorMsg = (fieldState.error?.message as string | undefined) ?? errorTextFallback;
+
+        return (
+          <Field.Root orientation={orientation} justifyContent={'start'} invalid={!!fieldState.error} {...fieldProps}>
+            <Box>
+              <Field.Label
+                w={labelWidth ?? 'fit'}
+                color='#344054'
+                display={'flex'}
+                alignItems={'flex-start'}
+                flexDirection={'column'}
+              >
+                <Text color={'#344054'}>{label}</Text>
+                {description && <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
+                  {description}
+                </Text>}
+              </Field.Label>
+            </Box>
+            <RadioGroup.Root p={2}
+              size={'md'}
+              color={'#475467'}
+              bg={'#F9FAFB'}
+              border={'1px solid #D0D5DD'}
+              rounded={'8px'} width={width} disabled={disabled} name={field.name} value={field.value} onValueChange={(e) => field.onChange(e.value)} >
+              <Stack direction={buttonDirection}>
+                {options.map((option) => (
+                  <RadioGroup.Item key={option.value} my={3} colorPalette={'purple'} value={option.value} disabled={option.disabled}>
+                    <RadioGroup.ItemHiddenInput onBlur={field.onBlur} />
+                    <RadioGroup.ItemIndicator border={'1px solid #D0D5DD'} />
+                    {renderItem ? renderItem(option) : <RadioGroup.Label>{option.label}</RadioGroup.Label>}
+                  </RadioGroup.Item>
+                ))}
+              </Stack>
+              {errorMsg && <Field.ErrorText>{errorMsg}</Field.ErrorText>}
+            </RadioGroup.Root>
+          </Field.Root>
+        )
+      }}
+    />
+  )
+}
+
+
+export function RHFCheckbox<T extends FieldValues>({ name,
+  control,
+  options,
+  label,
+  arrayValue = true,
+  disabled = false,
+  renderItem,
+  triggerHeight = '3rem',
+  fieldProps,
+  errorTextFallback,
+  description,
+  width,
+  orientation = 'horizontal',
+  buttonDirection = 'row',
+  avatar,
+  labelWidth }: CheckboxProps<T>) {
+  const { field, fieldState } = useController({ name, control });
+
+  return (
+    <Fieldset.Root justifyContent={'start'} invalid={!!fieldState.error} >
+      <CheckboxGroup value={field.value}
+        onValueChange={field.onChange} name={name} >
+        <Stack w={'full'} direction={'row'}>
+          <Fieldset.Legend
+            w={labelWidth ?? 'fit'}
+            color='#344054'
+            display={'flex'}
+            alignItems={'flex-start'}
+            flexDirection={'column'}
+          >
+            <Text color={'#344054'}>{label}</Text>
+            {description && <Text fontWeight={'normal'} w={orientation === 'horizontal' ? !isMobile ? '15vw' : 'full' : 'full'} fontSize={'14px'} color={'#475467'}>
+              {description}
+            </Text>}
+          </Fieldset.Legend>
+
+          <Fieldset.Content color={'#475467'}
+            bg={'#F9FAFB'}
+            border={'1px solid #D0D5DD'}
+            rounded={'8px'} width={width} p={2}>
+
+            {options.map((option) => (
+              <>
+                <Checkbox.Root variant={'solid'} key={option.value} my={3} colorPalette={'purple'} value={option.value} disabled={option.disabled}>
+                  <Checkbox.Control border={'1px solid #D0D5DD'} > <Checkbox.HiddenInput /></Checkbox.Control>
+                  {renderItem ? renderItem(option) : <Checkbox.Label>{option.label}</Checkbox.Label>}
+                </Checkbox.Root>
+                {fieldState.error && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
+              </>
+
+            ))}
+          </Fieldset.Content>
+        </Stack>
+      </CheckboxGroup>
+    </Fieldset.Root>
+  )
 }
