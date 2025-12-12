@@ -68,6 +68,7 @@ export interface UserSession {
 export interface PerformanceMetrics {
   okrCompletionRate: number;
 }
+
 export interface Departments {
   total: number;
   limit: number;
