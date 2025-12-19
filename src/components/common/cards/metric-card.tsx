@@ -6,6 +6,7 @@ import graph from '/icons/graph.svg';
 import { LuArrowRight } from 'react-icons/lu';
 import greenArrow from "/icons/arrow-green.svg";
 import { cn } from '@/utils/lib';
+import { useNavigate } from 'react-router-dom';
 export interface CardProps {
   icon?: string;
   title?: string;
@@ -27,6 +28,7 @@ export interface CardProps {
   graph?: boolean
   date?: string;
   width?: string | number
+  onClick?: () => void
 }
 
 interface MetricCardProps {
@@ -58,6 +60,7 @@ const SubText = ({ text }: { text?: string }) => (
 )
 
 const MetricCard = ({ cardData, defaultWidth = 'full', loading = false }: MetricCardProps) => {
+  const navigate = useNavigate();
   return (
     <Flex w='full' gap={4} justify='start' wrap='wrap'>
       {loading ? (
@@ -84,6 +87,8 @@ const MetricCard = ({ cardData, defaultWidth = 'full', loading = false }: Metric
             borderColor='#EAECF0'
             p='24px'
             position='relative'
+            onClick={() => navigate(card.linkUrl ?? '#')}
+            cursor={card.linkUrl ? 'pointer' : 'default'}
           >
             <Stack gap={4}>
               <HStack justify='space-between' align='center'>

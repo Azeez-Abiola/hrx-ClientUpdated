@@ -1,4 +1,4 @@
-import type { Applicant, Employee, FileTypes } from './model';
+import type { Applicant, Employee, FileTypes, handover } from './model';
 import kareemAdetula from '@/assets/images/avatar-1.png';
 import olayemiOgunkoya from '@/assets/images/avatar-2.png';
 import confidenceLilian from '@/assets/images/avatar-3.png';
@@ -154,6 +154,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 32,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Product Design',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -180,6 +181,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 32,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Frontend Dev',
     department: 'Legal',
     workStatus: 'Active',
@@ -205,6 +207,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 21,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Backend Dev',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -230,6 +233,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 19,
     age: 32,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Project Manager',
     department: 'Finance',
     workStatus: 'Active',
@@ -255,6 +259,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 29,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Business Tech',
     department: 'Investment',
     workStatus: 'Active',
@@ -280,6 +285,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 21,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Social Director',
     department: 'Corporate',
     workStatus: 'Active',
@@ -305,6 +311,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 19,
     age: 32,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'HR Lead',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -330,6 +337,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 29,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'CEO',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -355,6 +363,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 19,
     age: 21,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Product Design',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -380,6 +389,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 32,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Product Design',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -405,6 +415,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 29,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Product Design',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -430,6 +441,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 19,
     age: 21,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Product Design',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -577,4 +589,87 @@ export const file: FileTypes[] = [
     lastUpdated: 'Jan 8, 2022',
     createdBy: data[4],
   },
+];
+
+export const handOverProcess: handover[] = [
+  {
+    checklist:
+      'HR to notify the department to stop assigning new responsibilities to exiting staff at least three weeks before the end date.',
+    timeline: 'Three weeks to exit ',
+    department: 'Line Manager',
+    assignee: data[0],
+    status: 'in-progress',
+  },
+  {
+    checklist:
+      'HR to notify exiting staff to prepare a list of pending works and actions and submit it to the line manager.',
+    timeline: 'Three weeks to exit ',
+    department: 'Existing Staff',
+    assignee: data[1],
+    status: 'in-progress',
+  },
+  {
+    checklist: 'Line Manager and HR to assign individuals to take over the listed jobs above.',
+    timeline: 'Three weeks to exit',
+    department: 'Line Manager',
+    assignee: data[2],
+    status: 'in-progress',
+  },
+  {
+    checklist:
+      'Exiting staff to always put the assigned employees in copy of all email communications.',
+    timeline: 'Three weeks to exit ',
+    department: 'Existing Staff',
+    assignee: data[3],
+    status: 'done',
+  },
+  {
+    checklist: 'HR to schedule weekly one on one between exiting staff and handover staff.',
+    timeline: 'Three weeks to exit ',
+    department: 'HR',
+    assignee: data[4],
+    status: 'done',
+  },
+  {
+    checklist: 'Exiting staff to prepare a handover note for assigned staff.',
+    timeline: 'Two weeks to exit ',
+    department: 'Existing Staff',
+    assignee: data[5],
+    status: 'done',
+  },
+  {
+    checklist:
+      'Line manager to have a meeting with the exiting staff and assigned staff to review the handover note and ensure all tasks have been properly handed over.',
+    timeline: 'Two weeks to exit ',
+    department: 'Line Manager',
+    assignee: data[6],
+    status: 'done',
+  },
+  {
+    checklist: 'Line manager to review and approve the handover note',
+    timeline: 'Two weeks to exit ',
+    department: 'Line Manager',
+    assignee: data[7],
+    status: 'done',
+  },
+  {
+    checklist:
+      'Line Manger to sign off the approved handover note and share with HR for documentation',
+    timeline: 'One week to exit ',
+    department: 'Line Manager',
+    assignee: data[8],
+    status: 'done',
+  },
+];
+
+export const policy = [
+  { id: 1, policy: 'Hand Over Process', value: 'handover', checklist: handOverProcess.length },
+  { id: 2, policy: 'Benefits & Payroll', value: 'payroll', checklist: 6 },
+  { id: 3, policy: 'IT & Security', value: 'it-security', checklist: 2 },
+  { id: 4, policy: 'Exit Doc', value: 'exit-doc', checklist: 1 },
+  { id: 5, policy: 'Assets Return', value: 'assets-return', checklist: 7 },
+  { id: 6, policy: 'Exit Interview', value: 'exit-interview', checklist: 3 },
+  { id: 7, policy: 'Records', value: 'records', checklist: 4 },
+  { id: 8, policy: 'Goodbye', value: 'goodbye', checklist: 2 },
+  { id: 9, policy: 'Communication', value: 'communication', checklist: 2 },
 ];

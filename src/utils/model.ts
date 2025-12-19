@@ -83,6 +83,14 @@ export interface Department {
   description: string;
 }
 
+export interface handover {
+  checklist: string;
+  timeline: string;
+  department: string;
+  assignee: Applicant | Employee;
+  status: 'in-progress' | 'done';
+}
+
 export interface Staff {
   avatar: string;
   label: string;
@@ -141,12 +149,13 @@ export type Employee = {
   department: string;
   position: string;
   joined: string;
+  exited: string;
   workStatus: string;
 };
 
 export type Leave = {
-  employee: Employee;
-  handover: Employee;
+  employee: Applicant | Employee;
+  handover: Applicant | Employee;
   leaveType: string;
   duration: string;
   startDate: string;

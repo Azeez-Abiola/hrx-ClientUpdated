@@ -12,6 +12,10 @@ import ForgotPassword from "@/pages/auth/forgot-password"
 
 // ***ADMIN***
 import AdminDashboard from "@/pages/admin/admin-dashboard"
+import Reports from "@/pages/admin/reports"
+import Exits from "@/pages/admin/exits"
+import ExitHistory from "@/pages/admin/exits/exit-history"
+import PolicyDocuments from "@/pages/admin/exits/policies-documents"
 import JobApplications from "@/pages/admin/applications/job-applications"
 import NewApplications from "@/pages/admin/applications/job-applications/new-application"
 import Dashboard from "@/pages/admin/applications/dashboard"
@@ -36,8 +40,6 @@ import OngoingOnboarding from "@/pages/admin/employees/ongoing-onboarding"
 import Leave from "@/pages/admin/leave"
 import LeavePolicies from "@/pages/admin/leave/leave-policies"
 import LeavePolicyForm from "@/pages/admin/leave/leave-policies/leave-policy-form"
-import Reports from "@/pages/admin/reports"
-import Exits from "@/pages/admin/exits"
 
 // ***USER***
 import UserDashboard from "@/pages/user/user-dashboard"
@@ -135,7 +137,14 @@ const routes: RouteObject[] = [
                 },
               ]
           },
-          { path: 'exits', element: <Exits /> },
+          {
+            path: 'exits',
+            children: [
+              { index: true, element: <Exits /> },
+              { path: 'exit-history', element: <ExitHistory /> },
+              { path: 'policies-and-documents', element: <PolicyDocuments /> }
+            ]
+          },
           { path: 'reports', element: <Reports /> },
         ],
       },
