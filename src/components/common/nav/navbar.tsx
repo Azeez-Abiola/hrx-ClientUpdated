@@ -9,7 +9,7 @@ import { IoChevronDown } from 'react-icons/io5';
 import { FaRegClock } from 'react-icons/fa6';
 import logoDark from '@/assets/images/logo-dark.png';
 import logoLight from '@/assets/images/logo-light.png';
-import useAuthStore from '@/store/auth';
+import useAuthStore, { isAdmin } from '@/store/auth';
 import { handleLogout } from '@/services/auth';
 import { isUserRoute } from '@/utils/lib';
 
