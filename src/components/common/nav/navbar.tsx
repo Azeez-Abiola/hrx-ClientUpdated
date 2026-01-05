@@ -9,8 +9,9 @@ import { IoChevronDown } from 'react-icons/io5';
 import { FaRegClock } from 'react-icons/fa6';
 import logoDark from '@/assets/images/logo-dark.png';
 import logoLight from '@/assets/images/logo-light.png';
-import useAuthStore, { isAdmin, isUser } from '@/store/auth';
+import useAuthStore, { isAdmin } from '@/store/auth';
 import { handleLogout } from '@/services/auth';
+import { isUserRoute } from '@/utils/lib';
 
 type NavLink = {
   label: string;
@@ -39,17 +40,17 @@ const Navbar = () => {
   ];
 
   return (
-    <Box bg={isUser() ? '#0C111D' : 'white'} position='relative'>
+    <Box bg={isUserRoute ? '#0C111D' : 'white'} position='relative'>
       <Flex justify='space-between' pt={8} pb={4} px={10}>
         <HStack>
-          <Image src={isUser() ? logoLight : logoDark} alt='logo' onClick={handleLogoClick} cursor='pointer' />
+          <Image src={isUserRoute ? logoLight : logoDark} alt='logo' onClick={handleLogoClick} cursor='pointer' />
           <HStack gap={8}>
-            {(isUser() ? userNavLinks : adminNavLinks).map(({ url, label, hasDropdown = false }) => (
+            {(isUserRoute ? userNavLinks : adminNavLinks).map(({ url, label, hasDropdown = false }) => (
               <Link
                 key={url}
                 to={url}
                 style={{
-                  color: isUser() ? 'white' : isActive(url) ? 'white' : '#344054',
+                  color: isUserRoute ? 'white' : isActive(url) ? 'white' : '#344054',
                   padding: isActive(url) ? '0.4rem 0.6rem' : '0.3rem',
                   background: isActive(url)
                     ? 'linear-gradient(to right, #406771, #B35661, #B34417, #8A29E7, #CCA2F5)'
@@ -67,12 +68,12 @@ const Navbar = () => {
 
         <HStack color='gray.500' gap={6}>
           {iconButtons.map(({ icon: Icon, onClick }, index) => (
-            <IconButton className={isUser() ? 'bg-[#182230] rounded-[6px]' : 'bg-transparent'} key={index}>
-              <Icon size={20} cursor='pointer' color={isUser() ? 'white' : '#667085'} onClick={onClick} />
+            <IconButton className={isUserRoute ? 'bg-[#182230] rounded-[6px]' : 'bg-transparent'} key={index}>
+              <Icon size={20} cursor='pointer' color={isUserRoute ? 'white' : '#667085'} onClick={onClick} />
             </IconButton>
           ))}
 
-          <Button variant={isUser() ? 'darkGhost' : 'ghost'} icon={<FaRegClock />} iconPosition='right' onClick={() => showSuccessToast('clocked in!')}>
+          <Button variant={isUserRoute ? 'darkGhost' : 'ghost'} icon={<FaRegClock />} iconPosition='right' onClick={() => showSuccessToast('clocked in!')}>
             Clock in
           </Button>
 

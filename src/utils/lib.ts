@@ -50,3 +50,5 @@ export const openPdfInNewTab = (pdfFile: any) => {
   const pdfUrl = `/docs/${pdfFile}`;
   window.open(pdfUrl, "_blank", "noopener,noreferrer");
 };
+
+export const isUserRoute = location.pathname.startsWith("/user");

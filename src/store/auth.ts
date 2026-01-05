@@ -38,7 +38,6 @@ export const isAdmin = () => {
 };
 
 export const isUser = () => {
-    // typeof window !== 'undefined' && window.location.pathname.includes('/user');
     const user = useAuthStore.getState().user;
     return user?.role === "user";
 };

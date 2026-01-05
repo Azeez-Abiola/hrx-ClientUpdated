@@ -1,5 +1,5 @@
 import { Box, Tabs } from '@chakra-ui/react';
-import { isUser } from '@/store/auth';
+import { isUserRoute } from '@/utils/lib';
 
 type GradientTabProps = {
   value?: string;
@@ -22,14 +22,14 @@ export const GradientTab: React.FC<GradientTabProps> = ({
 
   const bg =
     isActive
-      ? (isUser() && variant === 'primary') ? '#182230' :
+      ? (isUserRoute && variant === 'primary') ? '#182230' :
         (variant === 'secondary'
           ? 'linear-gradient(to right, #406771, #B35661, #B34417, #8A29E7, #CCA2F5)'
           : 'gray.50')
       : 'transparent';
 
   const color =
-    isUser()
+    isUserRoute
       ? 'white'
       : isActive
         ? (variant === 'secondary' ? 'white' : 'black')
