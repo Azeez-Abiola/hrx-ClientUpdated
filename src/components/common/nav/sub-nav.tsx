@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Tabs } from '@chakra-ui/react';
-import { GradientTab } from '../gradient-tab';
+import { GradientTab } from '../tab/gradient-tab';
 
 export const AtsNav = () => {
   const navigate = useNavigate();

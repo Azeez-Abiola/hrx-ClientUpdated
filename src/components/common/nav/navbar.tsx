@@ -74,7 +74,7 @@ const Navbar = () => {
           ))}
 
           <Button variant={isUserRoute ? 'darkGhost' : 'ghost'} icon={<FaRegClock />} iconPosition='right' onClick={() => showSuccessToast('clocked in!')}>
-            Clock in
+            Clock ins
           </Button>
 
           <Menu.Root unmountOnExit lazyMount>

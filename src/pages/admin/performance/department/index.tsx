@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Box, Flex, HStack, Tabs } from "@chakra-ui/react";
 import { Divider } from "@/components/ui/divider";
-import { AnimatedTabContent } from "@/components/common/animated-tab-content";
+import { AnimatedTabContent } from "@/components/common/tab/animated-tab-content";
 import { Button, DownloadCsvButton } from "@/components/ui/button";
 import { FiPlus } from "react-icons/fi";
 import { DepartmentEmployeesTable } from "./employees";

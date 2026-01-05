@@ -1,7 +1,8 @@
 import React from "react";
-import { Box, Heading, VStack, Tabs, Text } from "@chakra-ui/react";
+import { Box, Heading, VStack, Tabs, Text, useMediaQuery } from "@chakra-ui/react";
 import { Divider } from "@/components/ui/divider";
-import { AnimatedTabContent } from "@/components/common/animated-tab-content";
+import { LiaLaptopSolid } from "react-icons/lia";
+import { AnimatedTabContent } from "@/components/common/tab/animated-tab-content";
 import { BioData } from "./biodata";
 import { DataConsentForm } from "./data-consent-form";
 import { BankDetails } from "./bank-details";
@@ -38,6 +39,33 @@ const Onboarding = () => {
     const index = formTabs.findIndex(t => t.value === currentValue);
     return formTabs[index - 1]?.value ?? null;
   };
+
+  const [isDesktop] = useMediaQuery(["(min-width: 1024px)"], { ssr: false, fallback: [false] });
+  if (!isDesktop) {
+    return (
+      <Box
+        minH="100vh"
+        bg="white"
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+        px={6}
+        textAlign="center"
+      >
+        <VStack gap={4}>
+          <LiaLaptopSolid size={60} />
+          <Heading fontSize="24px" color="#101828">
+            Laptop Required
+          </Heading>
+          <Text color="#475467" maxW="420px">
+            The onboarding process must be completed on a laptop or desktop
+            device. Please switch to a larger screen to continue.
+          </Text>
+        </VStack>
+      </Box>
+    );
+  }
+
 
   return (
     <Box className="bg-white mx-auto relative" maxW='1200px'>
@@ -100,7 +128,6 @@ const Onboarding = () => {
                     }
                   }
                 )}
-                {/* {tab.component} */}
               </AnimatedTabContent>
             ))}
           </Box>

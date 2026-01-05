@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Flex, Tabs } from "@chakra-ui/react";
 import { PageTitle } from "@/components/ui/page-title"
 import { SearchInput } from "@/components/ui/search-input";
-import { AnimatedTabContent } from "@/components/common/animated-tab-content";
+import { AnimatedTabContent } from "@/components/common/tab/animated-tab-content";
 import { Profile } from "./profile";
 import { Family } from "./family";
 import { Security } from "./security";

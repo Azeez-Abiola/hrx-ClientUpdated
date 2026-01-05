@@ -10,7 +10,7 @@ import { Divider } from "@/components/ui/divider";
 import { Avatar } from "@/components/ui/avatar";
 import { SectionBox } from "@/components/ui/section-box";
 import { SearchInput } from "@/components/ui/search-input";
-import { AnimatedTabContent } from "@/components/common/animated-tab-content";
+import { AnimatedTabContent } from "@/components/common/tab/animated-tab-content";
 import { InternalNews } from "@/components/collection/internal-news";
 import flexBg from '@/assets/bgs/gradient-bg.png';
 import sapImg from "@/assets/images/sap.png";

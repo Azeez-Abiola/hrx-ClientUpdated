@@ -32,7 +32,7 @@ export const BankDetails = ({ goBack, goNext }: StepProps) => {
       </Flex>
       <Divider />
       <Flex justify='space-between'>
-        <Text className='text-dark font-semibold text-sm'>NHF Information</Text>
+        <Text className='text-dark font-semibold text-sm'>National Housing Fund Information</Text>
         <Stack gap={2}>
           <RHFInput name='nhfAccountName' control={control!} width='500px' label='NHF' orientation="vertical" />
           <RHFInput name='nhfAccountNumber' control={control!} width='500px' label='NHF Account Number' orientation="vertical" />
