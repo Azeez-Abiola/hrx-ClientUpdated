@@ -22,7 +22,7 @@ body {
   background: white;
   background-color: white;
   color: #344054;
-
+  min-height: 100vh;
 }
 
 .gradient-button {

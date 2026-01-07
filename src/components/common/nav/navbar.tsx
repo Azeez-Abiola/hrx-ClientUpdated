@@ -9,7 +9,7 @@ import { IoChevronDown } from 'react-icons/io5';
 import { FaRegClock } from 'react-icons/fa6';
 import logoDark from '@/assets/images/logo-dark.png';
 import logoLight from '@/assets/images/logo-light.png';
-import useAuthStore, { isAdmin } from '@/store/auth';
+import useAuthStore from '@/store/auth';
 import { handleLogout } from '@/services/auth';
 import { isUserRoute } from '@/utils/lib';
 
@@ -28,7 +28,7 @@ const Navbar = () => {
   const { user } = useAuthStore();
 
   const handleLogoClick = () => {
-    navigate(isAdmin() ? '/admin/dashboard' : '/user/dashboard');
+    navigate(isUserRoute ? '/user/dashboard' : '/admin/dashboard');
   };
 
   const initials = `${user?.firstName || ''} ${user?.lastName || ''}`.toUpperCase();
@@ -74,7 +74,7 @@ const Navbar = () => {
           ))}
 
           <Button variant={isUserRoute ? 'darkGhost' : 'ghost'} icon={<FaRegClock />} iconPosition='right' onClick={() => showSuccessToast('clocked in!')}>
-            Clock ins
+            Clock in
           </Button>
 
           <Menu.Root unmountOnExit lazyMount>

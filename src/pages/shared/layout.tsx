@@ -1,20 +1,22 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import Navbar from '@/components/common/nav/navbar';
-import { Box } from '@chakra-ui/react';
 import Footer from '@/components/common/footer';
+import { Box } from '@chakra-ui/react';
 import Applications from '../admin/applications';
 import useUserStore from '@/store/users';
 import { useFromLogin } from '@/hooks/useFromRoute';
 import Performance from '../user/performance';
 import Employees from '../admin/employees';
+import UserDocuments from '../user/documents';
+import { isUserRoute } from '@/utils/lib';
 
 function Layout() {
   const { pathname } = useLocation();
   const isAts = pathname.includes('/admin/applications');
   const isEmployeesDb = pathname.includes('/admin/employees')
   const isUserPerformance = pathname.includes('/user/performance');
-  const isUserProfile = pathname.includes('/profile-settings');
+  const isUserDocuments = pathname.includes('/user/documents');
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -31,7 +33,8 @@ function Layout() {
       {!hideChrome && isAts && <Applications />}
       {!hideChrome && isUserPerformance && <Performance />}
       {!hideChrome && isEmployeesDb && <Employees />}
-      <Box bg={(isUserPerformance || isUserProfile) ? 'white' : '#FCFCFD'}>
+      {!hideChrome && isUserDocuments && <UserDocuments />}
+      <Box bg={isUserRoute ? 'white' : '#FCFCFD'}>
         <Box maxW='1440px' margin='auto' py={6} px={6}>
           <Outlet />
         </Box>

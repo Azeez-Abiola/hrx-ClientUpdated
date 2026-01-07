@@ -21,7 +21,7 @@ export const PageBreadcrumb: React.FC<AppBreadcrumbProps> = ({
   items,
   showHome = true,
   homeHref = '/',
-  homeIcon = <RiHome6Line />,
+  homeIcon = <RiHome6Line color='#667085' />,
   ...rootProps
 }) => {
   const fullItems: Crumb[] = showHome ? [{ label: homeIcon, href: homeHref }, ...items] : items;
@@ -31,21 +31,23 @@ export const PageBreadcrumb: React.FC<AppBreadcrumbProps> = ({
       <Breadcrumb.List gap={5}>
         {fullItems.map((item, idx) => (
           <React.Fragment key={idx}>
-            <Breadcrumb.Item cursor='pointer'>
+            <Breadcrumb.Item>
               {item.isCurrent ? (
-                <Breadcrumb.CurrentLink fontWeight='semibold' cursor='pointer'>
+                <Breadcrumb.CurrentLink className='bg-[#F9FAFB] font-semibold text-[#344054] p-1 rounded-md'>
                   {item.label}
                 </Breadcrumb.CurrentLink>
               ) : item.to ? (
-                <Breadcrumb.Link asChild fontWeight='medium'>
+                <Breadcrumb.Link asChild className='text-[#475467] font-medium cursor-pointer'>
                   <RouterLink to={item.to}>{item.label}</RouterLink>
                 </Breadcrumb.Link>
               ) : item.href ? (
-                <Breadcrumb.Link href={item.href} cursor='pointer' fontWeight='medium'>
+                <Breadcrumb.Link href={item.href} className='text-[#475467] font-medium cursor-pointer'>
                   {item.label}
                 </Breadcrumb.Link>
               ) : (
-                <Breadcrumb.Link cursor='pointer' fontWeight='medium'>{item.label}</Breadcrumb.Link>
+                <Breadcrumb.Link className='text-[#475467] font-medium cursor-pointer'>
+                  {item.label}
+                </Breadcrumb.Link>
               )}
             </Breadcrumb.Item>
             {idx < fullItems.length - 1 && <Breadcrumb.Separator color='#D0D5DD' />}

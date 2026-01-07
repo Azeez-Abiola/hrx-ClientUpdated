@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Box, HStack, Flex, Stack, Text, IconButton, Badge, Tabs } from "@chakra-ui/react"
+import { Box, HStack, Flex, Stack, Text, IconButton, Tabs } from "@chakra-ui/react"
 import { Button, MoreButton } from "@/components/ui/button";
 import { MdArrowOutward } from "react-icons/md";
 import { IoChevronForwardSharp } from "react-icons/io5";
@@ -17,6 +17,7 @@ import sapImg from "@/assets/images/sap.png";
 import sopImg from "@/assets/images/sop.png";
 import performanceImg from "@/assets/images/performance.png";
 import useAuthStore from "@/store/auth";
+import { Badge } from "@/components/ui/badge";
 
 type TabKey = "internal-news" | "policy-update" | "internal-memos" | "town-hall" | "team-events";
 
@@ -225,7 +226,7 @@ const UserDashboard = () => {
                 <Text className="text-[#475467] text-sm">Starts: Monday, 30th June, 2025</Text>
                 <HStack>
                   <Text className="text-[#475467] text-sm">Ends: Thursday, 31 July, 2025</Text>
-                  <Badge colorPalette='green' rounded='lg' p={1}>10 Days Left</Badge>
+                  <Badge variant='success'>10 Days Left</Badge>
                 </HStack>
               </Stack>
             </SectionBox>

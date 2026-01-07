@@ -12,6 +12,7 @@ import pdfIcon from '/icons/pdf.png'
 import purpleCheck from '/icons/purple-check.svg'
 import { AddKeyResult } from "./add-key-result";
 import { Modal } from "@/components/ui/modal";
+import { Badge } from "@/components/ui/badge";
 
 const CreateOkr = () => {
   const { control } = useForm();
@@ -90,7 +91,10 @@ const CreateOkr = () => {
 
       <SectionBox p={0} mt={5}>
         <Box bg='#FAFBFD' p={4} roundedTop='12px' className="flex items-center justify-between">
-          <PageTitle title='Key Results' fontSize='20px' />
+          <HStack>
+            <PageTitle title='Key Results' fontSize='20px' />
+            <Badge>6</Badge>
+          </HStack>
           <Modal
             triggerContent="Add Key Result"
             triggerVariant="outline"

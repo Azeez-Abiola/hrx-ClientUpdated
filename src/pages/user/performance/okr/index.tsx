@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { PageTitle } from "@/components/ui/page-title"
 import { Button } from "@/components/ui/button";
-import { Badge, Box, Flex, HStack, Stack, Text, VStack } from "@chakra-ui/react";
+import { Box, Flex, HStack, Stack, Text, VStack } from "@chakra-ui/react";
 import { Divider } from "@/components/ui/divider";
 import { SectionBox } from "@/components/ui/section-box";
 import { SearchInput } from "@/components/ui/search-input";
@@ -11,6 +11,7 @@ import { GoClock } from "react-icons/go";
 import { BsChat } from "react-icons/bs";
 import { LuFolder } from "react-icons/lu";
 import gradientBg from "@/assets/bgs/gradient-bg.png";
+import { Badge } from "@/components/ui/badge";
 
 const MetaRow: React.FC<{ left: React.ReactNode; right: React.ReactNode }> = ({ left, right }) => (
   <Flex align="center" justify="space-around" h="56px">
@@ -52,7 +53,7 @@ const OKR = () => {
               {okrs.map((okr, i) => (
                 <SectionBox w='360px' p={0} key={i} cursor='pointer' onClick={() => navigate('/user/performance/okr/objective')}>
                   <HStack px={3} gap={5} h='76px'>
-                    <Badge colorPalette='green' size='lg' rounded='xl'>{okr.id}</Badge>
+                    <Badge variant='success' size='lg'>{okr.id}</Badge>
                     <PageTitle title={okr.title} fontSize='18px' />
                   </HStack>
 
@@ -62,7 +63,7 @@ const OKR = () => {
                     {(okr.objectives ?? []).map((obj, j) => {
                       const rows: [React.ReactNode, React.ReactNode][] = [
                         [
-                          (<><img src="/icons/opened.svg" alt="open" /><Badge colorPalette="green" size="lg" rounded="xl">Opened</Badge></>),
+                          (<><img src="/icons/opened.svg" alt="open" /><Badge variant='success' size='lg'>Opened</Badge></>),
                           (<><GoClock color="#8E8E93" /><span className="font-semibold">{obj.deadline}</span><span className="text-[#8E8E93]">&nbsp;Deadline</span></>),
                         ],
                         [

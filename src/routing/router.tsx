@@ -46,6 +46,11 @@ import DepartmentPerformance from "@/pages/user/performance/dept-performance"
 import Appraisal from "@/pages/user/performance/appraisal"
 import CreateOkr from "@/pages/user/performance/okr/create-okr"
 import Objective from "@/pages/user/performance/okr/objective"
+import UserDocuments from "@/pages/user/documents"
+import CompanyDocuments from "@/pages/user/documents/company-docs"
+import CompanyPolicies from "@/pages/user/documents/company-policies"
+import PersonalDocuments from "@/pages/user/documents/personal-docs"
+import SOPLibrary from "@/pages/user/documents/sop-library"
 
 const routes: RouteObject[] = [
   {
@@ -154,6 +159,16 @@ const routes: RouteObject[] = [
               },
               { path: 'department', element: <DepartmentPerformance /> },
               { path: 'appraisal', element: <Appraisal /> },
+            ]
+          },
+          {
+            path: 'documents',
+            children: [
+              { index: true, element: <PersonalDocuments /> },
+              { path: 'personal-documents', element: <PersonalDocuments /> },
+              { path: 'company-documents', element: <CompanyDocuments /> },
+              { path: 'sop-library', element: <SOPLibrary /> },
+              { path: 'company-policies', element: <CompanyPolicies /> },
             ]
           }
         ]
