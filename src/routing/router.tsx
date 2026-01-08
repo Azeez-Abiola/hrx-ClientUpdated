@@ -43,6 +43,7 @@ import LeavePolicyForm from "@/pages/admin/leave/leave-policies/leave-policy-for
 
 // ***USER***
 import UserDashboard from "@/pages/user/user-dashboard"
+import MyHR from "@/pages/user/my-hr"
 import OKR from "@/pages/user/performance/okr"
 import DepartmentPerformance from "@/pages/user/performance/dept-performance"
 import Appraisal from "@/pages/user/performance/appraisal"
@@ -53,6 +54,7 @@ import CompanyDocuments from "@/pages/user/documents/company-docs"
 import CompanyPolicies from "@/pages/user/documents/company-policies"
 import PersonalDocuments from "@/pages/user/documents/personal-docs"
 import SOPLibrary from "@/pages/user/documents/sop-library"
+
 
 const routes: RouteObject[] = [
   {
@@ -154,6 +156,7 @@ const routes: RouteObject[] = [
         // element: <ProtectedRoute allowedRoles={['user']} />,
         children: [
           { path: 'dashboard', element: <UserDashboard /> },
+          { path: 'my-hr', element: <MyHR /> },
           {
             path: 'performance',
             children: [

@@ -1,5 +1,5 @@
-import { AnimatedTabContent } from "@/components/common/animated-tab-content"
-import { GradientTab } from "@/components/common/gradient-tab"
+import { AnimatedTabContent } from "@/components/common/tab/animated-tab-content.tsx"
+import { GradientTab } from "@/components/common/tab/gradient-tab.tsx"
 import { Tabs } from "@chakra-ui/react"
 import { useColumns } from "./columns"
 import { DataTable } from "@/components/ui/data-table"

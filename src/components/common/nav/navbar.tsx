@@ -119,7 +119,7 @@ const adminNavLinks: NavLink[] = [
 ];
 
 const userNavLinks: NavLink[] = [
-  { label: 'My HR', url: '/user/hr', hasDropdown: true },
+  { label: 'My HR', url: '/user/my-hr', hasDropdown: true },
   { label: 'Performance', url: '/user/performance', hasDropdown: true },
   { label: 'Learning & Growth', url: '/user/learning-and-growth' },
   { label: 'Documents', url: '/user/documents', hasDropdown: true },
