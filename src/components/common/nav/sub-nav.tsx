@@ -104,7 +104,7 @@ export const UserPerformanceNav = () => {
   ];
 
   return <SubNav activeTab={getActiveTab()} modules={performanceModules} bg='#0C111D' justify='start' />;
-}
+};
 
 export const UserDocumentsNav = () => {
   const { pathname } = useLocation();
@@ -125,4 +125,23 @@ export const UserDocumentsNav = () => {
   ];
 
   return <SubNav activeTab={getActiveTab()} modules={documentsModules} bg='#0C111D' justify='start' />;
+};
+
+export const CompanyNav = () => {
+  const { pathname } = useLocation();
+
+  const getActiveTab = () => {
+    if (pathname.includes('user/company/details')) return 'company-details';
+    if (pathname.includes('user/company/employees')) return 'company-employees';
+    if (pathname.includes('user/company/communications')) return 'company-communications';
+    return 'company-details';
+  };
+
+  const companyModules = [
+    { label: 'Company Details', value: 'company-details', url: '/user/company/details' },
+    { label: 'Employees', value: 'company-employees', url: '/user/company/employees' },
+    { label: 'Communications', value: 'company-communications', url: '/user/company/communications' },
+  ];
+
+  return <SubNav activeTab={getActiveTab()} modules={companyModules} bg='#0C111D' justify='start' />;
 }

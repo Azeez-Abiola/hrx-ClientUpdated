@@ -43,7 +43,7 @@ const Navbar = () => {
     <Box bg={isUserRoute ? '#0C111D' : 'white'} position='relative'>
       <Flex justify='space-between' pt={8} pb={4} px={10}>
         <HStack>
-          <Image src={isUserRoute ? logoLight : logoDark} alt='logo' onClick={handleLogoClick} cursor='pointer' />
+          <Image src='/logo.svg' alt='logo' onClick={handleLogoClick} cursor='pointer' w='40px' />
           <HStack gap={8}>
             {(isUserRoute ? userNavLinks : adminNavLinks).map(({ url, label, hasDropdown = false }) => (
               <Link

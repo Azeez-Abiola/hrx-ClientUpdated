@@ -261,7 +261,7 @@ const UserDashboard = () => {
                   _selected={{
                     bg: 'white',
                     color: 'black',
-                    shadow: 'sm',
+                    shadow: 'xs',
                     p: 3,
                     rounded: 'lg',
                   }}

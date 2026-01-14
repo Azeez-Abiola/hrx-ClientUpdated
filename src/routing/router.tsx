@@ -4,7 +4,6 @@ import { NotFound } from "@/pages/shared/not-found"
 import { Unauthorized } from "@/pages/shared/unauthorized"
 import { ProtectedRoute } from "./protected-route"
 import ProfileSettings from "@/pages/shared/profile-settings"
-import Onboarding from "@/pages/onboarding"
 
 // ***AUTH***
 import Login from "@/pages/auth/login"
@@ -49,11 +48,17 @@ import DepartmentPerformance from "@/pages/user/performance/dept-performance"
 import Appraisal from "@/pages/user/performance/appraisal"
 import CreateOkr from "@/pages/user/performance/okr/create-okr"
 import Objective from "@/pages/user/performance/okr/objective"
-import UserDocuments from "@/pages/user/documents"
 import CompanyDocuments from "@/pages/user/documents/company-docs"
 import CompanyPolicies from "@/pages/user/documents/company-policies"
 import PersonalDocuments from "@/pages/user/documents/personal-docs"
 import SOPLibrary from "@/pages/user/documents/sop-library"
+import CompanyDetails from "@/pages/user/company/details"
+import CompanyComms from "@/pages/user/company/comms"
+import CompanyEmployees from "@/pages/user/company/employees"
+
+// ***GUEST***
+import Onboarding from "@/pages/onboarding"
+
 
 
 const routes: RouteObject[] = [
@@ -111,7 +116,7 @@ const routes: RouteObject[] = [
           {
             path: "employees",
             children: [
-              { index: true, element: <EmployeesDB /> },
+              { index: true, element: <Navigate to='/admin/employees/all' replace /> },
               { path: "all", element: <EmployeesDB /> },
               { path: ":id", element: <EmployeeDetails /> },
               { path: "pending-onboarding", element: <PendingOnboarding /> },
@@ -160,7 +165,7 @@ const routes: RouteObject[] = [
           {
             path: 'performance',
             children: [
-              { index: true, element: <OKR /> },
+              { index: true, element: <Navigate to='/user/performance/okr' replace /> },
               {
                 path: 'okr',
                 children: [
@@ -176,11 +181,20 @@ const routes: RouteObject[] = [
           {
             path: 'documents',
             children: [
-              { index: true, element: <PersonalDocuments /> },
+              { index: true, element: <Navigate to='/user/documents/personal-documents' replace /> },
               { path: 'personal-documents', element: <PersonalDocuments /> },
               { path: 'company-documents', element: <CompanyDocuments /> },
               { path: 'sop-library', element: <SOPLibrary /> },
               { path: 'company-policies', element: <CompanyPolicies /> },
+            ]
+          },
+          {
+            path: 'company',
+            children: [
+              { index: true, element: <Navigate to='/user/company/details' replace /> },
+              { path: 'details', element: <CompanyDetails /> },
+              { path: 'employees', element: <CompanyEmployees /> },
+              { path: 'communications', element: <CompanyComms /> },
             ]
           }
         ]
@@ -207,8 +221,9 @@ const routes: RouteObject[] = [
   { path: '/unauthorized', element: <Unauthorized /> },
   {
     path: '/onboarding',
+    // element: <ProtectedRoute allowedRoles={['guest']} />,
     children: [
-      { index: true, element: <Onboarding /> },
+      { index: true, element: <Navigate to='/onboarding/login' replace /> },
       { path: 'login', element: <Login /> },
       { path: 'start', element: <Onboarding /> },
     ],

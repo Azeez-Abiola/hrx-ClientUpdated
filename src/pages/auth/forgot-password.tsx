@@ -6,7 +6,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 
 import heroImage from '@/assets/images/login-image.png';
 import patternBg from '@/assets/bgs/auth-bg.png';
-import logo from '@/assets/images/logo.svg';
 import { RHFInput } from '@/components/ui/rhf-fields';
 import { ForgotPasswordFormData, forgotPasswordSchema } from '@/schemas';
 
@@ -32,7 +31,7 @@ const ForgotPassword = () => {
         <Flex justifyContent='center' alignItems='center'>
           <Box w={'360px'} h='full'>
             <VStack mb={3}>
-              <Image src={logo} />
+              <Image src='/logo.svg' alt='logo' w='50px' />
               <Heading className='text-[#101828] text-[30px] font-bold mt-4'>Reset Password</Heading>
               <Text color='#475467'>Enter your email to reset your password</Text>
             </VStack>

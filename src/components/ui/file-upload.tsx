@@ -1,6 +1,7 @@
-import { Box, Checkbox, FileUpload, Flex, Icon, Image, Text, useFileUploadContext } from "@chakra-ui/react"
+import { Box, Checkbox, FileUpload, Flex, HStack, Icon, Image, Stack, Text, useFileUploadContext } from "@chakra-ui/react"
 import { FiUploadCloud } from "react-icons/fi"
 import PdfFileIcon from '@/assets/images/pdf-file-icon.png'
+import { FaImage } from "react-icons/fa";
 
 interface UploadProps {
     label?: string;
@@ -10,6 +11,7 @@ interface UploadProps {
     file?: File | null;
     h?: string | number;
     labelWidth?: string | number;
+    placeholder?: string;
 }
 export const FileUploadInput: React.FC<UploadProps> = ({ label, w = '100%', mr, labelWidth, orientation = 'horizontal' }) => {
     return (
@@ -46,12 +48,66 @@ export const FileUploadInput: React.FC<UploadProps> = ({ label, w = '100%', mr, 
     )
 }
 
+export const SmallFileUpload: React.FC<UploadProps> = ({ label, mr, labelWidth, placeholder = 'Upload image' }) => {
+    return (
+        <FileUpload.Root maxFiles={1}>
+            <Stack gap={1.5}>
+                {label &&
+                    <FileUpload.Label width={labelWidth ?? 'fit'} color={'#344054'} mr={mr} mb={0}>
+                        {label}
+                    </FileUpload.Label>
+                }
+                <FileUpload.HiddenInput accept="image/*" />
+                <FileUpload.Trigger w='full' mt={0}>
+                    <SmallFileUploadContent placeholder={placeholder} />
+                </FileUpload.Trigger>
+            </Stack>
+        </FileUpload.Root>
+    )
+}
+
+const SmallFileUploadContent = ({ placeholder }: { placeholder: string }) => {
+    const { acceptedFiles } = useFileUploadContext()
+    const file = acceptedFiles[0]
+
+    return (
+        <Flex
+            border='1px solid #D0D5DD'
+            rounded='md'
+            p={2}
+            align='center'
+            justify='space-between'
+            bg='white'
+            _hover={{ borderColor: '#6941C6' }}
+            w='269px'
+            h='50px'
+            mt={0}
+        >
+            <HStack gap={2}>
+                {file ? (
+                    <>
+                        <Icon color='#7F56D9'>
+                            <FaImage />
+                        </Icon>
+                        <Text color='#667085' fontSize='sm' fontWeight='medium' truncate>{file.name}</Text>
+                    </>
+                ) : (
+                    <Text color='#667085' fontSize='sm'>{placeholder}</Text>
+                )}
+            </HStack>
+            <Icon color='#667085'>
+                <FiUploadCloud />
+            </Icon>
+        </Flex>
+    )
+}
+
 export const FileList = () => {
     const fileUpload = useFileUploadContext();
     const files = fileUpload.acceptedFiles;
     if (files.length === 0) return null
     return (
-        <FileUpload.ItemGroup w={'full'} >
+        <FileUpload.ItemGroup w={'full'} mt={2}>
             {files.map((file) => (
                 <FileUpload.Item
                     w="full"
