@@ -7,8 +7,6 @@ import { FiBell, FiSearch } from 'react-icons/fi';
 import { TbSettings } from 'react-icons/tb';
 import { IoChevronDown } from 'react-icons/io5';
 import { FaRegClock } from 'react-icons/fa6';
-import logoDark from '@/assets/images/logo-dark.png';
-import logoLight from '@/assets/images/logo-light.png';
 import useAuthStore from '@/store/auth';
 import { handleLogout } from '@/services/auth';
 import { isUserRoute } from '@/utils/lib';
@@ -43,7 +41,7 @@ const Navbar = () => {
     <Box bg={isUserRoute ? '#0C111D' : 'white'} position='relative'>
       <Flex justify='space-between' pt={8} pb={4} px={10}>
         <HStack>
-          <Image src={isUserRoute ? logoLight : logoDark} alt='logo' onClick={handleLogoClick} cursor='pointer' />
+          <Image src='/logo.svg' alt='logo' onClick={handleLogoClick} cursor='pointer' w='40px' />
           <HStack gap={8}>
             {(isUserRoute ? userNavLinks : adminNavLinks).map(({ url, label, hasDropdown = false }) => (
               <Link

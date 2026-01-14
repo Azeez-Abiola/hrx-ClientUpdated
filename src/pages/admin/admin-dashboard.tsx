@@ -1,17 +1,20 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Box, Flex, Heading, HStack, Stack, Text } from '@chakra-ui/react';
 import { PageTitle } from '@/components/ui/page-title';
 import { Button } from '@/components/ui/button';
 import flexBg from '@/assets/bgs/gradient-bg.png';
 import AdminModules from '@/components/collection/admin-modules';
 import MetricCard from '@/components/common/cards/metric-card';
-import { showLoadingToast, showSuccessToast } from '@/components/ui/toast';
 import useUserStore from '@/store/users';
 import { useFromLogin } from '@/hooks/useFromRoute';
 import { Error } from '@/components/ui/error';
 import { PageLoader } from '@/components/ui/loader';
+import { Modal } from '@/components/ui/modal';
+import { CreateAnnouncement } from './announcements/create-announcement';
 
 function AdminDashboard() {
+  const [isAnnouncementOpen, setIsAnnouncementOpen] = useState(false);
+
   const fromLogin = useFromLogin()
   const { usersMetrics, loading, fetchUsersMetrics, metricsError } = useUserStore();
 
@@ -54,12 +57,14 @@ function AdminDashboard() {
         <Flex justify='space-between'>
           <PageTitle
             title='Dashboard'
-            subText='Seamlessly manage the entire system by going through each.'
+            subText='Seamlessly manage the entire system by going through each module.'
           />
-          <HStack>
-            <Button onClick={() => showLoadingToast('Loading...')}>Watch demo</Button>
-            <Button onClick={() => showSuccessToast('Success!')} variant='outline'>Learn more</Button>
-          </HStack>
+          <Modal
+            open={isAnnouncementOpen}
+            onOpenChange={setIsAnnouncementOpen}
+            triggerContent="Create Announcement"
+            modalContent={<CreateAnnouncement onClose={() => setIsAnnouncementOpen(false)} />}
+          />
         </Flex>
 
         <MetricCard cardData={cardData} loading={loading} defaultWidth='311px' />

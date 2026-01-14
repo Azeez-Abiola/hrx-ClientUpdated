@@ -104,7 +104,7 @@ export function RHFSelect<T extends FieldValues>({
   control,
   label,
   collection,
-  placeholder,
+  placeholder = 'Select',
   isLoading = false,
   multiple = false,
   arrayValue = true,
@@ -234,13 +234,14 @@ export function RHFSelect<T extends FieldValues>({
                 <Select.Control>
                   <Select.Trigger h={avatar ? 'fit' : triggerHeight}>
                     {isLoading ? (
-                      <Text>Loading...</Text>
+                      <Text p={1}>Loading...</Text>
                     ) : (
                       avatar ? <SelectValue /> : <Select.ValueText placeholder={placeholder} fontSize={'14px'} p={2} _placeholder={{ color: '#667085' }} color='#101828' />
                     )}
                   </Select.Trigger>
                   <Select.IndicatorGroup>
                     <Select.Indicator />
+                    <Select.ClearTrigger />
                   </Select.IndicatorGroup>
                 </Select.Control>
 

@@ -1,0 +1,11 @@
+### About the Company
+UAC of Nigeria PLC, popularly known as UACN, is a household name in Nigeria and one of the country’s oldest business institutions. The company traces its origins back to 1879 as a trading enterprise during the colonial era. It was formally incorporated in Nigeria in 1931 under the name Nigerian Motors Ltd, later evolving into what is today recognized as UACN. Over more than a century of existence, the company has transformed from a simple trading outfit into a diversified conglomerate with deep roots across multiple sectors of the Nigerian economy.
+
+![UAC Building](/images/uac-building.png)
+
+### Business Segments & Affiliates
+UACN operates as an investment holding company with a unique portfolio of leading businesses and brands. Its operations span across **packaged food and beverages, quick service restaurants, paints, animal feeds, logistics, and real estate**. The group’s subsidiaries and associate companies include well-known names such as **UAC Foods Ltd** (makers of the popular Gala sausage roll, Supreme Ice Cream, and Delite fruit juice), **Livestock Feeds PLC**, **Mr Bigg’s** (Nigeria’s pioneering quick service restaurant chain), **CAP PLC** (a leader in decorative paints and coatings), and **UAC Property Development Company**. 
+Through these businesses, UACN has contributed significantly to Nigeria’s social and economic growth by providing quality consumer goods, employment opportunities, and innovative solutions tailored to the needs of the market. The company’s reputation has been built on trust, consistency, and resilience, making it one of the most enduring corporate institutions in Africa.
+
+### Operations
+At the heart of UACN’s philosophy is a commitment to creating value for shareholders, empowering employees, and supporting communities. With its headquarters located at UAC House, 1–5 Odunlami Street, Lagos Island, the company operates under strong corporate governance structures and is led by an experienced management team, under the guidance of its Board of Directors. Today, UACN continues to adapt to changing consumer needs, global best practices, and emerging technologies while staying true to its legacy of integrity and innovation.

@@ -59,3 +59,7 @@ body {
 .white-icon {
   color: white !important;
 }
+
+.swal2-container {
+  z-index: 2000 !important;
+}
