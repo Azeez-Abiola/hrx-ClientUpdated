@@ -66,7 +66,6 @@ import CompanyEmployees from "@/pages/user/company/employees"
 import Onboarding from "@/pages/onboarding"
 
 
-
 const routes: RouteObject[] = [
   {
     path: '/',
