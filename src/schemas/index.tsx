@@ -159,6 +159,36 @@ export const LeaveFormDataSchema = z.object({
   includePublicHolidays: selectArrayField('Include public holidays'),
 })
 
+export const RequestLeaveSchema = z.object({
+  leaveType: selectArrayField('Enter leave type'),
+  duration: number('Enter duration'),
+  lineManager: selectArrayField('Enter line manager'),
+  reliefOfficer: selectArrayField('Enter relief officer'),
+  leaveReason: inputField('Enter leave reason'),
+})
+
+export const UpdateAccountSchema = z.object({
+  bank: selectArrayField('Enter bank'),
+  accountNumber: inputField('Enter account number'),
+  accountName: inputField('Enter account name'),
+})
+
+export const updateInvoiceSchema = z.object({
+  notifyFinance: selectArrayField('Enter notify finance'),
+  comments: inputField('Enter comments'),
+})
+
+export const RequestHireSchema = z.object({
+  position: inputField('Enter position'),
+  jobDescription: inputField('Enter job description'),
+  experienceLevel: selectArrayField('Enter job experience'),
+  requiredSkills: selectArrayField('Enter required skills'),
+  vacancies: number('Enter vacancies'),
+  qualifications: selectArrayField('Enter qualifications'),
+  budget: inputField('Enter budget'),
+  startDate: inputField('Enter start date'),
+  comments: inputField('Enter comments'),
+})
 
 export type OrganizationalDetailsFormData = z.infer<typeof OrganizationalDetailsSchema>
 export type RecruiterFormData = z.infer<typeof RecruiterSchema>
@@ -169,6 +199,10 @@ export type ApplicationFormData = z.infer<typeof NewApplicationSchema>
 export type ConsentFormFormData = z.infer<typeof ConsentFormSchema>
 export type AssessmentFormData = z.infer<typeof AssessmentFormDateSchema>
 export type LeaveFormData = z.infer<typeof LeaveFormDataSchema>
+export type RequestLeaveFormData = z.infer<typeof RequestLeaveSchema>
+export type UpdateAccountFormData = z.infer<typeof UpdateAccountSchema>
+export type UpdateInvoiceFormData = z.infer<typeof updateInvoiceSchema>
+export type RequestHireFormData = z.infer<typeof RequestHireSchema>
 
 export type LoginFormData = z.input<typeof loginSchema>;
 export type ForgotPasswordFormData = z.input<typeof forgotPasswordSchema>;

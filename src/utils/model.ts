@@ -165,7 +165,7 @@ export type Leave = {
 
 export type LeaveType = {
   id: number;
-  name: string;
+  label: string;
   description: string;
   accrual: string;
   splitable: string;
@@ -193,3 +193,30 @@ export type StepProps = {
   goNext?: () => void;
   goBack?: () => void;
 };
+
+export interface leaveHistories {
+  id: number;
+  reliefOfficer: Applicant | Employee;
+  leaveType: string;
+  daysOff: number;
+  startDate: string;
+  endDate: string;
+}
+
+export interface PaySlipFiles {
+  name: string;
+  description: string;
+  billingDate: string;
+  status: 'pending' | 'paid';
+  amount: string;
+}
+
+export interface Roles {
+  position: string;
+  description: string;
+  experienceLevel: string;
+  qualifications: string;
+  vacancies: number;
+  budget: string;
+  duration: string;
+}

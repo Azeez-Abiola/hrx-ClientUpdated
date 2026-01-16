@@ -4,7 +4,7 @@ import { ProgressBar, ProgressRoot } from "./progress";
 
 const clamp = (n: number) => Math.max(0, Math.min(100, n));
 
-const parseToPercent = (v: number | string): number => {
+export const parseToPercent = (v: number | string): number => {
   if (typeof v === "number" && Number.isFinite(v)) return clamp(v);
 
   if (typeof v === "string") {

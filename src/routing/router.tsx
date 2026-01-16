@@ -42,7 +42,7 @@ import LeavePolicyForm from "@/pages/admin/leave/leave-policies/leave-policy-for
 
 // ***USER***
 import UserDashboard from "@/pages/user/user-dashboard"
-import MyHR from "@/pages/user/my-hr"
+import LeaveManagement from "@/pages/user/my-hr/leave-management"
 import OKR from "@/pages/user/performance/okr"
 import DepartmentPerformance from "@/pages/user/performance/dept-performance"
 import Appraisal from "@/pages/user/performance/appraisal"
@@ -52,6 +52,12 @@ import CompanyDocuments from "@/pages/user/documents/company-docs"
 import CompanyPolicies from "@/pages/user/documents/company-policies"
 import PersonalDocuments from "@/pages/user/documents/personal-docs"
 import SOPLibrary from "@/pages/user/documents/sop-library"
+import Payslips from "@/pages/user/my-hr/payslips"
+import Benefits from "@/pages/user/my-hr/benefits"
+import Holidays from "@/pages/user/my-hr/holidays"
+import ATS from "@/pages/user/my-hr/ats"
+import RequestHire from "@/pages/user/my-hr/ats/request-hire"
+import Approvals from "@/pages/user/my-hr/approvals"
 import CompanyDetails from "@/pages/user/company/details"
 import CompanyComms from "@/pages/user/company/comms"
 import CompanyEmployees from "@/pages/user/company/employees"
@@ -161,7 +167,18 @@ const routes: RouteObject[] = [
         // element: <ProtectedRoute allowedRoles={['user']} />,
         children: [
           { path: 'dashboard', element: <UserDashboard /> },
-          { path: 'my-hr', element: <MyHR /> },
+          {
+            path: 'my-hr',
+            children: [
+              { index: true, element: <Navigate to='leave-management' replace /> },
+              { path: 'leave-management', element: <LeaveManagement /> },
+              { path: 'payslips', element: <Payslips /> },
+              { path: 'benefits', element: <Benefits /> },
+              { path: 'holidays', element: <Holidays /> },
+              { path: 'ats', children: [{ index: true, element: <ATS /> }, { path: 'request-hire', element: <RequestHire /> }] },
+              { path: 'approvals', element: <Approvals /> },
+            ]
+          },
           {
             path: 'performance',
             children: [
