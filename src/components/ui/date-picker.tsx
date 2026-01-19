@@ -4,6 +4,8 @@ import { RHFInput } from './rhf-fields';
 import { useForm } from 'react-hook-form';
 import { Box, HStack } from '@chakra-ui/react';
 import { Button } from './button';
+import { useState } from 'react';
+import { useDayPicker } from "react-day-picker";
 
 const classNames: Partial<ClassNames> = {
     selected: 'bg-[#7F56D9] hover:bg-[#7F56D9] rounded-full hover:text-[#344054] text-white',
@@ -18,12 +20,21 @@ const classNames: Partial<ClassNames> = {
 
 const MonthGridWithInput = (props: MonthGridProps) => {
     const { className, ...rest } = props
+    const selectDay = useDayPicker();
+    const date = selectDay.selected ? new Date(selectDay.selected) : new Date();
 
-    const { control } = useForm()
+
+    const formatted = date.toLocaleDateString('en-US', {
+        month: "short",
+        day: "2-digit",
+        year: "numeric",
+    });
+
+    const { control } = useForm();
     return (
         <div>
             <HStack my={3}>
-                <RHFInput height={'40px'} name='Date' control={control} placeholder="Select a date" />
+                <RHFInput height={'40px'} name='Date' control={control} value={formatted} placeholder="Select a date" />
                 <Button variant='outline'>Today</Button>
             </HStack>
             <MonthGrid
@@ -36,8 +47,12 @@ interface DatePickerProps {
 }
 export const DatePicker = ({ my }: DatePickerProps) => {
     const defaultClassNames = getDefaultClassNames();
+    const [selected, setSelected] = useState<Date | undefined>();
+    const handleSelect = (newSelected: Date) => {
+        setSelected(newSelected);
+    };
     return (
-        <Box my={my} className={`m-4 p-3 h-fit border border-[#EAECF0] rounded-[12px]`}>
+        <Box my={my} className={`m-4 w-fit p-3 h-fit border border-[#EAECF0] rounded-[12px]`}>
             <DayPicker
                 classNames={{
                     selected: classNames.selected,
@@ -56,6 +71,9 @@ export const DatePicker = ({ my }: DatePickerProps) => {
                 navLayout='around'
                 showOutsideDays
                 weekStartsOn={1}
+                selected={selected}
+                required
+                onSelect={handleSelect}
             />
         </Box>
     );
