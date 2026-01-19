@@ -1,7 +1,16 @@
+import { Flex } from "@chakra-ui/react"
+import { Divider } from "@/components/ui/divider"
+import { PageTitle } from "@/components/ui/page-title"
+import { SearchInput } from "@/components/ui/search-input"
+
 const CompanyPolicies = () => {
     return (
         <>
-            <h1>Company Policies</h1>
+            <Flex justify="space-between">
+                <PageTitle title="Company Policies" subText="Upload, create or add new document" />
+                <SearchInput />
+            </Flex>
+            <Divider />
         </>
     )
 }

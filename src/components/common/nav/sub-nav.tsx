@@ -119,7 +119,7 @@ export const UserDocumentsNav = () => {
 
   const documentsModules = [
     { label: 'Personal Documents', value: 'personal-documents', url: '/user/documents/personal-documents' },
-    { label: 'Company Documents', value: 'company-documents', url: '/user/documents/company-documents' },
+    { label: 'Department Documents', value: 'company-documents', url: '/user/documents/company-documents' },
     { label: 'SOP Library', value: 'sop-library', url: '/user/documents/sop-library' },
     { label: 'Company Policies', value: 'company-policies', url: '/user/documents/company-policies' },
   ];

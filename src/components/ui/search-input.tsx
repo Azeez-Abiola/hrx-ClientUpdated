@@ -11,7 +11,8 @@ export const SearchInput = () => {
         h='44px'
         rounded='8px'
         border='1px solid #D0D5DD'
-        bg='#F9FAFB'
+        bg='white'
+        boxShadow='xs'
       />
     </InputGroup>
   );
