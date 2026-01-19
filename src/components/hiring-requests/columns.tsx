@@ -99,7 +99,9 @@ export const useColumns = (handleOpenDrawer: (index: number) => void): ColumnDef
       cell: (row: any) => (
         <>
           <LuArrowRight
-            onClick={() => handleOpenDrawer(row.getValue('id'))}
+            onClick={() => {
+              handleOpenDrawer(row.getValue('id'));
+            }}
             cursor="pointer"
             size="15px"
           />

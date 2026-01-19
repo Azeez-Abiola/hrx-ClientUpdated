@@ -36,6 +36,10 @@ interface DataTableProps<TData, TValue> {
   tableName?: string;
   stages?: stageProps<TData>[]
   showStages?: boolean
+  headerColor?: string
+  borderRadius?: any
+  px?: any
+  my?: any
 }
 
 export function DataTable<TData, TValue>({
@@ -47,7 +51,11 @@ export function DataTable<TData, TValue>({
   loading = false,
   tableName,
   stages,
-  showStages = false
+  showStages = false,
+  borderRadius,
+  headerColor,
+  px,
+  my
 }: DataTableProps<TData, TValue>) {
 
   const tableData = showStages && stages ? stages.flatMap(stage => stage.data) : (data ?? []);
@@ -132,13 +140,13 @@ export function DataTable<TData, TValue>({
         style={{
           height: '100%',
           width: '100%',
-          borderRadius: '10px',
+          borderRadius: borderRadius ?? '12px',
           border: '1px solid #F0F1F4',
         }}
-        className='h-full w-full my-10 rounded-md border border-[#CED3DD] py-4 sm:rounded-xl'
+        className={`h-full w-full ${px} ${my ? `my-[${my}]` : 'my-10'} rounded-md border border-[#CED3DD] py-2 ${headerColor && `bg-[${headerColor}]`} sm:rounded-xl`}
       >
         <Table>
-          <TableHeader>
+          <TableHeader  >
             {getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
@@ -236,7 +244,7 @@ export function DataTable<TData, TValue>({
           </div>
         ) : null}
 
-      </div>
+      </div >
     </>
   );
 }

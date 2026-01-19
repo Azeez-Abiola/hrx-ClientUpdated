@@ -11,6 +11,10 @@ import ForgotPassword from "@/pages/auth/forgot-password"
 
 // ***ADMIN***
 import AdminDashboard from "@/pages/admin/admin-dashboard"
+import Reports from "@/pages/admin/reports"
+import Exits from "@/pages/admin/exits"
+import ExitHistory from "@/pages/admin/exits/exit-history"
+import PolicyDocuments from "@/pages/admin/exits/policies-documents"
 import JobApplications from "@/pages/admin/applications/job-applications"
 import NewApplications from "@/pages/admin/applications/job-applications/new-application"
 import Dashboard from "@/pages/admin/applications/dashboard"
@@ -35,11 +39,10 @@ import OngoingOnboarding from "@/pages/admin/employees/ongoing-onboarding"
 import Leave from "@/pages/admin/leave"
 import LeavePolicies from "@/pages/admin/leave/leave-policies"
 import LeavePolicyForm from "@/pages/admin/leave/leave-policies/leave-policy-form"
-import Reports from "@/pages/admin/reports"
-import Exits from "@/pages/admin/exits"
 
 // ***USER***
 import UserDashboard from "@/pages/user/user-dashboard"
+import LeaveManagement from "@/pages/user/my-hr/leave-management"
 import OKR from "@/pages/user/performance/okr"
 import DepartmentPerformance from "@/pages/user/performance/dept-performance"
 import Appraisal from "@/pages/user/performance/appraisal"
@@ -49,6 +52,12 @@ import CompanyDocuments from "@/pages/user/documents/company-docs"
 import CompanyPolicies from "@/pages/user/documents/company-policies"
 import PersonalDocuments from "@/pages/user/documents/personal-docs"
 import SOPLibrary from "@/pages/user/documents/sop-library"
+import Payslips from "@/pages/user/my-hr/payslips"
+import Benefits from "@/pages/user/my-hr/benefits"
+import Holidays from "@/pages/user/my-hr/holidays"
+import ATS from "@/pages/user/my-hr/ats"
+import RequestHire from "@/pages/user/my-hr/ats/request-hire"
+import Approvals from "@/pages/user/my-hr/approvals"
 import CompanyDetails from "@/pages/user/company/details"
 import CompanyComms from "@/pages/user/company/comms"
 import CompanyEmployees from "@/pages/user/company/employees"
@@ -140,7 +149,14 @@ const routes: RouteObject[] = [
                 },
               ]
           },
-          { path: 'exits', element: <Exits /> },
+          {
+            path: 'exits',
+            children: [
+              { index: true, element: <Exits /> },
+              { path: 'exit-history', element: <ExitHistory /> },
+              { path: 'policies-and-documents', element: <PolicyDocuments /> }
+            ]
+          },
           { path: 'reports', element: <Reports /> },
         ],
       },
@@ -150,6 +166,24 @@ const routes: RouteObject[] = [
         // element: <ProtectedRoute allowedRoles={['user']} />,
         children: [
           { path: 'dashboard', element: <UserDashboard /> },
+          {
+            path: 'my-hr',
+            children: [
+              { index: true, element: <Navigate to='leave-management' replace /> },
+              { path: 'leave-management', element: <LeaveManagement /> },
+              { path: 'payslips', element: <Payslips /> },
+              { path: 'benefits', element: <Benefits /> },
+              { path: 'holidays', element: <Holidays /> },
+              {
+                path: 'ats',
+                children: [
+                  { index: true, element: <ATS /> },
+                  { path: 'request-hire', element: <RequestHire /> }
+                ]
+              },
+              { path: 'approvals', element: <Approvals /> },
+            ]
+          },
           {
             path: 'performance',
             children: [

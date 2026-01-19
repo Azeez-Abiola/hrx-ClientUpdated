@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";
 import { PageTitle } from "@/components/ui/page-title";
-import { RHFCheckbox, RHFInput, RHFRadio, RHFTextarea } from "@/components/ui/rhf-fields";
+import { RHFCheckbox, RHFInput, RHFRadio, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields";
 import { LeaveFormData } from "@/schemas";
 import { leaveTypes } from "@/utils/data";
 import { LeaveType } from "@/utils/model";
@@ -41,7 +41,23 @@ export default function LeavePolicyForm() {
                 <Divider />
                 <RHFCheckbox name="serviceEligiblity" control={control} readOnly labelWidth={'280px'} width={'70%'} label="Service Eligibility" options={[{ label: 'Add Length of Service Eligibility? (Optional)', value: 'true' }]} />
                 <Divider />
-
+                <RHFCheckbox name="leavePolicyNature" control={control} labelWidth={'280px'} width={'70%'} label="Leave Policy Nature" description="How should leave days be paid and calculated for payroll processing" buttonDirection="column" options={[{ label: 'Splittable?', value: 'true' }]} />
+                <Divider />
+                <RHFInput name="eligiblityGender" control={control} width={'70%'} labelWidth={'280px'} label="Eligiblity Gender" placeholder="Select Gender" readOnly value={'Both (Male & Female)'} />
+                <Divider />
+                <RHFRadio name="visibilityToEmployees" control={control} labelWidth={'280px'} width={'70%'} label="Visibility to Employees?" buttonDirection='row' options={options} />
+                <Divider />
+                <RHFRadio name="restrictAccess" control={control} labelWidth={'280px'} width={'70%'} label="Restrict access during employee leave?" buttonDirection='row' options={options} />
+                <Divider />
+                <RHFRadio name="backdateLeaveRequests" control={control} labelWidth={'280px'} width={'70%'} label="Backdate Leave Requests?" buttonDirection='row' options={options} />
+                <Divider />
+                <RHFRadio name="provideLeaveReason" control={control} labelWidth={'280px'} width={'70%'} label="Provide Leave Reason?" buttonDirection='row' options={options} />
+                <Divider />
+                <RHFRadio name="disableReliefOfficer" control={control} labelWidth={'280px'} width={'70%'} label="Disable Relief Officer?" buttonDirection='row' options={options} />
+                <Divider />
+                <RHFRadio name="includeWeekends" control={control} labelWidth={'280px'} width={'70%'} label="Include weekends in leave days?" buttonDirection='row' options={options} />
+                <Divider />
+                <RHFRadio name="includePublicHolidays" control={control} labelWidth={'280px'} width={'70%'} label="Include public holidays as leave?" buttonDirection='row' options={options} />
             </form>
         </div>
     )
@@ -65,4 +81,9 @@ const category = createListCollection({
 const leavePaymentMethod = [
     { label: 'Direct Leave-Payroll Integration', value: 'direct' },
     { label: 'Leave via Time Tracking to Payroll', value: 'payroll-timetracking' },
+]
+
+const options = [
+    { label: 'Yes', value: 'true' },
+    { label: 'No', value: 'false' }
 ]

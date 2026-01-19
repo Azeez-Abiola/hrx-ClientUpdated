@@ -29,7 +29,7 @@ export const GradientTab: React.FC<GradientTabProps> = ({
       : 'transparent';
 
   const color =
-    isUserRoute
+    isUserRoute && variant === 'primary'
       ? 'white'
       : isActive
         ? (variant === 'secondary' ? 'white' : 'black')
