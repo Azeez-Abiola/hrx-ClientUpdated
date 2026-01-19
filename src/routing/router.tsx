@@ -45,7 +45,7 @@ import DepartmentPerformance from "@/pages/user/performance/dept-performance"
 import Appraisal from "@/pages/user/performance/appraisal"
 import CreateOkr from "@/pages/user/performance/okr/create-okr"
 import Objective from "@/pages/user/performance/okr/objective"
-import CompanyDocuments from "@/pages/user/documents/company-docs"
+import DepartmentDocuments from "@/pages/user/documents/company-docs"
 import CompanyPolicies from "@/pages/user/documents/company-policies"
 import PersonalDocuments from "@/pages/user/documents/personal-docs"
 import SOPLibrary from "@/pages/user/documents/sop-library"
@@ -171,7 +171,7 @@ const routes: RouteObject[] = [
             children: [
               { index: true, element: <Navigate to='/user/documents/personal-documents' replace /> },
               { path: 'personal-documents', element: <PersonalDocuments /> },
-              { path: 'company-documents', element: <CompanyDocuments /> },
+              { path: 'company-documents', element: <DepartmentDocuments /> },
               { path: 'sop-library', element: <SOPLibrary /> },
               { path: 'company-policies', element: <CompanyPolicies /> },
             ]

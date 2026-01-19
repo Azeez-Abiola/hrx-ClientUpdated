@@ -7,7 +7,7 @@ const PersonalDocuments = () => {
     return (
         <>
             <Flex justify="space-between">
-                <PageTitle title="Personal Documents" subText="Upload, Create or add new document to organization" />
+                <PageTitle title="Personal Documents" subText="Upload, create or add new document" />
                 <SearchInput />
             </Flex>
             <Divider />
