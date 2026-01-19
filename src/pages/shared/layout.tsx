@@ -11,6 +11,7 @@ import Performance from '../user/performance';
 import Employees from '../admin/employees';
 import UserDocuments from '../user/documents';
 import Company from '../user/company';
+import MyHR from '../user/my-hr';
 
 function Layout() {
   const { pathname } = useLocation();
@@ -18,6 +19,7 @@ function Layout() {
   const isEmployeesDb = pathname.includes('/admin/employees')
   const isUserPerformance = pathname.includes('/user/performance');
   const isUserDocuments = pathname.includes('/user/documents');
+  const isUserMyHR = pathname.includes('/user/my-hr');
   const isUserCompany = pathname.includes('/user/company');
 
   useEffect(() => {
@@ -35,6 +37,7 @@ function Layout() {
       {!hideChrome && isAts && <Applications />}
       {!hideChrome && isUserPerformance && <Performance />}
       {!hideChrome && isEmployeesDb && <Employees />}
+      {!hideChrome && isUserMyHR && <MyHR />}
       {!hideChrome && isUserDocuments && <UserDocuments />}
       {!hideChrome && isUserCompany && <Company />}
       <Box bg={isUserRoute ? 'white' : '#FCFCFD'}>

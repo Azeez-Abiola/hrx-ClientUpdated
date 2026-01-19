@@ -13,9 +13,9 @@ export const useColumns = (): ColumnDef<LeaveType, unknown>[] => {
             cell: ({ row }) => row.index + 1
         },
         {
-            accessorKey: 'name',
+            accessorKey: 'label',
             header: 'Name',
-            cell: ({ row }) => row.getValue('name'),
+            cell: ({ row }) => row.getValue('label'),
         },
         {
             accessorKey: 'description',

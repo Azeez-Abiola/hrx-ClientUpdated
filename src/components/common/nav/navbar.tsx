@@ -7,7 +7,9 @@ import { FiBell, FiSearch } from 'react-icons/fi';
 import { TbSettings } from 'react-icons/tb';
 import { IoChevronDown } from 'react-icons/io5';
 import { FaRegClock } from 'react-icons/fa6';
-import useAuthStore from '@/store/auth';
+import logoDark from '@/assets/images/logo-dark.png';
+import logoLight from '@/assets/images/logo-light.png';
+import useAuthStore, { isAdmin } from '@/store/auth';
 import { handleLogout } from '@/services/auth';
 import { isUserRoute } from '@/utils/lib';
 
@@ -72,7 +74,7 @@ const Navbar = () => {
           ))}
 
           <Button variant={isUserRoute ? 'darkGhost' : 'ghost'} icon={<FaRegClock />} iconPosition='right' onClick={() => showSuccessToast('clocked in!')}>
-            Clock in
+            Clock ins
           </Button>
 
           <Menu.Root unmountOnExit lazyMount>
@@ -117,7 +119,7 @@ const adminNavLinks: NavLink[] = [
 ];
 
 const userNavLinks: NavLink[] = [
-  { label: 'My HR', url: '/user/hr', hasDropdown: true },
+  { label: 'My HR', url: '/user/my-hr', hasDropdown: true },
   { label: 'Performance', url: '/user/performance', hasDropdown: true },
   { label: 'Learning & Growth', url: '/user/learning-and-growth' },
   { label: 'Documents', url: '/user/documents', hasDropdown: true },

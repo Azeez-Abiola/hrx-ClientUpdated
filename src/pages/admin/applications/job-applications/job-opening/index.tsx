@@ -15,7 +15,7 @@ const JobOpening = () => {
       onValueChange={(activeTab) => setActiveTab(activeTab.value)}
       lazyMount
       unmountOnExit
-      variant='line'
+      variant='plain'
     >
       <PageBreadcrumb my={4} items={[
         { label: 'Job Applications', to: '/admin/applications/job-applications' },

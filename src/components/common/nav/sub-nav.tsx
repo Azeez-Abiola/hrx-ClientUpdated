@@ -145,3 +145,30 @@ export const CompanyNav = () => {
 
   return <SubNav activeTab={getActiveTab()} modules={companyModules} bg='#0C111D' justify='start' />;
 }
+
+
+export const MyHRNav = () => {
+  const { pathname } = useLocation();
+  const getActiveTab = () => {
+    if (pathname.includes('/user/my-hr/leave-management')) return 'leave-management';
+    if (pathname.includes('/user/my-hr/payslips')) return 'payslips';
+    if (pathname.includes('/user/my-hr/benefits')) return 'benefits';
+    if (pathname.includes('/user/my-hr/holidays')) return 'holidays';
+    if (pathname.includes('/user/my-hr/ats')) return 'ats';
+    if (pathname.includes('/user/my-hr/approvals')) return 'approvals';
+    return 'leave-management';
+  };
+
+  const activeTab = getActiveTab();
+
+  const myHRModules = [
+    { label: 'Leave Management', value: 'leave-management', url: '/user/my-hr/leave-management' },
+    { label: 'Payslips', value: 'payslips', url: '/user/my-hr/payslips' },
+    { label: 'Benefits', value: 'benefits', url: '/user/my-hr/benefits' },
+    { label: 'Holidays', value: 'holidays', url: '/user/my-hr/holidays' },
+    { label: 'ATS', value: 'ats', url: '/user/my-hr/ats' },
+    { label: 'Approvals', value: 'approvals', url: '/user/my-hr/approvals' },
+  ]
+
+  return <SubNav activeTab={activeTab} modules={myHRModules} bg='#0C111D' justify='start' />;
+}

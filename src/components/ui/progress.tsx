@@ -30,6 +30,7 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function
 export const ProgressRoot = ChakraProgress.Root
 export const ProgressValueText = ChakraProgress.ValueText
 
+
 export interface ProgressLabelProps extends ChakraProgress.LabelProps {
   info?: React.ReactNode
 }

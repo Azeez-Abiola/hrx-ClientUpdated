@@ -83,6 +83,14 @@ export interface Department {
   description: string;
 }
 
+export interface Handover {
+  checklist: string;
+  timeline: string;
+  department: string;
+  assignee: Applicant | Employee;
+  status: 'in-progress' | 'done';
+}
+
 export interface Staff {
   avatar: string;
   label: string;
@@ -141,12 +149,13 @@ export type Employee = {
   department: string;
   position: string;
   joined: string;
+  exited: string;
   workStatus: string;
 };
 
 export type Leave = {
-  employee: Employee;
-  handover: Employee;
+  employee: Applicant | Employee;
+  handover: Applicant | Employee;
   leaveType: string;
   duration: string;
   startDate: string;
@@ -156,7 +165,7 @@ export type Leave = {
 
 export type LeaveType = {
   id: number;
-  name: string;
+  label: string;
   description: string;
   accrual: string;
   splitable: string;
@@ -184,3 +193,30 @@ export type StepProps = {
   goNext?: () => void;
   goBack?: () => void;
 };
+
+export interface LeaveHistories {
+  id: number;
+  reliefOfficer: Applicant | Employee;
+  leaveType: string;
+  daysOff: number;
+  startDate: string;
+  endDate: string;
+}
+
+export interface PaySlipFiles {
+  name: string;
+  description: string;
+  billingDate: string;
+  status: 'pending' | 'paid';
+  amount: string;
+}
+
+export interface Roles {
+  position: string;
+  description: string;
+  experienceLevel: string;
+  qualifications: string;
+  vacancies: number;
+  budget: string;
+  duration: string;
+}

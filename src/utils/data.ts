@@ -1,4 +1,4 @@
-import type { Applicant, Employee, FileTypes } from './model';
+import type { Applicant, Employee, FileTypes, Handover, PaySlipFiles, Roles } from './model';
 import kareemAdetula from '@/assets/images/avatar-1.png';
 import olayemiOgunkoya from '@/assets/images/avatar-2.png';
 import confidenceLilian from '@/assets/images/avatar-3.png';
@@ -15,6 +15,49 @@ export const users = [
   '/images/boss.png',
   '/images/micheal.png',
   '/images/temara.png',
+];
+
+export const roleDatas: Roles[] = [
+  {
+    position: 'Sales & Marketing',
+    description:
+      'The Sales Executive will be responsible for driving the company’s revenue growth by identifying new business opportunities, maintaining strong client relationships, and achieving set sales targets. The role requires a dynamic individual with strong communication and negotiation skills, capable of understanding customer needs and positioning the company’s products and services effectively in the market.',
+    experienceLevel: 'Experienced',
+    qualifications: 'Bachelor’s Degree',
+    vacancies: 4,
+    budget: '₦5,400,000',
+    duration: '30th July, 2025',
+  },
+  {
+    position: 'Operations',
+    description:
+      'The Sales Executive will be responsible for driving the company’s revenue growth by identifying new business opportunities, maintaining strong client relationships, and achieving set sales targets. The role requires a dynamic individual with strong communication and negotiation skills, capable of understanding customer needs and positioning the company’s products and services effectively in the market.',
+    experienceLevel: 'Experienced',
+    qualifications: 'Bachelor’s Degree',
+    vacancies: 5,
+    budget: '₦5,400,000',
+    duration: '21st Aug, 2025',
+  },
+  {
+    position: 'Sales & Marketing',
+    description:
+      'The Sales Executive will be responsible for driving the company’s revenue growth by identifying new business opportunities, maintaining strong client relationships, and achieving set sales targets. The role requires a dynamic individual with strong communication and negotiation skills, capable of understanding customer needs and positioning the company’s products and services effectively in the market.',
+    experienceLevel: 'Experienced',
+    qualifications: 'Bachelor’s Degree',
+    vacancies: 4,
+    budget: '₦5,400,000',
+    duration: '30th July, 2025',
+  },
+  {
+    position: 'Operations',
+    description:
+      'The Sales Executive will be responsible for driving the company’s revenue growth by identifying new business opportunities, maintaining strong client relationships, and achieving set sales targets. The role requires a dynamic individual with strong communication and negotiation skills, capable of understanding customer needs and positioning the company’s products and services effectively in the market.',
+    experienceLevel: 'Experienced',
+    qualifications: 'Bachelor’s Degree',
+    vacancies: 1,
+    budget: '₦5,400,000',
+    duration: '21st Aug, 2025',
+  },
 ];
 
 export const recruiters = createListCollection({
@@ -154,6 +197,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 32,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Product Design',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -180,6 +224,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 32,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Frontend Dev',
     department: 'Legal',
     workStatus: 'Active',
@@ -205,6 +250,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 21,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Backend Dev',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -230,6 +276,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 19,
     age: 32,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Project Manager',
     department: 'Finance',
     workStatus: 'Active',
@@ -255,6 +302,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 29,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Business Tech',
     department: 'Investment',
     workStatus: 'Active',
@@ -280,6 +328,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 21,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Social Director',
     department: 'Corporate',
     workStatus: 'Active',
@@ -305,6 +354,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 19,
     age: 32,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'HR Lead',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -330,6 +380,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 29,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'CEO',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -355,6 +406,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 19,
     age: 21,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Product Design',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -380,6 +432,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 32,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Product Design',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -405,6 +458,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 30,
     age: 29,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Product Design',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -430,6 +484,7 @@ export const data: (Applicant | Employee)[] = [
     sum: 19,
     age: 21,
     joined: '27th Oct, 2025',
+    exited: '27th Oct, 2029',
     position: 'Product Design',
     department: 'Tech Hub',
     workStatus: 'Active',
@@ -482,7 +537,8 @@ export const leave = [
 export const leaveTypes = [
   {
     id: 1,
-    name: 'Compassionate Leave',
+    label: 'Compassionate Leave',
+    value: 'compassionate-leave',
     description: 'Compassionate Leave is granted for the loss of a family member.',
     accrual: 'No',
     splitable: 'No',
@@ -491,7 +547,8 @@ export const leaveTypes = [
   },
   {
     id: 2,
-    name: 'Paternity Leave',
+    label: 'Paternity Leave',
+    value: 'paternity-leave',
     description: 'Paternity Leave is granted during the occurence of a birth of a child.',
     accrual: 'No',
     splitable: 'No',
@@ -500,7 +557,8 @@ export const leaveTypes = [
   },
   {
     id: 3,
-    name: 'Annual Leave',
+    label: 'Annual Leave',
+    value: 'annual-leave',
     description: 'Annual Leave is granted for a specific period every year.',
     accrual: 'Yes',
     splitable: 'Yes',
@@ -509,7 +567,8 @@ export const leaveTypes = [
   },
   {
     id: 4,
-    name: 'Maternity Leave',
+    label: 'Maternity Leave',
+    value: 'maternity-leave',
     description: 'Maternity Leave is granted for a specific period every year.',
     accrual: 'No',
     splitable: 'No',
@@ -518,7 +577,8 @@ export const leaveTypes = [
   },
   {
     id: 5,
-    name: 'Annual Leave',
+    label: 'Annual Leave',
+    value: 'annual-leave',
     description: 'Annual Leave is granted for a specific period every year.',
     accrual: 'No',
     splitable: 'Yes',
@@ -527,7 +587,8 @@ export const leaveTypes = [
   },
   {
     id: 6,
-    name: 'Examination Leave',
+    label: 'Examination Leave',
+    value: 'examination-leave',
     description: 'Examination Leave is granted when an employee has an upcoming examinations',
     accrual: 'No',
     splitable: 'Yes',
@@ -535,7 +596,9 @@ export const leaveTypes = [
     hasAnyAllowance: 'No',
   },
 ];
-
+export const leaveType = createListCollection({
+  items: leaveTypes,
+});
 export const file: FileTypes[] = [
   {
     name: 'Consent Form.pdf',
@@ -577,4 +640,198 @@ export const file: FileTypes[] = [
     lastUpdated: 'Jan 8, 2022',
     createdBy: data[4],
   },
+];
+
+export const HandOverProcess: Handover[] = [
+  {
+    checklist:
+      'HR to notify the department to stop assigning new responsibilities to exiting staff at least three weeks before the end date.',
+    timeline: 'Three weeks to exit ',
+    department: 'Line Manager',
+    assignee: data[0],
+    status: 'in-progress',
+  },
+  {
+    checklist:
+      'HR to notify exiting staff to prepare a list of pending works and actions and submit it to the line manager.',
+    timeline: 'Three weeks to exit ',
+    department: 'Existing Staff',
+    assignee: data[1],
+    status: 'in-progress',
+  },
+  {
+    checklist: 'Line Manager and HR to assign individuals to take over the listed jobs above.',
+    timeline: 'Three weeks to exit',
+    department: 'Line Manager',
+    assignee: data[2],
+    status: 'in-progress',
+  },
+  {
+    checklist:
+      'Exiting staff to always put the assigned employees in copy of all email communications.',
+    timeline: 'Three weeks to exit ',
+    department: 'Existing Staff',
+    assignee: data[3],
+    status: 'done',
+  },
+  {
+    checklist: 'HR to schedule weekly one on one between exiting staff and handover staff.',
+    timeline: 'Three weeks to exit ',
+    department: 'HR',
+    assignee: data[4],
+    status: 'done',
+  },
+  {
+    checklist: 'Exiting staff to prepare a handover note for assigned staff.',
+    timeline: 'Two weeks to exit ',
+    department: 'Existing Staff',
+    assignee: data[5],
+    status: 'done',
+  },
+  {
+    checklist:
+      'Line manager to have a meeting with the exiting staff and assigned staff to review the handover note and ensure all tasks have been properly handed over.',
+    timeline: 'Two weeks to exit ',
+    department: 'Line Manager',
+    assignee: data[6],
+    status: 'done',
+  },
+  {
+    checklist: 'Line manager to review and approve the handover note',
+    timeline: 'Two weeks to exit ',
+    department: 'Line Manager',
+    assignee: data[7],
+    status: 'done',
+  },
+  {
+    checklist:
+      'Line Manger to sign off the approved handover note and share with HR for documentation',
+    timeline: 'One week to exit ',
+    department: 'Line Manager',
+    assignee: data[8],
+    status: 'done',
+  },
+];
+
+export const policy = [
+  { id: 1, policy: 'Hand Over Process', value: 'handover', checklist: HandOverProcess.length },
+  { id: 2, policy: 'Benefits & Payroll', value: 'payroll', checklist: 6 },
+  { id: 3, policy: 'IT & Security', value: 'it-security', checklist: 2 },
+  { id: 4, policy: 'Exit Doc', value: 'exit-doc', checklist: 1 },
+  { id: 5, policy: 'Assets Return', value: 'assets-return', checklist: 7 },
+  { id: 6, policy: 'Exit Interview', value: 'exit-interview', checklist: 3 },
+  { id: 7, policy: 'Records', value: 'records', checklist: 4 },
+  { id: 8, policy: 'Goodbye', value: 'goodbye', checklist: 2 },
+  { id: 9, policy: 'Communication', value: 'communication', checklist: 2 },
+];
+
+export const LeaveHistory = [
+  {
+    id: 1,
+    reliefOfficer: data[0],
+    leaveType: 'Maternity Leave',
+    daysOff: 40,
+    startDate: 'Jan 6, 2022',
+    endDate: 'Jan 6, 2023',
+  },
+  {
+    id: 2,
+    reliefOfficer: data[1],
+    leaveType: 'Compassionate Leave',
+    daysOff: 10,
+    startDate: 'Jan 6, 2022',
+    endDate: 'Jan 6, 2023',
+  },
+  {
+    id: 3,
+    reliefOfficer: data[2],
+    leaveType: 'Examination Leave',
+    daysOff: 50,
+    startDate: 'Jan 6, 2022',
+    endDate: 'Jan 6, 2023',
+  },
+  {
+    id: 4,
+    reliefOfficer: data[3],
+    leaveType: 'Annual Leave',
+    daysOff: 20,
+    startDate: 'Jan 6, 2022',
+    endDate: 'Jan 6, 2023',
+  },
+  {
+    id: 5,
+    reliefOfficer: data[4],
+    leaveType: 'Annual Leave',
+    daysOff: 20,
+    startDate: 'Jan 6, 2022',
+    endDate: 'Jan 6, 2023',
+  },
+  {
+    id: 6,
+    reliefOfficer: data[5],
+    leaveType: 'Sabatical Leave',
+    daysOff: 20,
+    startDate: 'Jun 6, 2022',
+    endDate: 'Jun 16, 2024',
+  },
+];
+
+export const PayslipFiles: PaySlipFiles[] = [
+  {
+    name: 'Payslip #001 - Jun 2024',
+    description: 'Jun 24, 2024',
+    billingDate: 'Jun 24, 2024',
+    status: 'paid',
+    amount: '₦1,250,000',
+  },
+  {
+    name: 'Payslip #002 - Jun 2024',
+    description: 'Jul 24, 2024',
+    billingDate: 'Jul 24, 2024',
+    status: 'paid',
+    amount: '₦1,250,000',
+  },
+  {
+    name: 'Payslip #003 - Jun 2024',
+    description: 'Aug 24, 2024',
+    billingDate: 'Aug 24, 2024',
+    status: 'paid',
+    amount: '₦1,250,000',
+  },
+  {
+    name: 'Payslip #004 - Jun 2024',
+    description: 'Sep 24, 2024',
+    billingDate: 'Sep 24, 2024',
+    status: 'paid',
+    amount: '₦1,250,000',
+  },
+  {
+    name: 'Payslip #005 - Jun 2024',
+    description: 'Oct 24, 2024',
+    billingDate: 'Oct 24, 2024',
+    status: 'paid',
+    amount: '₦1,250,000',
+  },
+  {
+    name: 'Payslip #006 - Jun 2024',
+    description: 'Nov 24, 2024',
+    billingDate: 'Nov 24, 2024',
+    status: 'paid',
+    amount: '₦1,250,000',
+  },
+];
+
+export const holidays = [
+  { date: '1 Jan (Wed)', name: "New Year's Day", status: 'Past Event' },
+  { date: '15 Jan (Wed)', name: 'Armed Forces Remembrance', status: 'Past Event' },
+  { date: '31 Mar–1 Apr (Mon–Tue)', name: 'Eid al‑Fitr', status: 'Past Event' },
+  { name: 'Good Friday', date: '18 Apr (Fri)', status: 'Past Event' },
+  { name: 'Easter Monday', date: '21 Apr (Mon)', status: 'Past Event' },
+  { name: 'Worker’s Day', date: '1 May (Thu)', status: 'Past Event' },
+  { name: 'Eid al‑Adha', date: '6 Jun & 9 Jun (Fri, Mon)', status: 'Past Event' },
+  { name: 'Democracy Day', date: '12 Jun (Thu)', status: 'Past Event' },
+  { name: 'Eid al‑Maulud', date: '5 Sep (Fri, tentative)', status: 'Upcoming' },
+  { name: 'Independence Day', date: '1 Oct (Wed)', status: 'Upcoming' },
+  { name: 'Christmas Day', date: '25 Dec (Thu)', status: 'Upcoming' },
+  { name: 'Boxing Day', date: '26 Dec (Fri)', status: 'Upcoming' },
 ];

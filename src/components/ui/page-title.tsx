@@ -10,6 +10,7 @@ interface PageTitleProps {
   spacing?: string | number;
   py?: string | number;
   mb?: string | number;
+  mt?: string | number;
 }
 
 export const PageTitle = ({
@@ -21,11 +22,12 @@ export const PageTitle = ({
   subTextColor = 'gray.500',
   spacing = 2,
   py,
-  mb
+  mb,
+  mt
 }: PageTitleProps) => {
   return (
-    <Stack gap={spacing} mb={mb} py={py} maxW='500px'>
-      <Heading fontSize={fontSize} fontWeight={fontWeight} color={titleColor} lineHeight={1.3}>
+    <Stack gap={spacing} mb={mb} mt={mt} py={py} maxW='500px'>
+      <Heading fontSize={fontSize} fontWeight={fontWeight} color={titleColor}>
         {title}
       </Heading>
       {subText && (

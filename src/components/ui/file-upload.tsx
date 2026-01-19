@@ -1,4 +1,4 @@
-import { Box, Checkbox, FileUpload, Flex, HStack, Icon, Image, Stack, Text, useFileUploadContext } from "@chakra-ui/react"
+import { Box, Checkbox, FileUpload, Flex, HStack, FormatByte, Icon, Image, Stack, Text, useFileUploadContext } from "@chakra-ui/react"
 import { FiUploadCloud } from "react-icons/fi"
 import PdfFileIcon from '@/assets/images/pdf-file-icon.png'
 import { FaImage } from "react-icons/fa";
@@ -123,7 +123,7 @@ export const FileList = () => {
                         <Image mr={2} src={PdfFileIcon} boxSize="8" />
                         <Box>
                             <Text fontSize={'sm'} fontWeight="medium">{file.name}</Text>
-                            <Text color="gray.500">{file.size} bytes </Text>
+                            <Text color="gray.500"><FormatByte value={file.size} />  </Text>
                         </Box>
 
                     </Flex>
