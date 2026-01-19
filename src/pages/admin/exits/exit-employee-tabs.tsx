@@ -3,7 +3,7 @@ import { GradientTab } from "@/components/common/tab/gradient-tab.tsx"
 import { Tabs } from "@chakra-ui/react"
 import { useColumns } from "./columns"
 import { DataTable } from "@/components/ui/data-table"
-import { handOverProcess } from "@/utils/data"
+import { HandOverProcess } from "@/utils/data"
 import { useState } from "react"
 
 
@@ -34,7 +34,7 @@ export const ExitEmployeeTabs = () => {
 const TabContents = () => {
     const columns = useColumns()
     return (
-        <DataTable my={1} data={handOverProcess} columns={columns} />
+        <DataTable my={1} data={HandOverProcess} columns={columns} />
     )
 }
 

@@ -1,14 +1,15 @@
 import { Button, DownloadCsvButton, MoreButton } from "@/components/ui/button";
 import { PageTitle } from "@/components/ui/page-title";
 import { ProgressCircle } from "@/components/ui/progress-circle";
-import { Box, Dialog, Flex, Grid, HStack, Text } from "@chakra-ui/react";
+import { Box, Flex, Grid, HStack, Text } from "@chakra-ui/react";
 import flexBg from '@/assets/bgs/gradient-bg.png';
 import { SearchInput } from "@/components/ui/search-input";
 import { DataTable } from "@/components/ui/data-table";
 import { useColumns } from "./column";
-import { leaveHistory } from "@/utils/data";
+import { LeaveHistory } from "@/utils/data";
 import { useState } from "react";
 import { RequestLeave } from "./request-leave-modal";
+import { Modal } from "@/components/ui/modal";
 
 
 export default function LeaveManagement() {
@@ -19,7 +20,7 @@ export default function LeaveManagement() {
         <>
             <HStack justify={'space-between'}>
                 <PageTitle mb={8} title="Leave Management" subText="View and manage your compensations." />
-                <Button variant={'primary'} children={'Request Leave'} onClick={() => setRequestLeave(true)} />
+                <Modal triggerVariant="primary" triggerContent="Request Leave" open={requestLeave} onOpenChange={(e) => setRequestLeave(e)} modalContent={<RequestLeave />} />
             </HStack>
             <Grid templateColumns={'repeat(2,1fr)'} gap={4}>
                 {leaves.map((leave) =>
@@ -29,11 +30,7 @@ export default function LeaveManagement() {
                         <Text ml={2} fontSize={'18px'} fontWeight={'semibold'}>{leave.name}</Text>
                     </HStack>
                     <HStack color={'#344054'}>
-                        <>
-                            <Text>{leave.daysOff}</Text>
-                            <Text>of </Text>
-                            <Text>{leave.totalDays} Day(s)</Text>
-                        </>
+                        <Text>{leave.daysOff} of {leave.totalDays} Day(s)</Text>
                         <MoreButton />
                     </HStack>
                 </Flex>))}
@@ -72,16 +69,9 @@ export default function LeaveManagement() {
 
                     </Flex>
                 </HStack>
-                <DataTable columns={columns} data={leaveHistory} />
+                <DataTable columns={columns} data={LeaveHistory} />
             </Box>
-            <Dialog.Root open={requestLeave} onOpenChange={() => setRequestLeave(!requestLeave)}>
-                <Dialog.Backdrop />
-                <Dialog.Positioner>
-                    <Dialog.Content>
-                        <RequestLeave />
-                    </Dialog.Content>
-                </Dialog.Positioner>
-            </Dialog.Root>
+
         </>
     )
 }

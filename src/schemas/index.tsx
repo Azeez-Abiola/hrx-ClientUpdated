@@ -178,6 +178,7 @@ export const updateInvoiceSchema = z.object({
   comments: inputField('Enter comments'),
 })
 
+
 export const RequestHireSchema = z.object({
   position: inputField('Enter position'),
   jobDescription: inputField('Enter job description'),

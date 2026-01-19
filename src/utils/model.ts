@@ -83,7 +83,7 @@ export interface Department {
   description: string;
 }
 
-export interface handover {
+export interface Handover {
   checklist: string;
   timeline: string;
   department: string;
@@ -194,7 +194,7 @@ export type StepProps = {
   goBack?: () => void;
 };
 
-export interface leaveHistories {
+export interface LeaveHistories {
   id: number;
   reliefOfficer: Applicant | Employee;
   leaveType: string;

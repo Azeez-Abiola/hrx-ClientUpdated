@@ -1,9 +1,9 @@
-import { handover } from "@/utils/model"
+import { Handover } from "@/utils/model"
 import { Box, Center, Circle, createListCollection, Flex, Image, Portal, Select, Text } from "@chakra-ui/react"
 import { ColumnDef } from "@tanstack/react-table"
 import { useState } from "react"
 
-export const useColumns = (): ColumnDef<handover, unknown>[] => {
+export const useColumns = (): ColumnDef<Handover, unknown>[] => {
     const statuses = createListCollection({
         items: [
             { status: 'Done', value: 'done', color: 'green.500' },

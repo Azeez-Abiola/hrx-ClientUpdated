@@ -9,7 +9,7 @@ interface FinancialBenefit {
     highlighted?: boolean;
 }
 
-export interface DataListCardsProps {
+export interface DataListCardProps {
     icon: string;
     title: string;
     subText: string;
@@ -18,11 +18,11 @@ export interface DataListCardsProps {
 }
 
 interface DataListCardData {
-    data: DataListCardsProps;
+    data: DataListCardProps;
     width?: string | number;
 }
 
-export const DataListCards = ({ data, width }: DataListCardData) => {
+export const DataListCard = ({ data, width }: DataListCardData) => {
     return (
         <Flex justify={'space-between'} direction={'column'} bg='white' w={width} border='1px solid #EAECF0' rounded='16px' px={6} py={4}>
             <Box>

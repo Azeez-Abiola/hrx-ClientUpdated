@@ -174,7 +174,13 @@ const routes: RouteObject[] = [
               { path: 'payslips', element: <Payslips /> },
               { path: 'benefits', element: <Benefits /> },
               { path: 'holidays', element: <Holidays /> },
-              { path: 'ats', children: [{ index: true, element: <ATS /> }, { path: 'request-hire', element: <RequestHire /> }] },
+              {
+                path: 'ats',
+                children: [
+                  { index: true, element: <ATS /> },
+                  { path: 'request-hire', element: <RequestHire /> }
+                ]
+              },
               { path: 'approvals', element: <Approvals /> },
             ]
           },

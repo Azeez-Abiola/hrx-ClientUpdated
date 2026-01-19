@@ -20,18 +20,18 @@ export default function PolicyDocuments() {
             <Divider />
             <HStack justifyContent={'space-between'}>
                 <PageTitle title="Policies" fontSize={'18px'} />
-                <HStack>
+                <HStack gap={3}>
                     <SearchInput />
-                    <Button className='bg-white ml-3' icon={<LuListFilter />} variant='ghost' children='Filters' />
+                    <Button icon={<LuListFilter />} variant='outline' children='Filters' />
                 </HStack>
             </HStack >
             <DataTable columns={policyColumns} data={policy} />
             <Box bg="white" mt={4} border="1px solid #EAECF0" rounded="16px" px={0} py={4}>
                 <HStack px={6} py={5} borderBottom={'1px solid #EAECF0'} justifyContent={'space-between'}>
                     <PageTitle fontSize={'18px'} title='Created Documents' subText='Files and assets that have been attached to this project.' />
-                    <Flex>
+                    <Flex gap={3}>
                         <SearchInput />
-                        <Button className='bg-white ml-3' icon={<LuListFilter />} variant='ghost' children='Filters' />
+                        <Button icon={<LuListFilter />} variant='outline' children='Filters' />
                     </Flex>
                 </HStack>
                 <Box>

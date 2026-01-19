@@ -1,10 +1,10 @@
 
 import { Avatar } from "@/components/ui/avatar";
-import { leaveHistories } from "@/utils/model";
+import { LeaveHistories } from "@/utils/model";
 import { HStack, Stack } from "@chakra-ui/react";
 import { ColumnDef } from "@tanstack/react-table"
 
-export const useColumns = (): ColumnDef<leaveHistories, unknown>[] => {
+export const useColumns = (): ColumnDef<LeaveHistories, unknown>[] => {
     return [
         {
             accessorKey: 'leaveType',

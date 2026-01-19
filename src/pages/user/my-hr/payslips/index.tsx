@@ -1,6 +1,5 @@
-import { Button } from "@/components/ui/button";
 import { PageTitle } from "@/components/ui/page-title";
-import { Box, Dialog, Flex, HStack, Image, Text } from "@chakra-ui/react";
+import { Box, Flex, HStack, Image, Text } from "@chakra-ui/react";
 import flexBg from '@/assets/bgs/gradient-bg.png';
 import { DataTable } from "@/components/ui/data-table";
 import { PayslipFiles } from "@/utils/data";
@@ -8,9 +7,11 @@ import { useColumns } from "./columns";
 import { useState } from "react";
 import { UpdateAccountFormData } from "@/schemas";
 import { UploadInvoice } from "./upload-invoice";
+import { Modal } from "@/components/ui/modal";
+import { UpdateAccountForm } from "./update-account";
+import { PayslipRequest } from "./modal";
 export default function Payslips() {
     const columns = useColumns()
-    const [openModal, setOpenModal] = useState(false)
 
     const [setAccount, setSetAccount] = useState<UpdateAccountFormData>({
         accountName: AccountDetails.accountName,
@@ -37,7 +38,7 @@ export default function Payslips() {
                                 <Text>{setAccount.accountNumber}</Text>
                             </Box>
                         </HStack>
-                        <Button variant={'outline'} onClick={() => setOpenModal(true)} children={'Edit'} />
+                        <Modal triggerContent={'Edit'} triggerVariant={'outline'} modalContent={<UpdateAccountForm />} />
                     </HStack>
                 </Box>
             </Flex>
@@ -54,21 +55,14 @@ export default function Payslips() {
                 mt={8}
             >
                 <PageTitle title="Send in your Invoice" titleColor="white" subTextColor="white" subText='This is scheduled to be sent monthly between the 10th and 15th' />
-                <Button variant={'outline'} children={`Submit Invoice >`} />
+                <Modal triggerContent={'Upload Invoice'} triggerVariant={'outline'} modalContent={<UploadInvoice />} />
             </Flex>
             <HStack mt={8} justify={'space-between'}>
                 <PageTitle title="Payment History" fontSize={'18px'} subText="List of all the payslips requested" />
-                <Button variant={'outline'} children={'Request Payslip'} />
+                <Modal triggerContent={'Request Payslip'} triggerVariant={'outline'} modalContent={<PayslipRequest />} />
             </HStack>
             <DataTable columns={columns} data={PayslipFiles} />
-            <Dialog.Root open={openModal} onOpenChange={() => setOpenModal(!openModal)}>
-                <Dialog.Backdrop />
-                <Dialog.Positioner>
-                    <Dialog.Content>
-                        <UploadInvoice />
-                    </Dialog.Content>
-                </Dialog.Positioner>
-            </Dialog.Root>
+
         </>
     )
 }

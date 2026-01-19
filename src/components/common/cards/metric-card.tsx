@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Badge, Box, Flex, HStack, Image, Skeleton, Stack, Text } from '@chakra-ui/react';
-import { Button, MoreButton } from '@/components/ui/button';
+import { Button, ButtonVariant, MoreButton } from '@/components/ui/button';
 import { UserAvatars } from '@/components/collection/user-avatars';
 import graph from '/icons/graph.svg';
 import { LuArrowRight } from 'react-icons/lu';
@@ -8,6 +8,7 @@ import greenArrow from "/icons/arrow-green.svg";
 import { cn } from '@/utils/lib';
 import { useNavigate } from 'react-router-dom';
 import { CgCalendar } from 'react-icons/cg';
+import { Modal } from '@/components/ui/modal';
 export interface CardProps {
   icon?: string;
   title?: string;
@@ -18,6 +19,10 @@ export interface CardProps {
   users?: string[];
   button?: boolean;
   buttonText?: string;
+  modal?: boolean;
+  modalTriggerContent?: string;
+  modalContent?: React.ReactNode;
+  modalButtonVariant?: ButtonVariant
   badge?: boolean;
   menu?: boolean;
   link?: boolean;
@@ -155,6 +160,14 @@ const MetricCard = ({ cardData, defaultWidth = 'full', loading = false }: Metric
                       {card.buttonText}
                     </Button>
                   </div>
+                )}
+
+                {card.modal && (
+                  <Modal
+                    triggerContent={card.modalTriggerContent}
+                    modalContent={card.modalContent}
+                    triggerVariant={card.modalButtonVariant || 'primary'}
+                  />
                 )}
 
                 {card.badge && <Badge />}

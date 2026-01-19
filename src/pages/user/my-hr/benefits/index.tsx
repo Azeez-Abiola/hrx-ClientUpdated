@@ -1,23 +1,22 @@
-import { DataListCards, DataListCardsProps } from "@/components/common/cards/data-list-cards";
+import { DataListCard, DataListCardProps } from "@/components/common/cards/data-list-cards";
 import MetricCard, { CardProps } from "@/components/common/cards/metric-card";
-import DateRangePicker from "@/components/ui/date-range-picker";
+import { DatePicker } from "@/components/ui/date-picker";
 import { PageTitle } from "@/components/ui/page-title";
 import { Flex } from "@chakra-ui/react";
-
 export default function Benefits() {
+
     return (
         <>
             <PageTitle mb={6} title="Benefits" />
             <MetricCard defaultWidth={'1216px'} cardData={cardData} />
             <Flex my={3} mt={6} gap={3}>
-                <DataListCards width={'30%'} data={FinancialBenefit} />
-                <DataListCards width={'70%'} data={HealthWellnessBenefits} />
+                <DataListCard width={'30%'} data={FinancialBenefit} />
+                <DataListCard width={'70%'} data={HealthWellnessBenefits} />
             </Flex>
             <Flex my={3} gap={3}>
-                <DataListCards width={'70%'} data={LifestyleWorkFlexibility} />
-                <DataListCards width={'30%'} data={CareerDevelopment} />
+                <DataListCard width={'70%'} data={LifestyleWorkFlexibility} />
+                <DataListCard width={'30%'} data={CareerDevelopment} />
             </Flex>
-            <DateRangePicker value={{ startDate: '', endDate: '' }} onChange={() => { }} />
         </>
     )
 }
@@ -40,15 +39,17 @@ const cardData: CardProps[] = [
     {
         icon: '/icons/health.svg',
         title: 'Next Health Check-up',
-        button: true,
-        buttonText: 'Change Date',
+        modal: true,
+        modalTriggerContent: 'Change Date',
+        modalContent: <DatePicker />,
+        modalButtonVariant: 'outline',
         date: '27th Oct 2023',
         isDateHighlighted: true,
         menu: true
     }
 ]
 
-const FinancialBenefit: DataListCardsProps = {
+const FinancialBenefit: DataListCardProps = {
     icon: '/icons/briefcase-add.svg',
     title: 'Financial Benefits',
     subText: 'Your salary, bonuses, and other monetary perks.',
@@ -79,7 +80,7 @@ const FinancialBenefit: DataListCardsProps = {
     buttonText: 'Download Payslip'
 }
 
-const HealthWellnessBenefits: DataListCardsProps = {
+const HealthWellnessBenefits: DataListCardProps = {
     icon: '/icons/health.svg',
     title: 'Health & Wellness Benefits',
     subText: 'Stay healthy with our medical and wellness programs.',
@@ -109,7 +110,7 @@ const HealthWellnessBenefits: DataListCardsProps = {
     buttonText: 'Contact Medical Service'
 }
 
-const LifestyleWorkFlexibility: DataListCardsProps = {
+const LifestyleWorkFlexibility: DataListCardProps = {
     icon: '/icons/briefcase-add.svg',
     title: 'Lifestyle & Work Flexibility',
     subText: 'Enjoy work-life balance and extra perks.',
@@ -135,7 +136,7 @@ const LifestyleWorkFlexibility: DataListCardsProps = {
     buttonText: 'Request Leave'
 }
 
-const CareerDevelopment: DataListCardsProps = {
+const CareerDevelopment: DataListCardProps = {
     icon: '/icons/briefcase-star.svg',
     title: 'Career Development',
     subText: 'Opportunities to grow your skills and career.',

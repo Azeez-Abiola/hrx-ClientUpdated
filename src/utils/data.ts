@@ -1,4 +1,4 @@
-import type { Applicant, Employee, FileTypes, handover, PaySlipFiles, Roles } from './model';
+import type { Applicant, Employee, FileTypes, Handover, PaySlipFiles, Roles } from './model';
 import kareemAdetula from '@/assets/images/avatar-1.png';
 import olayemiOgunkoya from '@/assets/images/avatar-2.png';
 import confidenceLilian from '@/assets/images/avatar-3.png';
@@ -642,7 +642,7 @@ export const file: FileTypes[] = [
   },
 ];
 
-export const handOverProcess: handover[] = [
+export const HandOverProcess: Handover[] = [
   {
     checklist:
       'HR to notify the department to stop assigning new responsibilities to exiting staff at least three weeks before the end date.',
@@ -714,7 +714,7 @@ export const handOverProcess: handover[] = [
 ];
 
 export const policy = [
-  { id: 1, policy: 'Hand Over Process', value: 'handover', checklist: handOverProcess.length },
+  { id: 1, policy: 'Hand Over Process', value: 'handover', checklist: HandOverProcess.length },
   { id: 2, policy: 'Benefits & Payroll', value: 'payroll', checklist: 6 },
   { id: 3, policy: 'IT & Security', value: 'it-security', checklist: 2 },
   { id: 4, policy: 'Exit Doc', value: 'exit-doc', checklist: 1 },
@@ -725,7 +725,7 @@ export const policy = [
   { id: 9, policy: 'Communication', value: 'communication', checklist: 2 },
 ];
 
-export const leaveHistory = [
+export const LeaveHistory = [
   {
     id: 1,
     reliefOfficer: data[0],
