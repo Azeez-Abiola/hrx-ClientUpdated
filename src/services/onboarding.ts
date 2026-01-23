@@ -24,5 +24,5 @@ export interface InsuranceDataPayload {
 }
 
 export const uploadInsuranceData = (payload: InsuranceDataPayload) => {
-    return http.post(endpoints.uploadInsuranceData, payload);
+    return http.put(endpoints.uploadInsuranceData, payload);
 };

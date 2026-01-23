@@ -8,6 +8,11 @@ import { FileUploadInput } from "@/components/ui/file-upload";
 import { StepProps } from "@/utils/model";
 import { FiPlus, FiTrash2 } from "react-icons/fi";
 
+import { useMutation } from "@tanstack/react-query";
+import { uploadInsuranceData } from "@/services/onboarding";
+import { showErrorToast, showSuccessToast } from "@/components/ui/toast";
+import { formatErrorMessage } from "@/utils/lib";
+
 type Nominee = {
   fullName: string;
   relationship: string;
@@ -93,9 +98,19 @@ export const LifeInsurance = ({ goBack, goNext }: StepProps) => {
     name: "nominees",
   });
 
+  const mutation = useMutation({
+    mutationFn: uploadInsuranceData,
+    onSuccess: () => {
+      showSuccessToast("Life insurance data uploaded successfully!");
+      goNext?.();
+    },
+    onError: (error: any) => {
+      showErrorToast(formatErrorMessage(error));
+    }
+  });
+
   const onSubmit = (data: LifeInsuranceFormValues) => {
-    console.log(data);
-    goNext?.();
+    mutation.mutate(data);
   };
 
   return (
@@ -138,7 +153,13 @@ export const LifeInsurance = ({ goBack, goNext }: StepProps) => {
       <Divider />
       <Flex justify='flex-end' gap={3} mt={4}>
         <Button variant='outline' children='Back' onClick={goBack} />
-        <Button children='Next' type="submit" onClick={handleSubmit(onSubmit)} />
+        <Button
+          children='Next'
+          type="submit"
+          onClick={handleSubmit(onSubmit)}
+          disabled={mutation.isPending}
+          loading={mutation.isPending}
+        />
       </Flex>
     </>
   )
