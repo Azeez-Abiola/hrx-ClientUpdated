@@ -13,6 +13,7 @@ export const SearchInput = () => {
         border='1px solid #D0D5DD'
         bg='white'
         boxShadow='xs'
+        id='search'
       />
     </InputGroup>
   );

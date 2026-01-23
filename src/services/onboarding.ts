@@ -1,28 +1,14 @@
 import http from "./http";
 import endpoints from "./endpoints";
+import { EmergencyContactFormData, LifeInsuranceFormData } from "@/schemas/onboarding";
 
-export interface BiodataPayload {
+type LifeInsuranceDataPayload = LifeInsuranceFormData;
+type EmergencyContactDataPayload = EmergencyContactFormData;
 
-}
+export const uploadEmergencyContactData = (payload: EmergencyContactDataPayload) => {
+    return http.put(endpoints.uploadEmergencyContact, payload);
+};
 
-export interface BankingInfoPayload {
-
-}
-
-export interface EmergencyContactPayload {
-
-}
-
-export interface InsuranceNominee {
-    fullName: string;
-    relationship: string;
-    percentage: number;
-}
-
-export interface InsuranceDataPayload {
-    nominees: InsuranceNominee[];
-}
-
-export const uploadInsuranceData = (payload: InsuranceDataPayload) => {
+export const uploadInsuranceData = (payload: LifeInsuranceDataPayload) => {
     return http.put(endpoints.uploadInsuranceData, payload);
 };
