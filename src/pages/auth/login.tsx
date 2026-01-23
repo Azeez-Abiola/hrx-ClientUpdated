@@ -20,6 +20,7 @@ import { clearStoredCredentials, getStoredCredentials, loginUser, loginAsGuest, 
 import { storeUserToken, storeRefreshToken } from '@/services/cookies';
 import { setAuthTokenHeader } from '@/services/http';
 import { formatErrorMessage } from '@/utils/lib';
+import { Copyright } from '@/components/common/footer';
 
 const Login: React.FC = () => {
   const isOnboarding = window.location.pathname === '/onboarding/login';
@@ -147,7 +148,6 @@ const Login: React.FC = () => {
                   />
 
                   {!isOnboarding && (
-
                     <HStack justify='space-between' py={2}>
                       <Controller
                         control={control}
@@ -197,7 +197,7 @@ const Login: React.FC = () => {
               </form>
 
               <Center className='absolute bottom-8'>
-                <span className='text-[#667085]'>&copy; {new Date().getFullYear()} 1879 Tech Hub. All rights reserved.</span>
+                <Copyright />
               </Center>
             </Box>
           </Flex>

@@ -1,11 +1,12 @@
-import { useForm } from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
 import { PageTitle } from "@/components/ui/page-title"
 import { Divider } from "@/components/ui/divider"
 import { RHFInput } from "@/components/ui/rhf-fields";
-import { Flex, HStack, Stack, Text } from "@chakra-ui/react";
+import { Flex, HStack, IconButton, Stack, Text } from "@chakra-ui/react";
 import { Button } from "@/components/ui/button";
 import { FileUploadInput } from "@/components/ui/file-upload";
 import { StepProps } from "@/utils/model";
+import { FiPlus, FiTrash2 } from "react-icons/fi";
 
 type Nominee = {
   fullName: string;
@@ -20,18 +21,31 @@ type LifeInsuranceFormValues = {
 type NomineeSectionProps = {
   index: number;
   control: any;
+  onRemove?: () => void;
 };
 
-const NomineeSection: React.FC<NomineeSectionProps> = ({ index, control }) => {
+const NomineeSection: React.FC<NomineeSectionProps> = ({ index, control, onRemove }) => {
   const label = `Nominee ${index + 1}`;
   const baseName = `nominees.${index}`;
 
   return (
     <>
-      <HStack justify="space-between">
-        <Text className="text-dark font-medium text-sm">
-          {label}
-        </Text>
+      <HStack justify="space-between" align="start">
+        <HStack gap={4}>
+          <Text className="text-dark font-medium text-sm">
+            {label}
+          </Text>
+          {onRemove && (
+            <IconButton
+              variant="plain"
+              size="xs"
+              onClick={onRemove}
+              className="p-1 min-w-0 h-auto text-red-500 hover:text-red-700"
+            >
+              <FiTrash2 />
+            </IconButton>
+          )}
+        </HStack>
         <Stack gap={3}>
           <RHFInput
             label="Full Name"
@@ -64,16 +78,24 @@ const NomineeSection: React.FC<NomineeSectionProps> = ({ index, control }) => {
 export const LifeInsurance = ({ goBack, goNext }: StepProps) => {
   const { control, handleSubmit } = useForm<LifeInsuranceFormValues>({
     defaultValues: {
-      nominees: Array(5).fill({
-        fullName: "",
-        relationship: "",
-        percentage: 0,
-      }),
+      nominees: [
+        {
+          fullName: "",
+          relationship: "",
+          percentage: 0,
+        },
+      ],
     },
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "nominees",
   });
 
   const onSubmit = (data: LifeInsuranceFormValues) => {
     console.log(data);
+    goNext?.();
   };
 
   return (
@@ -87,13 +109,27 @@ export const LifeInsurance = ({ goBack, goNext }: StepProps) => {
       <Divider />
 
       <form onSubmit={handleSubmit(onSubmit)}>
-        {Array.from({ length: 5 }).map((_, index) => (
-          <NomineeSection key={index} index={index} control={control} />
-        ))}
+        <Stack gap={2}>
+          {fields.map((field, index) => (
+            <NomineeSection
+              key={field.id}
+              index={index}
+              control={control}
+              onRemove={fields.length > 1 ? () => remove(index) : undefined}
+            />
+          ))}
+          <Button
+            className="w-fit"
+            icon={<FiPlus />}
+            onClick={() => append({ fullName: "", relationship: "", percentage: 0 })}
+          >
+            Add Nominee
+          </Button>
+        </Stack>
       </form>
-      <Text className="text-dark py-2">
+      <Text className="text-dark py-4">
         In the proportion(s) indicated against the name of each nominee if more than ONE person is named
-        And I request the Trustee to record this nomination as my wish.
+        and I request the Trustee to record this nomination as my wish.
       </Text>
       <HStack justify='space-between'>
         <Text className='text-dark font-medium text-sm'>Attach your signature for consent and authorization</Text>
@@ -102,7 +138,7 @@ export const LifeInsurance = ({ goBack, goNext }: StepProps) => {
       <Divider />
       <Flex justify='flex-end' gap={3} mt={4}>
         <Button variant='outline' children='Back' onClick={goBack} />
-        <Button children='Next' onClick={goNext} />
+        <Button children='Next' type="submit" onClick={handleSubmit(onSubmit)} />
       </Flex>
     </>
   )

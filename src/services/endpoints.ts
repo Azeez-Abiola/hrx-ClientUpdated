@@ -6,13 +6,18 @@ const endpoints = {
   userSessions: (id: string) => `/users/${id}/sessions`,
   getDepartments: '/department',
   createDepartment: '/department',
-  getPerformanceMetrics: '/performance/dashboard'
+  getPerformanceMetrics: '/performance/dashboard',
 
   // ***EMPLOYEE***
 
 
-  // ***GUEST***
-
+  // ***ONBOARDING/GUEST***
+  uploadBiodata: '/users/biodata',
+  signDataConsent: '/users/data-consent',
+  uploadBankingInfo: '/users/banking-information',
+  uploadEmergencyContact: '/users/emergency-contact',
+  signMedicalConsent: '/users/medical-consent',
+  uploadInsuranceData: '/users/insurance-data',
 };
 
 export default endpoints;

@@ -239,8 +239,6 @@ const routes: RouteObject[] = [
       },
     ],
   },
-  { path: '*', element: <NotFound /> },
-  { path: '/unauthorized', element: <Unauthorized /> },
   {
     path: '/onboarding',
     // element: <ProtectedRoute allowedRoles={['guest']} />,
@@ -250,6 +248,8 @@ const routes: RouteObject[] = [
       { path: 'start', element: <Onboarding /> },
     ],
   },
+  { path: '*', element: <NotFound /> },
+  { path: '/unauthorized', element: <Unauthorized /> },
 ];
 
 export default routes;
