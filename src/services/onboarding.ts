@@ -4,6 +4,32 @@ import { EmergencyContactFormData, LifeInsuranceFormData } from '@/schemas/onboa
 
 type LifeInsuranceDataPayload = LifeInsuranceFormData;
 type EmergencyContactDataPayload = EmergencyContactFormData;
+export interface BiodataPayload {
+  profilePicture: File;
+  signature: File;
+  otherNames: string;
+  surname: string;
+  homeAddress: string;
+  phoneNumber: string;
+  sex: string;
+  email: string;
+  dateOfBirth: Date;
+  nationality: string;
+  stateOfOrigin: string;
+  maritalStatus: string;
+  dateOfMarriage: string;
+  spouseName: string;
+  numberOfChildren: string;
+  nextOfKin: {}[];
+  disability: string;
+  heightInMetres: number;
+  weightInKilograms: number;
+  isConflicted: boolean;
+  conflictDetails: string;
+  relationshipWithConflictedEntity: string;
+  convictionDetails: string;
+  referees: {}[];
+}
 
 export interface BiodataPayload {
   profilePicture: File;
