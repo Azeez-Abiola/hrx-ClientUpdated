@@ -62,11 +62,13 @@ axiosInstance.interceptors.response.use(
 
     const statusCode = error.response?.status;
     const message = error.response?.data?.message;
+    const isAuthRequest = originalRequest?.url?.includes("/auth/login");
     const needsRefresh =
       (statusCode === 401 || statusCode === 403 ||
-        /unauthoriz|invalid|expired/i.test(String(message))) &&
+        /unauthorized|invalid|expired/i.test(String(message))) &&
       !originalRequest._retry &&
-      !originalRequest?.url?.includes("/auth/refresh-token");
+      !originalRequest?.url?.includes("/auth/refresh-token") &&
+      !isAuthRequest;
 
     if (originalRequest?.url?.includes("/auth/refresh-token")) {
       clearAuthTokens();

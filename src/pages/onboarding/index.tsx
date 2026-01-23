@@ -29,18 +29,11 @@ const formTabs: FormTab[] = [
   { label: 'Documents', value: 'documents', component: <Documents /> }
 ];
 
+import useOnboardingStore from "@/store/onboarding";
+
 const Onboarding = () => {
-  const [activeTab, setActiveTab] = React.useState("bio-data");
-
-  const getNext = (currentValue: string) => {
-    const index = formTabs.findIndex(t => t.value === currentValue);
-    return formTabs[index + 1]?.value ?? null;
-  };
-
-  const getPrev = (currentValue: string) => {
-    const index = formTabs.findIndex(t => t.value === currentValue);
-    return formTabs[index - 1]?.value ?? null;
-  };
+  const { currentStep, setStep, nextStep, prevStep } = useOnboardingStore();
+  const activeTabValue = formTabs[currentStep]?.value || formTabs[0].value;
 
   return (
     <DesktopGuard>
@@ -59,8 +52,11 @@ const Onboarding = () => {
 
         <Box py={6}>
           <Tabs.Root
-            value={activeTab}
-            onValueChange={(details) => setActiveTab(details.value)}
+            value={activeTabValue}
+            onValueChange={(details) => {
+              const index = formTabs.findIndex(t => t.value === details.value);
+              if (index !== -1) setStep(index);
+            }}
             orientation="vertical"
             variant='plain'
             gap={10}
@@ -94,14 +90,8 @@ const Onboarding = () => {
                       goBack?: () => void;
                     }>,
                     {
-                      goNext: () => {
-                        const next = getNext(tab.value);
-                        if (next) setActiveTab(next);
-                      },
-                      goBack: () => {
-                        const prev = getPrev(tab.value);
-                        if (prev) setActiveTab(prev);
-                      }
+                      goNext: nextStep,
+                      goBack: prevStep
                     }
                   )}
                 </AnimatedTabContent>
