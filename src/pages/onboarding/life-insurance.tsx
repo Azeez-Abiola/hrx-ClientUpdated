@@ -1,8 +1,8 @@
-import { useFieldArray, useForm } from "react-hook-form";
+import { Controller, useFieldArray, useForm, Resolver } from "react-hook-form";
 import { PageTitle } from "@/components/ui/page-title"
 import { Divider } from "@/components/ui/divider"
 import { RHFInput } from "@/components/ui/rhf-fields";
-import { Flex, HStack, IconButton, Stack, Text } from "@chakra-ui/react";
+import { Box, Flex, HStack, IconButton, Stack, Text } from "@chakra-ui/react";
 import { Button } from "@/components/ui/button";
 import { FileUploadInput } from "@/components/ui/file-upload";
 import { StepProps } from "@/utils/model";
@@ -12,16 +12,9 @@ import { useMutation } from "@tanstack/react-query";
 import { uploadInsuranceData } from "@/services/onboarding";
 import { showErrorToast, showSuccessToast } from "@/components/ui/toast";
 import { formatErrorMessage } from "@/utils/lib";
-
-type Nominee = {
-  fullName: string;
-  relationship: string;
-  percentage: number;
-};
-
-type LifeInsuranceFormValues = {
-  nominees: Nominee[];
-};
+import { zodResolver } from "@hookform/resolvers/zod";
+import { LifeInsuranceSchema, LifeInsuranceFormData } from "@/schemas/onboarding";
+import useOnboardingStore from "@/store/onboarding";
 
 type NomineeSectionProps = {
   index: number;
@@ -72,6 +65,8 @@ const NomineeSection: React.FC<NomineeSectionProps> = ({ index, control, onRemov
             name={`${baseName}.percentage`}
             control={control}
             type="number"
+            placeholder="0"
+            endElement={"%"}
           />
         </Stack>
       </HStack>
@@ -81,21 +76,21 @@ const NomineeSection: React.FC<NomineeSectionProps> = ({ index, control, onRemov
 };
 
 export const LifeInsurance = ({ goBack, goNext }: StepProps) => {
-  const { control, handleSubmit } = useForm<LifeInsuranceFormValues>({
+  const { onboardingData } = useOnboardingStore();
+
+  const { control, handleSubmit } = useForm<LifeInsuranceFormData>({
+    resolver: zodResolver(LifeInsuranceSchema) as Resolver<LifeInsuranceFormData>,
     defaultValues: {
-      nominees: [
-        {
-          fullName: "",
-          relationship: "",
-          percentage: 0,
-        },
-      ],
+      insuranceNominees: onboardingData.lifeInsurance?.insuranceNominees?.length
+        ? onboardingData.lifeInsurance.insuranceNominees
+        : [{ fullName: "", relationship: "", percentage: 0 }],
+      signature: onboardingData.lifeInsurance?.signature || null,
     },
   });
 
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "nominees",
+    name: "insuranceNominees",
   });
 
   const mutation = useMutation({
@@ -109,12 +104,12 @@ export const LifeInsurance = ({ goBack, goNext }: StepProps) => {
     }
   });
 
-  const onSubmit = (data: LifeInsuranceFormValues) => {
+  const onSubmit = (data: LifeInsuranceFormData) => {
     mutation.mutate(data);
   };
 
   return (
-    <>
+    <form onSubmit={handleSubmit(onSubmit)}>
       <PageTitle title='Life Insurance Nomination Form' subText='Carefully read and fill in the correct details.' fontWeight='medium' />
       <Divider />
       <Text className="text-dark py-2">
@@ -123,44 +118,56 @@ export const LifeInsurance = ({ goBack, goNext }: StepProps) => {
       </Text>
       <Divider />
 
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Stack gap={2}>
-          {fields.map((field, index) => (
-            <NomineeSection
-              key={field.id}
-              index={index}
-              control={control}
-              onRemove={fields.length > 1 ? () => remove(index) : undefined}
-            />
-          ))}
-          <Button
-            className="w-fit"
-            icon={<FiPlus />}
-            onClick={() => append({ fullName: "", relationship: "", percentage: 0 })}
-          >
-            Add Nominee
-          </Button>
-        </Stack>
-      </form>
+      <Stack gap={2}>
+        {fields.map((field, index) => (
+          <NomineeSection
+            key={field.id}
+            index={index}
+            control={control}
+            onRemove={fields.length > 1 ? () => remove(index) : undefined}
+          />
+        ))}
+        <Button
+          type="button"
+          variant="ghost"
+          className="w-fit"
+          icon={<FiPlus />}
+          onClick={() => append({ fullName: "", relationship: "", percentage: 0 })}
+        >
+          Add Nominee
+        </Button>
+      </Stack>
+
       <Text className="text-dark py-4">
         In the proportion(s) indicated against the name of each nominee if more than ONE person is named
         and I request the Trustee to record this nomination as my wish.
       </Text>
       <HStack justify='space-between'>
         <Text className='text-dark font-medium text-sm'>Attach your signature for consent and authorization</Text>
-        <FileUploadInput orientation="vertical" w='500px' />
+        <Controller
+          name="signature"
+          control={control}
+          render={({ field }) => (
+            <Box w="500px">
+              <FileUploadInput
+                orientation="vertical"
+                w='full'
+                onFileChange={field.onChange}
+              />
+            </Box>
+          )}
+        />
       </HStack>
       <Divider />
       <Flex justify='flex-end' gap={3} mt={4}>
-        <Button variant='outline' children='Back' onClick={goBack} />
+        <Button variant='outline' onClick={goBack} children='Back' />
         <Button
           children='Next'
           type="submit"
-          onClick={handleSubmit(onSubmit)}
           disabled={mutation.isPending}
           loading={mutation.isPending}
         />
       </Flex>
-    </>
-  )
-}
+    </form>
+  );
+};

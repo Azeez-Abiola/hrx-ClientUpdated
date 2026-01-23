@@ -12,11 +12,15 @@ interface UploadProps {
     h?: string | number;
     labelWidth?: string | number;
     placeholder?: string;
+    onFileChange?: (file: File | null) => void;
 }
-export const FileUploadInput: React.FC<UploadProps> = ({ label, w = '100%', mr, labelWidth, orientation = 'horizontal' }) => {
+export const FileUploadInput: React.FC<UploadProps> = ({ label, w = '100%', mr, labelWidth, orientation = 'horizontal', onFileChange }) => {
     return (
         <div className={`w-${w}  flex flex-col justify-center items-center`}>
-            <FileUpload.Root maxFiles={10} >
+            <FileUpload.Root
+                maxFiles={1}
+                onFileChange={(details) => onFileChange?.(details.acceptedFiles[0] || null)}
+            >
                 <FileUpload.HiddenInput />
                 <Flex
                     direction={orientation === 'vertical' ? 'column' : 'row'}

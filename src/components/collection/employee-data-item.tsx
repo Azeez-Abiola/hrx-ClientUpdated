@@ -3,7 +3,6 @@ import { Box, HStack, Stack, Text } from '@chakra-ui/react';
 import { RHFInput, RHFSelect, RHFTextarea } from '../ui/rhf-fields';
 import { FiCopy } from 'react-icons/fi';
 import { Divider } from '../ui/divider';
-import { InputGroup } from '../ui/input-group';
 
 interface BioDataItemProps {
   label: string;
@@ -22,17 +21,20 @@ const SocialProfiles = ({ links }: { links: string[] }) => {
   return (
     <Stack>
       {links.map((link, i) => (
-        <InputGroup
+        <RHFInput
           key={i}
+          readOnly
+          value={link}
+          name={link}
+          control={control!}
+          width='500px'
           endElement={
             <HStack className='flex font-semibold'>
               <FiCopy />
               Copy
             </HStack>
           }
-        >
-          <RHFInput readOnly value={link} name={link} control={control!} width='500px' />
-        </InputGroup>
+        />
       ))}
     </Stack>
   );

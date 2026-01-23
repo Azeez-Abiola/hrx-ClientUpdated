@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Control, FieldPath, FieldValues, Controller, useController } from 'react-hook-form';
 import { Field, Select, Portal, Text, Input, NumberInput, Textarea, Box, useSelectContext, Flex, RadioGroup, Fieldset, Stack, Checkbox, CheckboxGroup } from '@chakra-ui/react';
 import { Avatar } from './avatar';
+import { InputGroup } from './input-group';
 
 const isMobile = window.innerWidth < 500;
 type BaseProps<T extends FieldValues> = {
@@ -45,6 +46,7 @@ type InputProps<T extends FieldValues> = BaseProps<T> & {
   value?: any;
   description?: string;
   labelWidth?: string | number;
+  endElement?: React.ReactNode;
 };
 
 type TextareaProps<T extends FieldValues> = BaseProps<T> & {
@@ -67,6 +69,7 @@ type NumberInputProps<T extends FieldValues> = BaseProps<T> & {
   parseAsNumber?: boolean;
   description?: string;
   labelWidth?: string | number;
+  endElement?: React.ReactNode;
 };
 
 type RadioButtonProps<T extends FieldValues> = BaseProps<T> & {
@@ -298,7 +301,8 @@ export function RHFInput<T extends FieldValues>({
   value,
   description,
   labelWidth,
-  orientation = 'horizontal'
+  orientation = 'horizontal',
+  endElement,
 }: InputProps<T>) {
   const { field, fieldState } = useController({ name, control });
   return (
@@ -318,36 +322,71 @@ export function RHFInput<T extends FieldValues>({
             </Text>}
           </Field.Label>
         </Box>
-        <Input
-          {...inputProps}
-          type={type}
-          name={field.name}
-          ref={field.ref}
-          value={field.value ?? value}
-          onChange={(e) => field.onChange(e.target.value)}
-          onBlur={(e) => {
-            if (trimOnBlur) {
-              const v = (e.target.value ?? '').trim();
-              if (v !== field.value) field.onChange(v);
-            }
-            field.onBlur();
-          }}
-          disabled={disabled}
-          placeholder={placeholder}
-          readOnly={readOnly}
-          color={readOnly ? '#475467' : 'black'}
-          bg={readOnly ? '#F9FAFB' : 'white'}
-          p={3}
-          h={height}
-          w={width}
-          border={'1px solid #D0D5DD'}
-          rounded={'8px'}
-          fontSize={"14px"}
-          className='shadow-[0px_1px_2px_0px_#1018280D]'
-          _active={{
-            border: '',
-          }}
-        />
+        {endElement ? (
+          <InputGroup endElement={endElement} w={width}>
+            <Input
+              {...inputProps}
+              type={type}
+              name={field.name}
+              ref={field.ref}
+              value={field.value ?? value}
+              onChange={(e) => field.onChange(e.target.value)}
+              onBlur={(e) => {
+                if (trimOnBlur) {
+                  const v = (e.target.value ?? '').trim();
+                  if (v !== field.value) field.onChange(v);
+                }
+                field.onBlur();
+              }}
+              disabled={disabled}
+              placeholder={placeholder}
+              readOnly={readOnly}
+              color={readOnly ? '#475467' : 'black'}
+              bg={readOnly ? '#F9FAFB' : 'white'}
+              p={3}
+              h={height}
+              w="full"
+              border={'1px solid #D0D5DD'}
+              rounded={'8px'}
+              fontSize={"14px"}
+              className='shadow-[0px_1px_2px_0px_#1018280D]'
+              _active={{
+                border: '',
+              }}
+            />
+          </InputGroup>
+        ) : (
+          <Input
+            {...inputProps}
+            type={type}
+            name={field.name}
+            ref={field.ref}
+            value={field.value ?? value}
+            onChange={(e) => field.onChange(e.target.value)}
+            onBlur={(e) => {
+              if (trimOnBlur) {
+                const v = (e.target.value ?? '').trim();
+                if (v !== field.value) field.onChange(v);
+              }
+              field.onBlur();
+            }}
+            disabled={disabled}
+            placeholder={placeholder}
+            readOnly={readOnly}
+            color={readOnly ? '#475467' : 'black'}
+            bg={readOnly ? '#F9FAFB' : 'white'}
+            p={3}
+            h={height}
+            w={width}
+            border={'1px solid #D0D5DD'}
+            rounded={'8px'}
+            fontSize={"14px"}
+            className='shadow-[0px_1px_2px_0px_#1018280D]'
+            _active={{
+              border: '',
+            }}
+          />
+        )}
         {fieldState.error?.message && <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>}
       </Field.Root >
     </div>

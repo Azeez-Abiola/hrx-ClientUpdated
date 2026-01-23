@@ -1,12 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { Flex, HStack, Box, Text, createListCollection, Stack, Input } from "@chakra-ui/react";
+import { Flex, HStack, Box, Text, createListCollection, Stack } from "@chakra-ui/react";
 import { PageTitle } from "@/components/ui/page-title";
 import { Button } from "@/components/ui/button";
 import { Divider } from '@/components/ui/divider';
 import { RHFInput, RHFSelect } from '@/components/ui/rhf-fields';
 import { User } from '@/utils/model';
-import { InputGroup } from '@/components/ui/input-group';
 import { Switch } from '@/components/ui/switch';
 
 
@@ -47,13 +46,14 @@ const SecuritySettings = ({ user }: { user?: User }) => {
 
         <HStack justify='space-between'>
           <Text className='text-dark font-medium text-sm'>Two-Factor Authentication</Text>
-          <InputGroup
-            className='bg-[#F9FAFB] border border-[#D0D5DD] h-[3rem] rounded-[8px] px-3'
+          <RHFInput
+            name='2fa'
+            readOnly
+            placeholder='Active'
+            control={control}
+            width='500px'
             endElement={<Switch colorPalette='purple' size='lg' />}
-            w='500px'
-          >
-            <Input name='2fa' readOnly placeholder='Active' />
-          </InputGroup>
+          />
         </HStack>
 
         <Divider />
@@ -61,20 +61,22 @@ const SecuritySettings = ({ user }: { user?: User }) => {
         <HStack justify='space-between'>
           <Text className='text-dark font-medium text-sm'>Login Notifications</Text>
           <Stack>
-            <InputGroup
-              className='bg-[#F9FAFB] border border-[#D0D5DD] h-[3rem] rounded-[8px] px-3'
+            <RHFInput
+              name='notifications'
+              readOnly
+              placeholder='Email Notifications'
+              control={control}
+              width='500px'
               endElement={<Switch colorPalette='purple' size='lg' />}
-              w='500px'
-            >
-              <Input name='notifications' readOnly placeholder='Email Notifications' />
-            </InputGroup>
-            <InputGroup
-              className='bg-[#F9FAFB] border border-[#D0D5DD] h-[3rem] rounded-[8px] px-3'
+            />
+            <RHFInput
+              name='push'
+              readOnly
+              placeholder='Push Notifications'
+              control={control}
+              width='500px'
               endElement={<Switch colorPalette='purple' size='lg' />}
-              w='500px'
-            >
-              <Input name='push' readOnly placeholder='Push Notifications' />
-            </InputGroup>
+            />
           </Stack>
         </HStack>
 
