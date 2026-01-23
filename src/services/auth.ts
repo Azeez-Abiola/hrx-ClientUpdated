@@ -29,12 +29,24 @@ interface RefreshTokenResponse {
 const REMEMBER_ME_KEY = 'remember_user';
 
 export const saveCredentials = (email: string, password: string) => {
-    localStorage.setItem(REMEMBER_ME_KEY, JSON.stringify({ email, password }));
+    localStorage.setItem(REMEMBER_ME_KEY, JSON.stringify({ email, password, timestamp: Date.now() }));
 };
 
 export const getStoredCredentials = () => {
     const stored = localStorage.getItem(REMEMBER_ME_KEY);
-    return stored ? JSON.parse(stored) : null;
+    if (!stored) return null;
+
+    const parsed = JSON.parse(stored);
+    const { timestamp } = parsed;
+
+    // check if timestamp exists and is within 30 days
+    const thirtyDaysInMs = 30 * 24 * 60 * 60 * 1000;
+    if (timestamp && Date.now() - timestamp < thirtyDaysInMs) {
+        return parsed;
+    }
+
+    clearStoredCredentials();
+    return null;
 };
 
 export const clearStoredCredentials = () => {

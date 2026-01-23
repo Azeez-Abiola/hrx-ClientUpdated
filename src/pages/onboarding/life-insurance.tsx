@@ -24,7 +24,7 @@ type NomineeSectionProps = {
 
 const NomineeSection: React.FC<NomineeSectionProps> = ({ index, control, onRemove }) => {
   const label = `Nominee ${index + 1}`;
-  const baseName = `nominees.${index}`;
+  const baseName = `insuranceNominees.${index}`;
 
   return (
     <>
