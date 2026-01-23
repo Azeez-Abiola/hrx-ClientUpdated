@@ -145,6 +145,7 @@ export type Employee = {
   image: string;
   name: string;
   email: string;
+  role: string;
   phoneNumber: string;
   department: string;
   position: string;
@@ -219,4 +220,19 @@ export interface Roles {
   vacancies: number;
   budget: string;
   duration: string;
+}
+
+export interface KeyResults {
+  keyResults: string;
+  description: string;
+  weight: number;
+}
+
+export interface EmployeePerformace {
+  employee: Applicant | Employee;
+  objectives: number;
+  opened: number;
+  closed: number;
+  slaBreach: number;
+  progressRate: number;
 }

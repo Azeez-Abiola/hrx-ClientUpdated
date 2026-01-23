@@ -44,7 +44,7 @@ import LeavePolicyForm from "@/pages/admin/leave/leave-policies/leave-policy-for
 import UserDashboard from "@/pages/user/user-dashboard"
 import LeaveManagement from "@/pages/user/my-hr/leave-management"
 import OKR from "@/pages/user/performance/okr"
-import DepartmentPerformance from "@/pages/user/performance/dept-performance"
+import DepartmentPerformance from "@/pages/user/performance/dept-performance/dept-performance"
 import Appraisal from "@/pages/user/performance/appraisal"
 import CreateOkr from "@/pages/user/performance/okr/create-okr"
 import Objective from "@/pages/user/performance/okr/objective"
