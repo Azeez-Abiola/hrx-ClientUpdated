@@ -7,7 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import heroImage from '@/assets/images/login-image.png';
 import patternBg from '@/assets/bgs/auth-bg.png';
 import { RHFInput } from '@/components/ui/rhf-fields';
-import { ForgotPasswordFormData, forgotPasswordSchema } from '@/schemas';
+import { ForgotPasswordFormData, forgotPasswordSchema } from '@/schemas/auth';
 
 const ForgotPassword = () => {
   const { control } = useForm<ForgotPasswordFormData>({

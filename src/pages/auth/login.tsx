@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from "@tanstack/react-query";
-import { LoginFormData, loginSchema } from '@/schemas';
+import { loginSchema, LoginFormData } from '@/schemas/auth';
 
 import { Box, Center, Flex, Heading, HStack, Image, Stack, Text, VStack } from '@chakra-ui/react';
 import { Alert } from '@/components/ui/alert';
@@ -21,6 +21,7 @@ import { storeUserToken, storeRefreshToken } from '@/services/cookies';
 import { setAuthTokenHeader } from '@/services/http';
 import { formatErrorMessage } from '@/utils/lib';
 import { Copyright } from '@/components/common/footer';
+import { PasswordInput } from '@/components/ui/password-input';
 
 const Login: React.FC = () => {
   const isOnboarding = window.location.pathname === '/onboarding/login';
@@ -138,13 +139,11 @@ const Login: React.FC = () => {
                     orientation='vertical'
                     name='email'
                   />
-                  <RHFInput
-                    type='password'
-                    control={control}
+
+                  <PasswordInput
                     label={isOnboarding ? 'Unique Code' : 'Password'}
-                    placeholder='••••••••'
-                    orientation='vertical'
                     name={isOnboarding ? 'otp' : 'password'}
+                    control={control}
                   />
 
                   {!isOnboarding && (

@@ -10,7 +10,8 @@ import {
   mergeRefs,
   useControllableState,
 } from '@chakra-ui/react';
-import { forwardRef, useRef } from 'react';
+import { Control, FieldPath, FieldValues, useController } from 'react-hook-form';
+import React, { forwardRef, useRef } from 'react';
 import { LuEye, LuEyeOff } from 'react-icons/lu';
 import { InputGroup } from './input-group';
 
@@ -21,57 +22,84 @@ export interface PasswordVisibilityProps {
   visibilityIcon?: { on: React.ReactNode; off: React.ReactNode };
 }
 
-export interface PasswordInputProps extends InputProps, PasswordVisibilityProps {
+export interface PasswordInputProps<T extends FieldValues> extends InputProps, PasswordVisibilityProps {
+  control: Control<T>;
+  name: FieldPath<T>;
+  label?: string;
   rootProps?: GroupProps;
 }
 
-export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
-  function PasswordInput(props, ref) {
-    const {
-      rootProps,
-      defaultVisible,
-      visible: visibleProp,
-      onVisibleChange,
-      visibilityIcon = { on: <LuEye />, off: <LuEyeOff /> },
-      ...rest
-    } = props;
+const PasswordInputInner = <T extends FieldValues>(
+  props: PasswordInputProps<T>,
+  ref: React.ForwardedRef<HTMLInputElement>,
+) => {
+  const {
+    label,
+    control,
+    name,
+    rootProps,
+    defaultVisible,
+    visible: visibleProp,
+    onVisibleChange,
+    visibilityIcon = { on: <LuEye />, off: <LuEyeOff /> },
+    ...rest
+  } = props;
 
-    const [visible, setVisible] = useControllableState({
-      value: visibleProp,
-      defaultValue: defaultVisible || false,
-      onChange: onVisibleChange,
-    });
+  const { field } = useController({
+    name,
+    control,
+    defaultValue: rest.defaultValue as any,
+  });
 
-    const inputRef = useRef<HTMLInputElement>(null);
+  const [visible, setVisible] = useControllableState({
+    value: visibleProp,
+    defaultValue: defaultVisible || false,
+    onChange: onVisibleChange,
+  });
 
-    return (
-      <InputGroup
-        width='full'
-        endElement={
-          <VisibilityTrigger
-            disabled={rest.disabled}
-            onPointerDown={(e) => {
-              if (rest.disabled) return;
-              if (e.button !== 0) return;
-              e.preventDefault();
-              setVisible(!visible);
-            }}
-          >
-            {visible ? visibilityIcon.off : visibilityIcon.on}
-          </VisibilityTrigger>
-        }
-        {...rootProps}
-      >
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  return (
+    <InputGroup
+      width='full'
+      endElement={
+        <VisibilityTrigger
+          disabled={rest.disabled}
+          onPointerDown={(e) => {
+            if (rest.disabled) return;
+            if (e.button !== 0) return;
+            e.preventDefault();
+            setVisible(!visible);
+          }}
+          className='absolute top-4 right-1'
+        >
+          {visible ? visibilityIcon.off : visibilityIcon.on}
+        </VisibilityTrigger>
+      }
+      {...rootProps}
+    >
+      <Stack w='full'>
+        {label && (
+          <label className='font-medium text-sm'>{label}</label>
+        )}
         <Input
           {...rest}
-          ref={mergeRefs(ref, inputRef)}
-          // type={visible ? "text" : "password"}
-          type='password'
+          {...field}
+          ref={mergeRefs(ref, inputRef, field.ref)}
+          type={visible ? "text" : "password"}
+          placeholder='••••••••'
+          aria-label='Password'
+          border={'1px solid #D0D5DD'}
+          className='shadow-[0px_1px_2px_0px_#1018280D] rounded-[8px] p-2 h-[3rem]'
         />
-      </InputGroup>
-    );
-  },
-);
+      </Stack>
+    </InputGroup>
+  );
+};
+
+export const PasswordInput = forwardRef(PasswordInputInner) as <T extends FieldValues>(
+  props: PasswordInputProps<T> & { ref?: React.Ref<HTMLInputElement> },
+) => React.ReactElement;
 
 const VisibilityTrigger = forwardRef<HTMLButtonElement, ButtonProps>(
   function VisibilityTrigger(props, ref) {
