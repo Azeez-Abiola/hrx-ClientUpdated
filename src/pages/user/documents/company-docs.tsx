@@ -25,4 +25,4 @@ function CompanyDocuments() {
     )
 }
 
-export default CompanyDocuments
+export default DepartmentDocuments
