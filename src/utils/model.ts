@@ -4,6 +4,15 @@ export interface UserLoginResponse {
   lastName: string;
   email: string;
   role: string;
+  homeAddress?: string;
+  sex?: string;
+  age?: number | string;
+  dateOfBirth?: string;
+  nationality?: string;
+  stateOfOrigin?: string;
+  phone?: string;
+  height?: number;
+  weight?: number;
 }
 
 export interface UsersMetricsResponse {

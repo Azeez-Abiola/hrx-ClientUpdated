@@ -1,19 +1,20 @@
 import http from './http';
 import endpoints from './endpoints';
 import { EmergencyContactFormData, LifeInsuranceFormData } from '@/schemas/onboarding';
+import { BankDetailsFormData } from '@/schemas/onboarding';
 
 type LifeInsuranceDataPayload = LifeInsuranceFormData;
 type EmergencyContactDataPayload = EmergencyContactFormData;
 export interface BiodataPayload {
   profilePicture: File;
-  signature: File;
+  signature?: File;
   otherNames: string;
   surname: string;
   homeAddress: string;
   phoneNumber: string;
   sex: string;
   email: string;
-  dateOfBirth: Date;
+  dateOfBirth: string;
   nationality: string;
   stateOfOrigin: string;
   maritalStatus: string;
@@ -28,7 +29,7 @@ export interface BiodataPayload {
   conflictDetails: string;
   relationshipWithConflictedEntity: string;
   convictionDetails: string;
-  referees: {}[];
+  referees: {};
 }
 
 export interface BiodataPayload {
@@ -68,4 +69,12 @@ export const uploadInsuranceData = (payload: LifeInsuranceDataPayload) => {
 
 export const uploadBiodata = (payload: BiodataPayload) => {
   return http.post(endpoints.uploadBiodata, payload);
+};
+
+export const uploadDataConsent = (payload: FormData) => {
+  return http.post(endpoints.signDataConsent, payload);
+};
+
+export const uploadBankingInfo = (payload: BankDetailsFormData) => {
+  return http.post(endpoints.uploadBankingInfo, payload);
 };
