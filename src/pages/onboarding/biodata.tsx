@@ -30,8 +30,8 @@ export const BioData = ({ goNext }: StepProps) => {
 
   const maritalStatus = watch("maritalStatus");
 
-  const [files, setFiles] = useState<File[] | null>(null);
-  const uploadedPassport = files?.[0];
+  const [files, setFiles] = useState<File | null>(null);
+  const uploadedPassport = files;
 
   useEffect(() => {
     console.log(uploadedPassport)
@@ -109,7 +109,7 @@ export const BioData = ({ goNext }: StepProps) => {
                   <Box className="bg-white p-3 mt-2 rounded-md w-full">
                     <Flex justify='space-between'>
                       <PageTitle title='Passport Photo' subText='This will be displayed as the main header' fontSize='14' spacing={0} />
-                      <FileUploadInput w='512px' maxFiles={1} onChange={(e) => { setFiles(e); console.log(uploadedPassport) }} />
+                      <FileUploadInput w='512px' onFileChange={setFiles} />
                     </Flex>
                     <Divider />
                     <EmployeeDataItem label='Surname' value={user?.lastName} topDivider={false} />

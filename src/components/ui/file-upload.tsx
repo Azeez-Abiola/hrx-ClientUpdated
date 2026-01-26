@@ -2,7 +2,6 @@ import { Box, Checkbox, FileUpload, Flex, HStack, FormatByte, Icon, Image, Stack
 import { FiUploadCloud } from "react-icons/fi"
 import PdfFileIcon from '@/assets/images/pdf-file-icon.png'
 import { FaImage } from "react-icons/fa";
-import { useEffect } from "react";
 interface UploadProps {
     label?: string;
     w?: string | number;

@@ -13,12 +13,12 @@ import { uploadDataConsent } from "@/services/onboarding"
 import { formatErrorMessage } from "@/utils/lib"
 
 export const DataConsentForm = ({ goBack, goNext }: StepProps) => {
-  const [signature, setSignature] = useState<File[] | null>(null)
+  const [signature, setSignature] = useState<File | null>(null)
 
   const mutation = useMutation({
     mutationFn: async (data: FormData) => {
       if (!signature) return null
-      data.append('signature', signature?.[0] ?? '')
+      data.append('signature', signature ?? '')
       uploadDataConsent(data)
     },
     onSuccess: () => {
@@ -39,7 +39,7 @@ export const DataConsentForm = ({ goBack, goNext }: StepProps) => {
         <Divider />
         <HStack justify='space-between'>
           <Text className="font-medium text-sm">Signature</Text>
-          <FileUploadInput maxFiles={1} onChange={setSignature} w='500px' />
+          <FileUploadInput onFileChange={setSignature} w='500px' />
         </HStack>
         <EmployeeDataItem label='Date' value='' isDateInput />
         <Divider />
