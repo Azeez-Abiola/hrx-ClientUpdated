@@ -131,7 +131,7 @@ export const BioData = ({ goNext }: StepProps) => {
                           orientation="vertical"
                           value={getValues("maritalStatus")}
                           name="maritalStatus"
-                          control={control!}
+                          control={control}
                           width='500px'
                           collection={maritalStatusCollection}
                           arrayValue={false}
@@ -142,20 +142,20 @@ export const BioData = ({ goNext }: StepProps) => {
                               label="Marriage Date"
                               orientation="vertical"
                               name='dateOfMarriage'
-                              control={control!}
+                              control={control}
                               type="date"
                             />
                             <RHFInput
                               label="Name of Spouse"
                               orientation="vertical"
                               name='spouseName'
-                              control={control!}
+                              control={control}
                             />
                             <RHFInput
                               label="Name of Children (if any)"
                               orientation="vertical"
                               name='numberofChildren'
-                              control={control!}
+                              control={control}
                             />
                           </>
                         )}
@@ -169,26 +169,26 @@ export const BioData = ({ goNext }: StepProps) => {
                           label="Full Name"
                           orientation="vertical"
                           name='nextOfKin.name'
-                          control={control!}
+                          control={control}
                         />
                         <RHFInput
                           label="Relationship"
                           orientation="vertical"
                           name='nextOfKin.relationship'
-                          control={control!}
+                          control={control}
                         />
                         <RHFInput
                           label="Date of Birth"
                           orientation="vertical"
                           name='nextOfKin.dateOfBirth'
-                          control={control!}
+                          control={control}
                           type="date"
                         />
                         <RHFInput
                           label="Contact"
                           orientation="vertical"
                           name='nextOfKin.contact'
-                          control={control!}
+                          control={control}
                           type="number"
                           placeholder="+234 800 000 0000"
                         />
@@ -196,7 +196,7 @@ export const BioData = ({ goNext }: StepProps) => {
                           label="Address"
                           name='nextOfKin.address'
                           orientation="vertical"
-                          control={control!}
+                          control={control}
                           width='500px'
                         />
                       </Stack>
@@ -232,7 +232,7 @@ export const BioData = ({ goNext }: StepProps) => {
                   <RHFTextarea
                     label="State any conflict of interest situation(s) you wish to report"
                     name='conflictOfInterestDetails'
-                    control={control!}
+                    control={control}
                     width='500px'
                   />
                   <EmployeeDataItem label='Relationship with the concerned party/entity' value='' />
@@ -252,7 +252,7 @@ export const BioData = ({ goNext }: StepProps) => {
                   <RHFTextarea
                     label="Have you been ever convicted by any Court of Law? If yes, kindly give details"
                     name='convictionDetails'
-                    control={control!}
+                    control={control}
                     width='500px'
                   />
                 </Box>
@@ -279,21 +279,21 @@ export const BioData = ({ goNext }: StepProps) => {
                         label="Full Name"
                         orientation="vertical"
                         name='referee1.name'
-                        control={control!}
+                        control={control}
                         width='500px'
                       />
                       <RHFTextarea
                         label="Address"
                         orientation="vertical"
                         name='referee1.address'
-                        control={control!}
+                        control={control}
                         width='500px'
                       />
                       <RHFInput
                         label="Phone Contact"
                         orientation="vertical"
                         name='referee1.contact'
-                        control={control!}
+                        control={control}
                         type="number"
                         placeholder="+234 800 000 0000"
                       />
@@ -301,7 +301,7 @@ export const BioData = ({ goNext }: StepProps) => {
                         label="Email Address"
                         orientation="vertical"
                         name='referee1.email'
-                        control={control!}
+                        control={control}
                         width='500px'
                       />
                     </Stack>
@@ -316,21 +316,21 @@ export const BioData = ({ goNext }: StepProps) => {
                         label="Full Name"
                         orientation="vertical"
                         name='referee2.name'
-                        control={control!}
+                        control={control}
                         width='500px'
                       />
                       <RHFTextarea
                         label="Address"
                         orientation="vertical"
                         name='referee2.address'
-                        control={control!}
+                        control={control}
                         width='500px'
                       />
                       <RHFInput
                         label="Phone Contact"
                         orientation="vertical"
                         name='referee2.contact'
-                        control={control!}
+                        control={control}
                         type="number"
                         placeholder="+234 800 000 0000"
                       />
@@ -338,7 +338,7 @@ export const BioData = ({ goNext }: StepProps) => {
                         label="Email Address"
                         orientation="vertical"
                         name='referee2.email'
-                        control={control!}
+                        control={control}
                         width='500px'
                       />
                     </Stack>

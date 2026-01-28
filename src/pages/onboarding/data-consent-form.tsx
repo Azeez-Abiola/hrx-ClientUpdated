@@ -11,9 +11,11 @@ import { useMutation } from "@tanstack/react-query"
 import { showErrorToast, showSuccessToast } from "@/components/ui/toast"
 import { uploadDataConsent } from "@/services/onboarding"
 import { formatErrorMessage } from "@/utils/lib"
+import { useForm } from "react-hook-form"
 
 export const DataConsentForm = ({ goBack, goNext }: StepProps) => {
   const [signature, setSignature] = useState<File | null>(null)
+  const { handleSubmit } = useForm()
 
   const mutation = useMutation({
     mutationFn: async (data: FormData) => {
@@ -30,12 +32,16 @@ export const DataConsentForm = ({ goBack, goNext }: StepProps) => {
     }
   })
 
+  const onSubmit = () => {
+    mutation.mutate(new FormData())
+  }
+
   return (
     <>
       <PageTitle title='Employee Data Consent Form' subText="Information will remain confidential and used for administrative purposes." fontWeight='medium' />
       <Divider />
       <DataConsentDisclosure />
-      <form onSubmit={() => mutation.mutate}>
+      <form onSubmit={handleSubmit(onSubmit)}>
         <Divider />
         <HStack justify='space-between'>
           <Text className="font-medium text-sm">Signature</Text>
@@ -45,7 +51,7 @@ export const DataConsentForm = ({ goBack, goNext }: StepProps) => {
         <Divider />
         <Flex justify='end' gap={3}>
           <Button variant='outline' children='Back' onClick={goBack} />
-          <Button children='Next' onClick={() => mutation.mutate} />
+          <Button children='Next' type='submit' onClick={onSubmit} />
         </Flex>
       </form>
     </>
