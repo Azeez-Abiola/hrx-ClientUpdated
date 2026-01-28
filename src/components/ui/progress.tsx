@@ -16,6 +16,8 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function
     transitionProperty: "width",
     transitionDuration: "300ms",
     transitionTimingFunction: "ease-out",
+    borderRadius: 'md',
+
   } as const;
 
   return (

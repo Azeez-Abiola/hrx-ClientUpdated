@@ -352,7 +352,6 @@ export const BioData = ({ goNext }: StepProps) => {
           <Button
             children='Next'
             type="submit"
-            onClick={handleSubmit(onSubmit)}
             disabled={mutation.isPending}
             loading={mutation.isPending} />
         </Flex>
