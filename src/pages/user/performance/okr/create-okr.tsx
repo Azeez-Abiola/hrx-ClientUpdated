@@ -13,9 +13,13 @@ import purpleCheck from '/icons/purple-check.svg'
 import { AddKeyResult } from "./add-key-result";
 import { Modal } from "@/components/ui/modal";
 import { Badge } from "@/components/ui/badge";
+import { DataTable } from "@/components/ui/data-table";
+import { KeyResultsList } from "@/utils/data";
+import { useColumns } from "./columns";
 
 const CreateOkr = () => {
   const { control } = useForm();
+  const columns = useColumns()
   return (
     <>
       <PageBreadcrumb my={4} items={[
@@ -102,8 +106,8 @@ const CreateOkr = () => {
           />
         </Box>
         <Divider my={0} />
-        <SectionBox m={4}>
-          hii
+        <SectionBox className="border border-red-700" m={0}>
+          <DataTable my={'0px'} columns={columns} data={KeyResultsList} />
         </SectionBox>
       </SectionBox>
 

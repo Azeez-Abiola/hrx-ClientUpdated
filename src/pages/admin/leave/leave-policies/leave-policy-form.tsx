@@ -17,7 +17,7 @@ export default function LeavePolicyForm() {
     const user = (state?.user as LeaveType | undefined) || undefined;
     return (
         <div>
-            <PageTitle title={user ? `${user.name}` : 'Leave Policy Form'} />
+            <PageTitle title={user ? `${user.label}` : 'Leave Policy Form'} />
             <HStack mt={8} justify={'space-between'}>
                 <PageTitle title='Bio Data' fontSize={'18px'} />
                 <Flex gap={2}>
@@ -27,7 +27,7 @@ export default function LeavePolicyForm() {
             </HStack>
             <Divider />
             <form action="">
-                <RHFInput name='policyName' control={control} labelWidth={'280px'} width={'70%'} readOnly value={user?.name} label="Policy Name" description="This policy  name should not exceed 50 characters" placeholder="Enter Policy Name" />
+                <RHFInput name='policyName' control={control} labelWidth={'280px'} width={'70%'} readOnly value={user?.label} label="Policy Name" description="This policy  name should not exceed 50 characters" placeholder="Enter Policy Name" />
                 <Divider />
                 <RHFTextarea name="policyInfo" labelWidth={'280px'} width={'70%'} control={control} readOnly value={user?.description} label="Tell us more about the leave information" description="This description should not exceed 250 characters" placeholder="Enter Description" />
                 <Divider />
@@ -64,7 +64,7 @@ export default function LeavePolicyForm() {
 }
 
 const policies = createListCollection({
-    items: [...leaveTypes.map((l) => ({ label: l.name, value: l.id })), { label: 'Not Dependent', value: 0 }]
+    items: [...leaveTypes.map((l) => ({ label: l.label, value: l.id })), { label: 'Not Dependent', value: 0 }]
 });
 
 const category = createListCollection({

@@ -4,6 +4,15 @@ export interface UserLoginResponse {
   lastName: string;
   email: string;
   role: string;
+  homeAddress?: string;
+  sex?: string;
+  age?: number | string;
+  dateOfBirth?: string;
+  nationality?: string;
+  stateOfOrigin?: string;
+  phone?: string;
+  height?: number;
+  weight?: number;
 }
 
 export interface UsersMetricsResponse {
@@ -145,6 +154,7 @@ export type Employee = {
   image: string;
   name: string;
   email: string;
+  role: string;
   phoneNumber: string;
   department: string;
   position: string;
@@ -219,4 +229,20 @@ export interface Roles {
   vacancies: number;
   budget: string;
   duration: string;
+}
+
+export interface KeyResults {
+  keyResults: string;
+  description: string;
+  weight: number;
+  status?: 'done' | 'on-going' | 'not-started';
+}
+
+export interface EmployeePerformace {
+  employee: Applicant | Employee;
+  objectives: number;
+  opened: number;
+  closed: number;
+  slaBreach: number;
+  progressRate: number;
 }
