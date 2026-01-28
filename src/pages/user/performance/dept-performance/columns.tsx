@@ -4,8 +4,10 @@ import { EmployeePerformace } from '@/utils/model';
 import { HStack, Stack } from '@chakra-ui/react';
 import { ColumnDef } from '@tanstack/react-table';
 import { FaEllipsisVertical } from 'react-icons/fa6';
+import { useNavigate } from 'react-router-dom';
 
 export const useColumns = (): ColumnDef<EmployeePerformace, unknown>[] => {
+    const navigate = useNavigate();
     return [
         {
             accessorKey: 'employee',
@@ -57,7 +59,15 @@ export const useColumns = (): ColumnDef<EmployeePerformace, unknown>[] => {
         {
             accessorKey: 'action',
             header: '',
-            cell: () => <FaEllipsisVertical />,
-        },
+            cell: ({ row }) => {
+                const u = row.original
+                return (
+                    <FaEllipsisVertical onClick={(e) => {
+                        e.stopPropagation();
+                        navigate(`${u.employee.name}`, { state: { user: u } });
+                    }} />
+                );
+            },
+        }
     ];
 };

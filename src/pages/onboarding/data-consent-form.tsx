@@ -51,7 +51,7 @@ export const DataConsentForm = ({ goBack, goNext }: StepProps) => {
         <Divider />
         <Flex justify='end' gap={3}>
           <Button variant='outline' children='Back' onClick={goBack} />
-          <Button children='Next' type='submit' />
+          <Button children='Next' type='submit' disabled={!signature || mutation.isPending} loading={mutation.isPending} />
         </Flex>
       </form>
     </>

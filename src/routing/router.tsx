@@ -64,6 +64,7 @@ import CompanyEmployees from "@/pages/user/company/employees"
 
 // ***GUEST***
 import Onboarding from "@/pages/onboarding"
+import EmployeePerformanceDetails from "@/pages/user/performance/dept-performance/employee-performance"
 
 
 const routes: RouteObject[] = [
@@ -196,7 +197,13 @@ const routes: RouteObject[] = [
                   { path: 'objective', element: <Objective /> },
                 ]
               },
-              { path: 'department', element: <DepartmentPerformance /> },
+              {
+                path: 'department',
+                children: [
+                  { index: true, element: <DepartmentPerformance /> },
+                  { path: ':id', element: <EmployeePerformanceDetails /> },
+                ]
+              },
               { path: 'appraisal', element: <Appraisal /> },
             ]
           },

@@ -851,30 +851,35 @@ export const KeyResultsList: KeyResults[] = [
     description:
       'Conducting user and market research through surveys, interviews, and data analysis to gather insights that will inform the design process.',
     weight: 2,
+    status: 'done',
   },
   {
     keyResults: 'Brainstorming and Documentation',
     description:
       'Generating creative ideas, mapping user flows, and documenting requirements to establish a solid foundation for the project.',
     weight: 5,
+    status: 'done',
   },
   {
     keyResults: 'Sketches and low-fi Design',
     description:
       'Creating initial wireframes and low-fidelity sketches to visualize layout, structure, and core functionality before moving into detailed design.',
     weight: 5,
+    status: 'on-going',
   },
   {
     keyResults: 'Design and prototyping',
     description:
       'Developing high-fidelity designs and interactive prototypes to showcase the final look, feel, and usability of the product.',
     weight: 5,
+    status: 'not-started',
   },
   {
     keyResults: 'Mobile Responsive',
     description:
       'Optimizing designs to ensure seamless functionality and adaptability across mobile devices, maintaining consistency with desktop views.',
     weight: 8,
+    status: 'not-started',
   },
 ];
 

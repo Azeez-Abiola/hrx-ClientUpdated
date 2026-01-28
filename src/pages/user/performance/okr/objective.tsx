@@ -9,9 +9,13 @@ import { SectionBox } from "@/components/ui/section-box";
 import { InlineProgress } from "@/components/ui/inline-progress";
 import { RHFInput, RHFTextarea } from "@/components/ui/rhf-fields";
 import pdfIcon from '/icons/pdf.png'
+import { DataTable } from "@/components/ui/data-table";
+import { KeyResultsList } from "@/utils/data";
+import { useColumns } from "./columns";
 
 const Objective = () => {
   const { control } = useForm()
+  const columns = useColumns()
   return (
     <>
       <PageBreadcrumb
@@ -65,8 +69,8 @@ const Objective = () => {
           <PageTitle title='Key Results' fontSize='20px' />
         </Box>
         <Divider my={0} />
-        <SectionBox m={4}>
-          hii
+        <SectionBox >
+          <DataTable my={'0px'} columns={columns} data={KeyResultsList} />
         </SectionBox>
       </SectionBox>
 

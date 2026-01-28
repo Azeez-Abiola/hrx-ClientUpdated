@@ -235,6 +235,7 @@ export interface KeyResults {
   keyResults: string;
   description: string;
   weight: number;
+  status?: 'done' | 'on-going' | 'not-started';
 }
 
 export interface EmployeePerformace {

@@ -76,7 +76,7 @@ export const BankDetails = ({ goBack, goNext }: StepProps) => {
         <Divider />
         <Flex justify='end' gap={3}>
           <Button variant='outline' children='Back' onClick={goBack} />
-          <Button children='Next' type='submit' disabled={mutation.isPending} />
+          <Button children='Next' type='submit' disabled={mutation.isPending} loading={mutation.isPending} />
         </Flex>
       </form>
     </Box>
