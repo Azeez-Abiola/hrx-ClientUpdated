@@ -1,26 +1,19 @@
-import React, { useEffect, useState } from "react"
+import React from "react"
 import { Box, Drawer, Portal } from "@chakra-ui/react"
 import { CloseButton } from "./close-button";
 
-interface DrawerProps {
+type DrawerProps = {
+    trigger?: React.ReactNode
     component: React.ReactNode;
-    isOpen?: boolean
+    open?: boolean
     onClose?: () => void
+    onOpenChange?: (open: boolean) => void
 }
-export const SideDrawer: React.FC<DrawerProps> = ({ component, isOpen, onClose }) => {
-    const [Open, setIsOpen] = useState(false)
-
-    useEffect(() => {
-        if (isOpen) {
-            setIsOpen(isOpen)
-        }
-        else {
-            setIsOpen(false)
-        }
-    }, [isOpen]);
+export const SideDrawer: React.FC<DrawerProps> = ({ trigger, component, open, onOpenChange, onClose }) => {
 
     return (
-        <Drawer.Root size={'lg'} open={Open}>
+        <Drawer.Root size={'lg'} open={open} onOpenChange={(e) => onOpenChange?.(e.open)}>
+            <Drawer.Trigger asChild>{trigger}</Drawer.Trigger>
             <Portal>
                 <Drawer.Backdrop bg={'#0C111D33'} />
                 <Drawer.Positioner>

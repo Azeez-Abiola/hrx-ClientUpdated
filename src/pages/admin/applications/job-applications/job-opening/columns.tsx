@@ -3,6 +3,8 @@ import { Box, Center, Flex, HStack, Image, Text } from '@chakra-ui/react';
 import type { ColumnDef } from '@tanstack/react-table';
 import FileType from '/icons/pdf.png';
 import { LuArrowRight } from 'react-icons/lu';
+import { SideDrawer } from '@/components/ui/drawer';
+import { ApplicationSideDrawer } from './drawer-component';
 
 const statuses = [
   { status: 'Withheld', color: 'red.500' },
@@ -93,9 +95,12 @@ export const useColumns = (): ColumnDef<Applicant, unknown>[] => {
       ),
     },
     {
-      accessorKey: 'arrow',
+      accessorKey: 'name',
       header: '',
-      cell: () => <LuArrowRight size={'15px'} />,
+      cell: ({ row }) => {
+        const applicant = row.original;
+        return <SideDrawer trigger={<LuArrowRight cursor={'pointer'} size={'15px'} />} component={<ApplicationSideDrawer row={applicant} />} />
+      },
     },
   ];
 };

@@ -2,7 +2,7 @@ import { Box, createListCollection, Flex, HStack, Image, Input, Stack, Text } fr
 import { CloseButton } from "@/components/ui/close-button"
 import bgCircles from '/bgs/circles.png'
 import { PageTitle } from "@/components/ui/page-title"
-import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields"
+import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields/rhf-fields"
 import { useForm } from "react-hook-form"
 import { Button } from "@/components/ui/button"
 import { InputGroup } from "@/components/ui/input-group"

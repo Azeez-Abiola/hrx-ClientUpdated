@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { FileUploadInput } from "@/components/ui/file-upload"
 import { PageTitle } from "@/components/ui/page-title"
-import { RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields"
+import { RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields/rhf-fields"
 import { UpdateInvoiceFormData } from "@/schemas"
 import { Box, createListCollection, Flex, HStack, Image } from "@chakra-ui/react"
 import { useForm } from "react-hook-form"

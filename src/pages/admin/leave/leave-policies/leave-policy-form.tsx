@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";
 import { PageTitle } from "@/components/ui/page-title";
-import { RHFCheckbox, RHFInput, RHFRadio, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields";
+import { RHFCheckbox, RHFInput, RHFRadio, RHFTextarea } from "@/components/ui/rhf-fields/rhf-fields";
 import { LeaveFormData } from "@/schemas";
 import { leaveTypes } from "@/utils/data";
 import { LeaveType } from "@/utils/model";

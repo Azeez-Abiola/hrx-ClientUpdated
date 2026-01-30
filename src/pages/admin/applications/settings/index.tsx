@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { FaPlus } from 'react-icons/fa6';
 import { NewRecruiter } from './new-recruiter';
 import { SideDrawer } from '@/components/ui/drawer';
-import { RHFInput } from '@/components/ui/rhf-fields';
+import { RHFInput } from '@/components/ui/rhf-fields/rhf-fields';
 import { OrganizationalDetailsFormData } from '@/schemas';
 import { useForm } from 'react-hook-form';
 import { FiChevronsRight, FiEdit } from 'react-icons/fi';
@@ -18,10 +18,6 @@ import { InputGroup } from '@/components/ui/input-group';
 
 const Settings = () => {
   const [Setting, toggleSettings] = useState(true);
-  const [openDrawer, setOpenDrawer] = useState<number | null>(null);
-  const handleCloseDrawer = () => {
-    setOpenDrawer(null)
-  }
 
   return (
     <>
@@ -40,9 +36,11 @@ const Settings = () => {
             <HStack>
               <SearchInput />
               <MoreButton bg={'#F9FAFB'} />
-              <Button icon={<FaPlus />} variant='primary' onClick={() => { setOpenDrawer(1) }}>
-                Add Recruiters
-              </Button>
+              <SideDrawer trigger={
+                <Button icon={<FaPlus />} variant='primary'>
+                  Add Recruiters
+                </Button>} component={<NewRecruiter />} />
+
             </HStack>
           </Flex>
 
@@ -50,7 +48,7 @@ const Settings = () => {
         </Box> :
         <OrganizationalDetails readOnly />
       }
-      <SideDrawer component={<NewRecruiter />} isOpen={openDrawer !== null} onClose={handleCloseDrawer} />
+
 
     </>
   );
@@ -70,7 +68,6 @@ export const DrawerForm: React.FC = () => {
 }
 
 const OrganizationalDetails: React.FC<OrganizationalDetailsProps> = ({ readOnly }) => {
-  const [openDrawer, setOpenDrawer] = useState<number | null>(null);
   const { control, register } = useForm<OrganizationalDetailsFormData>()
   const details = {
     organizationName: 'UACN PLC',
@@ -78,9 +75,6 @@ const OrganizationalDetails: React.FC<OrganizationalDetailsProps> = ({ readOnly 
     email: 'contact@uacnplc.com',
     postalCode: '123456',
     website: 'www.uacnplc.com'
-  }
-  const handleCloseDrawer = () => {
-    setOpenDrawer(null)
   }
   return (
     <>
@@ -96,7 +90,7 @@ const OrganizationalDetails: React.FC<OrganizationalDetailsProps> = ({ readOnly 
       <form>
         <HStack w={'full'}>
           <RHFInput control={control} name='organizationName' labelWidth={'176px'} label='Organization Name' readOnly={readOnly} value={details.organizationName} width={'100%'} />
-          {!readOnly ? null : <Button variant='outline' icon={<FiEdit />} onClick={() => setOpenDrawer(1)} >Edit Details</Button>}
+          {!readOnly ? null : <SideDrawer trigger={<Button variant='outline' icon={<FiEdit />} >Edit Details</Button>} component={<DrawerForm />} />}
         </HStack>
         <Divider />
         <RHFInput control={control} name='organizationAddress' labelWidth={'176px'} label='Address' readOnly={readOnly} value={details.organizationAddress} width={'60%'} />
@@ -131,7 +125,7 @@ const OrganizationalDetails: React.FC<OrganizationalDetailsProps> = ({ readOnly 
           </InputGroup>
         </HStack>
         <Divider />
-        <SideDrawer component={<DrawerForm />} isOpen={openDrawer !== null} onClose={handleCloseDrawer} />
+
       </form>
     </>
   )

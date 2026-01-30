@@ -6,7 +6,7 @@ import { SectionBox } from "@/components/ui/section-box"
 import { AccordionItem, AccordionItemContent, AccordionItemTrigger, AccordionRoot, } from "@/components/ui/accordion"
 import { FileUploadInput } from "@/components/ui/file-upload";
 import { EmployeeDataItem } from "@/components/collection/employee-data-item";
-import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields";
+import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields/rhf-fields";
 import { FormProvider, useForm } from "react-hook-form";
 import { ConflictOfInterestDisclosure } from "@/components/collection/disclosures";
 import { StepProps } from "@/utils/model";

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
 import { SectionBox } from "@/components/ui/section-box";
-import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields";
+import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields/rhf-fields";
 import { InputGroup } from "@/components/ui/input-group";
 import { FileUploadInput } from "@/components/ui/file-upload";
 import pdfIcon from '/icons/pdf.png'

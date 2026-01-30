@@ -3,8 +3,10 @@ import FileType from '/icons/pdf.png';
 import { LuArrowRight } from 'react-icons/lu';
 import type { Applicant } from '@/utils/model';
 import type { ColumnDef } from '@tanstack/react-table';
+import { SideDrawer } from '../ui/drawer';
+import { CaseStudyDrawer } from '@/pages/admin/applications/case-study/drawer-form';
 
-export const useColumns = (handleOpenDrawer: (index: number) => void): ColumnDef<Applicant, unknown>[] => {
+export const useColumns = (): ColumnDef<Applicant, unknown>[] => {
 
   return [
     {
@@ -96,17 +98,18 @@ export const useColumns = (handleOpenDrawer: (index: number) => void): ColumnDef
     {
       accessorKey: 'id',
       header: '',
-      cell: (row: any) => (
-        <>
-          <LuArrowRight
-            onClick={() => {
-              handleOpenDrawer(row.getValue('id'));
-            }}
-            cursor="pointer"
-            size="15px"
+      cell: ({ row }) => {
+        const applicant = row.original
+        return (
+          <SideDrawer
+            component={<CaseStudyDrawer row={applicant} />}
+            trigger={<LuArrowRight
+              cursor="pointer"
+              size="15px"
+            />}
           />
-        </>
-      ),
+        )
+      }
     },
   ];
 };

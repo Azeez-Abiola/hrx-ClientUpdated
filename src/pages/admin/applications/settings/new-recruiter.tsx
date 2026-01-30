@@ -2,7 +2,7 @@
 import { Button } from "@/components/ui/button"
 import { Divider } from "@/components/ui/divider"
 import { FileUploadInput } from "@/components/ui/file-upload"
-import { RHFInput } from "@/components/ui/rhf-fields"
+import { RHFInput } from "@/components/ui/rhf-fields/rhf-fields"
 import { RecruiterFormData } from "@/schemas"
 import { Flex, HStack, IconButton, Text } from "@chakra-ui/react"
 import { useForm } from "react-hook-form"

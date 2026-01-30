@@ -1,6 +1,6 @@
 import { PageTitle } from "@/components/ui/page-title"
 import { Button } from "@/components/ui/button"
-import { RHFInput, RHFSelect } from "@/components/ui/rhf-fields"
+import { RHFInput, RHFSelect } from "@/components/ui/rhf-fields/rhf-fields"
 import { InterviewsFormData } from "@/schemas"
 import { createListCollection, Flex, HStack } from "@chakra-ui/react"
 import { useForm } from "react-hook-form"

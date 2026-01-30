@@ -46,6 +46,21 @@ export const DrawerSchema = z.object({
   comments: inputField('Enter comments'),
 })
 
+export const ApplicantDrawerSchema = z.object({
+  applicantName: inputField('Enter applicant name'),
+  role: inputField('Enter role'),
+  qualification: inputField('Enter qualification'),
+  jobOverview: inputField('Enter job overview'),
+  linkedin: inputField('Enter linkedin'),
+  gender: selectArrayField('Enter gender'),
+  age: inputField('Enter age'),
+  dateOfBirth: inputField('Enter date of birth'),
+  nationality: inputField('Enter nationality'),
+  yearsOfExperience: inputField('Enter years of experience'),
+  expectedIncome: inputField('Enter expected income'),
+  interviewDate: inputField('Enter interview date'),
+})
+
 export const CaseStudySchema = z.object({
   role: selectArrayField('Enter role'),
   department: selectArrayField('Enter department'),
@@ -162,6 +177,7 @@ export type OrganizationalDetailsFormData = z.infer<typeof OrganizationalDetails
 export type RecruiterFormData = z.infer<typeof RecruiterSchema>
 export type CaseStudyFormData = z.infer<typeof CaseStudySchema>
 export type DrawerFormData = z.infer<typeof DrawerSchema>
+export type ApplicantDrawerFormData = z.infer<typeof ApplicantDrawerSchema>
 export type InterviewsFormData = z.infer<typeof NewInterviewsSchema>
 export type ApplicationFormData = z.infer<typeof NewApplicationSchema>
 export type ConsentFormFormData = z.infer<typeof ConsentFormSchema>

@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { createListCollection, Flex, HStack } from '@chakra-ui/react';
 import { useForm } from 'react-hook-form';
 import type { ApplicationFormData } from '@/schemas/index';
-import { RHFInput, RHFSelect, RHFTextarea } from '@/components/ui/rhf-fields';
+import { RHFInput, RHFSelect, RHFTextarea } from '@/components/ui/rhf-fields/rhf-fields';
 import { PageBreadcrumb } from '@/components/ui/page-breadcrumb';
 import { Divider } from '@/components/ui/divider';
 

@@ -7,7 +7,7 @@ import { FiEdit } from "react-icons/fi";
 import { Divider } from "@/components/ui/divider";
 import { SectionBox } from "@/components/ui/section-box";
 import { InlineProgress } from "@/components/ui/inline-progress";
-import { RHFInput, RHFTextarea } from "@/components/ui/rhf-fields";
+import { RHFInput, RHFTextarea } from "@/components/ui/rhf-fields/rhf-fields";
 import pdfIcon from '/icons/pdf.png'
 import { DataTable } from "@/components/ui/data-table";
 import { KeyResultsList } from "@/utils/data";

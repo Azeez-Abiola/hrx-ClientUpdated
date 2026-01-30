@@ -1,6 +1,6 @@
 import { ClassNames, DayPicker, getDefaultClassNames, MonthGrid, MonthGridProps } from 'react-day-picker';
 import 'react-day-picker/style.css';
-import { RHFInput } from './rhf-fields';
+import { RHFInput } from './rhf-fields/rhf-fields';
 import { useForm } from 'react-hook-form';
 import { Box, HStack } from '@chakra-ui/react';
 import { Button } from './button';
