@@ -6,21 +6,10 @@ import { Flex, HStack } from '@chakra-ui/react';
 import { useColumns } from './columns';
 import { data } from '@/utils/data';
 import { Applicant } from '@/utils/model';
-import { SideDrawer } from '@/components/ui/drawer';
-import { DrawerItem } from './drawer-item';
-import { useState } from 'react';
 import { FaPlus } from 'react-icons/fa6';
 import { useNavigate } from 'react-router-dom';
 
 const Assessments = () => {
-  const [openDrawer, setOpenDrawer] = useState<number | null>(null);
-  const handleOpenDrawer = (index: number) => {
-    setOpenDrawer(index)
-  }
-
-  const handleCloseDrawer = () => {
-    setOpenDrawer(null)
-  }
 
   const navigate = useNavigate();
 
@@ -29,7 +18,7 @@ const Assessments = () => {
     { status: 'Selected', color: 'green.500' },
     { status: 'Invited', color: 'yellow.500' },
   ];
-  const columns = useColumns(handleOpenDrawer)
+  const columns = useColumns()
   return (
     <>
       <Flex justify='space-between'>
@@ -58,7 +47,7 @@ const Assessments = () => {
           ).filter((item) => item.status === statuses[0].status)
         }
       ]} />
-      <SideDrawer component={<DrawerItem />} isOpen={openDrawer !== null} onClose={handleCloseDrawer} />
+
     </>
   );
 };

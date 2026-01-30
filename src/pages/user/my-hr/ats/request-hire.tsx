@@ -70,11 +70,10 @@ const qualifications = createListCollection({
         { label: 'PhD', value: 'phd' },
     ]
 })
-
+/*
 const requiredSkill = createListCollection({
-    items: [
-        { label: 'Sales', value: 'sales' },
-        { label: 'Marketing', value: 'marketing' },
-
-    ]
-})
+   items: [
+       { label: 'Sales', value: 'sales' },
+       { label: 'Marketing', value: 'marketing' },
+   ]
+}) */

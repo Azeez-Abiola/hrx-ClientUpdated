@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
 import { EmployeePerformace } from "@/utils/model";
 import { Avatar } from "@/components/ui/avatar";
+import { AppraisalBadge, CardVariant } from "@/components/common/cards/appraisal-badge";
 
 const MetaRow: React.FC<{ left: React.ReactNode; right: React.ReactNode }> = ({ left, right }) => (
     <Flex align="center" justify="space-around" h="56px">
@@ -43,9 +44,13 @@ const EmployeePerformanceDetails = () => {
 
             <Stack gap={4}>
                 <Box bgImage={`url(${gradientBg})`} className="h-[107px] p-4 rounded-[8px] flex items-center justify-between">
-                    <PageTitle title='Overall Performance' titleColor="white" subTextColor="white" fontSize='23px' />
-                    <HStack>
-                        <InlineProgress w='810px' value={72} rangeProps={{ bg: "#00732A" }} showPercent />
+                    <PageTitle title='Overall Performance' titleColor="white" fontSize='23px' />
+                    <HStack gap={3}>
+                        {appraisalData.map((app, i) => (
+                            <AppraisalBadge key={i} variant={app.variant} number={app.number} badgeLabel={app.label} />
+                        ))}
+                        <InlineProgress w='214px' value={70} rangeProps={{ bg: "#00732A" }} showPercent />
+
                     </HStack>
                 </Box>
 
@@ -190,5 +195,16 @@ const okrs = [
         ]
     }
 ]
+
+type AppraisalItem = { variant: CardVariant; number: number; label: string };
+
+const appraisalData = [
+    { variant: 'total', number: 5, label: 'Total' },
+    { variant: 'opened', number: 3, label: 'Opened' },
+    { variant: 'closed', number: 2, label: 'Closed' },
+    { variant: 'breached', number: 1, label: 'SLA Breach' },
+] satisfies ReadonlyArray<AppraisalItem>
+
+
 
 export default EmployeePerformanceDetails;

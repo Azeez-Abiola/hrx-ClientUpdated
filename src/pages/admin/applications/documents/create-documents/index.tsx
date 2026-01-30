@@ -21,17 +21,14 @@ export default function NewDocument() {
                 <PageTitle title="Create Document" />
             </Box>
             <Box w={'full'} bg={'#F9FAFB'}>
-                <Tabs.Root w={'full'} defaultValue={'biodata-form'} orientation="vertical">
+                <Tabs.Root w={'full'} variant={'plain'} defaultValue={'biodata-form'} orientation="vertical">
                     <Tabs.List p={6} borderRight={'1px solid #EAECF0'} defaultValue={'2'} >
-                        <Tabs.Trigger _selected={{ borderLeft: '2px solid #EF0909', borderRight: 'none', color: '#EF0909', }} fontSize={'14px'} fontWeight={'semibold'} pl={2} value="consent-form">Consent Form</Tabs.Trigger>
-                        <Tabs.Trigger _selected={{ borderLeft: '2px solid #EF0909', borderRight: 'none', color: '#EF0909', }} fontSize={'14px'} fontWeight={'semibold'} pl={2} value="insurance">Insurance</Tabs.Trigger>
-                        <Tabs.Trigger _selected={{ borderLeft: '2px solid #EF0909', borderRight: 'none', color: '#EF0909', }} fontSize={'14px'} fontWeight={'semibold'} pl={2} value="biodata-form">BioData Form</Tabs.Trigger>
-                        <Tabs.Trigger _selected={{ borderLeft: '2px solid #EF0909', borderRight: 'none', color: '#EF0909', }} fontSize={'14px'} fontWeight={'semibold'} pl={2} value='emergency-contact'>Emergency Contact</Tabs.Trigger>
-                        <Tabs.Trigger _selected={{ borderLeft: '2px solid #EF0909', borderRight: 'none', color: '#EF0909', }} fontSize={'14px'} fontWeight={'semibold'} pl={2} value='medical-exam'>Medical Exam</Tabs.Trigger>
-                        <Tabs.Trigger _selected={{ borderLeft: '2px solid #EF0909', borderRight: 'none', color: '#EF0909', }} fontSize={'14px'} fontWeight={'semibold'} pl={2} value='attestation'>Attestation</Tabs.Trigger>
-                        <Tabs.Trigger _selected={{ borderLeft: '2px solid #EF0909', borderRight: 'none', color: '#EF0909', }} fontSize={'14px'} fontWeight={'semibold'} pl={2} value='insurance-form'>Insurance Form</Tabs.Trigger>
-                        <Tabs.Trigger _selected={{ borderLeft: '2px solid #EF0909', borderRight: 'none', color: '#EF0909', }} fontSize={'14px'} fontWeight={'semibold'} pl={2} value='Documents'>Documents</Tabs.Trigger>
+                        {TabsTriggerList.map((tab, index) => (
+                            <Tabs.Trigger key={index} borderRadius={'none'} _selected={{ color: '#EF0909' }} fontSize={'14px'} fontWeight={'semibold'} pl={2} value={tab.value}>{tab.label}</Tabs.Trigger>
+                        ))}
+                        <Tabs.Indicator shadow={'none'} bg={'transparent'} color={'#EF0909'} rounded={'none'} borderLeft={'2px solid #EF0909'} />
                     </Tabs.List>
+
                     <Box p={6}>
                         <Box>
                             <Text my={2} color={'#667085'} className="font-bold text-sm">Basic Fields</Text>
@@ -64,6 +61,37 @@ export default function NewDocument() {
         </>
     )
 }
+
+const TabsTriggerList = [
+    {
+        label: 'Consent Form',
+        value: 'consent-form',
+    },
+    {
+        label: 'Insurance',
+        value: 'insurance',
+    },
+    {
+        label: 'Biodata Form',
+        value: 'biodata-form',
+    },
+    {
+        label: 'Emergency Contact',
+        value: 'emergency-contact',
+    }, {
+        label: 'Medical Exam',
+        value: 'medical-exam',
+    }, {
+        label: 'Attestation',
+        value: 'attestation',
+    }, {
+        label: 'Insurance Form',
+        value: 'insurance-form',
+    }, {
+        label: 'Documents',
+        value: 'Documents',
+    }
+]
 
 const basicFields: { icon: React.ReactElement, label: string }[] = [
     {

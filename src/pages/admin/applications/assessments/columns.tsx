@@ -3,8 +3,10 @@ import { LuArrowRight } from 'react-icons/lu';
 import type { Applicant } from '@/utils/model';
 import type { ColumnDef } from '@tanstack/react-table';
 import { users } from '@/utils/data';
+import { SideDrawer } from '@/components/ui/drawer';
+import { DrawerItem } from './drawer-item';
 
-export const useColumns = (handleOpenDrawer: (index: number) => void): ColumnDef<Applicant, unknown>[] => {
+export const useColumns = (): ColumnDef<Applicant, unknown>[] => {
 
     return [
         {
@@ -118,15 +120,16 @@ export const useColumns = (handleOpenDrawer: (index: number) => void): ColumnDef
         {
             accessorKey: 'id',
             header: '',
-            cell: (row: any) => (
-                <>
-                    <LuArrowRight
-                        onClick={() => handleOpenDrawer(row.getValue('id'))}
+            cell: ({ row }) => {
+                const applicant = row.original
+                return (
+                    <SideDrawer trigger={<LuArrowRight
                         cursor="pointer"
                         size="15px"
-                    />
-                </>
-            ),
+                    />} component={<DrawerItem row={applicant} />} />
+
+                )
+            }
         },
     ];
 };
