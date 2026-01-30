@@ -8,7 +8,7 @@ import { loginSchema, LoginFormData } from '@/schemas/auth';
 import { Box, Center, Flex, Heading, HStack, Image, Stack, Text, VStack } from '@chakra-ui/react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { RHFInput } from '@/components/ui/rhf-fields/rhf-fields';
+import { RHFInput } from '@/components/ui/rhf-fields';
 import { Checkbox } from '@/components/ui/checkbox';
 import { DesktopGuard } from '@/components/common/desktop-guard';
 

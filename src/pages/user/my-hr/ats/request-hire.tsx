@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
 import { PageTitle } from "@/components/ui/page-title";
-import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields/rhf-fields";
+import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields";
 import { RequestHireFormData } from "@/schemas";
 import { createListCollection, Flex, HStack } from "@chakra-ui/react";
 import { useForm } from "react-hook-form";

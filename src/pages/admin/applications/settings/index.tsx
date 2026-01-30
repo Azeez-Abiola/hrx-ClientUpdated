@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { FaPlus } from 'react-icons/fa6';
 import { NewRecruiter } from './new-recruiter';
 import { SideDrawer } from '@/components/ui/drawer';
-import { RHFInput } from '@/components/ui/rhf-fields/rhf-fields';
+import { RHFInput } from '@/components/ui/rhf-fields';
 import { OrganizationalDetailsFormData } from '@/schemas';
 import { useForm } from 'react-hook-form';
 import { FiChevronsRight, FiEdit } from 'react-icons/fi';

@@ -1,7 +1,7 @@
 import { Controller, useFieldArray, useForm, Resolver } from "react-hook-form";
 import { PageTitle } from "@/components/ui/page-title"
 import { Divider } from "@/components/ui/divider"
-import { RHFInput } from "@/components/ui/rhf-fields/rhf-fields";
+import { RHFInput } from "@/components/ui/rhf-fields";
 import { Box, Flex, HStack, IconButton, Stack, Text } from "@chakra-ui/react";
 import { Button } from "@/components/ui/button";
 import { FileUploadInput } from "@/components/ui/file-upload";

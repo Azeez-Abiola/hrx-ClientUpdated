@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form"
 import { Flex, HStack, Stack, Text } from "@chakra-ui/react"
 import { PageTitle } from "@/components/ui/page-title"
 import { Divider } from "@/components/ui/divider"
-import { RHFInput } from "@/components/ui/rhf-fields/rhf-fields"
+import { RHFInput } from "@/components/ui/rhf-fields"
 import { Button, MoreButton } from "@/components/ui/button"
 
 export const Security = () => {

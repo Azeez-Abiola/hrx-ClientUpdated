@@ -3,7 +3,7 @@ import { CloseButton } from "@/components/ui/close-button"
 import { PageTitle } from "@/components/ui/page-title"
 import { Box, createListCollection, Flex, HStack, Image } from "@chakra-ui/react"
 import bgCircles from '/bgs/circles.png'
-import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields/rhf-fields"
+import { RHFInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields"
 import { useForm } from "react-hook-form"
 import { SmallFileUpload } from "@/components/ui/file-upload"
 import useUserStore from "@/store/users"

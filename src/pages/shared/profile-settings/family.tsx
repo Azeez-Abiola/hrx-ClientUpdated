@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form"
 import { PageTitle } from "@/components/ui/page-title"
 import { Divider } from "@/components/ui/divider"
-import { RHFInput, RHFNumberInput, RHFSelect } from "@/components/ui/rhf-fields/rhf-fields"
+import { RHFInput, RHFNumberInput, RHFSelect } from "@/components/ui/rhf-fields"
 import { createListCollection, Flex, HStack, Input, Stack, Text } from "@chakra-ui/react"
 import { InputGroup } from "@/components/ui/input-group"
 import { Button } from "@/components/ui/button"

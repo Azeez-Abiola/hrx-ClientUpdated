@@ -1,5 +1,5 @@
 import { Divider } from "@/components/ui/divider";
-import { RHFInput } from "@/components/ui/rhf-fields/rhf-fields";
+import { RHFInput } from "@/components/ui/rhf-fields";
 import { DrawerFormData } from "@/schemas";
 import { useForm } from "react-hook-form";
 import { data } from "@/utils/data";

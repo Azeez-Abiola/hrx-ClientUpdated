@@ -3,7 +3,7 @@ import { Box, Flex, Image, Stack } from "@chakra-ui/react"
 import bgCircles from '/bgs/circles.png'
 import { CloseButton } from "@/components/ui/close-button"
 import { PageTitle } from "@/components/ui/page-title"
-import { RHFInput, RHFTextarea } from "@/components/ui/rhf-fields/rhf-fields"
+import { RHFInput, RHFTextarea } from "@/components/ui/rhf-fields"
 import { Button } from "@/components/ui/button"
 import useDepartmentStore from "@/store/department"
 

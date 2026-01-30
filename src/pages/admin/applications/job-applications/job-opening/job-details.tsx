@@ -1,5 +1,5 @@
 import { PageTitle } from "@/components/ui/page-title"
-import { RHFInput } from "@/components/ui/rhf-fields/rhf-fields"
+import { RHFInput } from "@/components/ui/rhf-fields"
 import type { ApplicationFormData } from "@/schemas"
 import { useForm } from "react-hook-form"
 import { Flex, HStack, Stack } from "@chakra-ui/react"

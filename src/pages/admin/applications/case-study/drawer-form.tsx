@@ -1,5 +1,5 @@
 import { Divider } from "@/components/ui/divider"
-import { RHFInput } from "@/components/ui/rhf-fields/rhf-fields"
+import { RHFInput } from "@/components/ui/rhf-fields"
 import { CaseStudyFormData } from "@/schemas"
 import { Box, Flex, HStack, IconButton, Image, Text } from "@chakra-ui/react"
 import { useForm } from "react-hook-form"

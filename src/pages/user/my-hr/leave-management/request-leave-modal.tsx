@@ -1,4 +1,4 @@
-import { RHFNumberInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields/rhf-fields"
+import { RHFNumberInput, RHFSelect, RHFTextarea } from "@/components/ui/rhf-fields"
 import { RequestLeaveFormData } from "@/schemas"
 import { leaveType, recruiters } from "@/utils/data"
 import { Box, Flex, Image, Text } from "@chakra-ui/react"

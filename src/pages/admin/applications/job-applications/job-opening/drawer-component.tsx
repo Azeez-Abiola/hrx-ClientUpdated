@@ -5,7 +5,7 @@ import { Box, Flex, Image, Text, HStack, IconButton } from "@chakra-ui/react"
 import { BiSolidChevronsRight } from "react-icons/bi"
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa6"
 import { FiEdit } from "react-icons/fi"
-import { RHFInput } from "@/components/ui/rhf-fields/rhf-fields"
+import { RHFInput } from "@/components/ui/rhf-fields"
 import { ApplicantDrawerFormData } from "@/schemas"
 import { useForm } from "react-hook-form"
 

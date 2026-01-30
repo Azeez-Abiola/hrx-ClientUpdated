@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { Box, HStack, Stack, Text } from '@chakra-ui/react';
-import { RHFInput, RHFSelect, RHFTextarea } from '../ui/rhf-fields/rhf-fields';
+import { RHFInput, RHFSelect, RHFTextarea } from '../ui/rhf-fields';
 import { FiCopy } from 'react-icons/fi';
 import { Divider } from '../ui/divider';
 
