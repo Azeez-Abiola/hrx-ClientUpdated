@@ -14,7 +14,7 @@ const Appraisal = () => {
       <PageBreadcrumb
         py={4}
         items={[
-          { label: 'Performance', to: '/user/performance' },
+          { label: 'Performance', href: '/user/performance/department' },
           { label: 'Appraisal', isCurrent: true },
         ]}
       />
