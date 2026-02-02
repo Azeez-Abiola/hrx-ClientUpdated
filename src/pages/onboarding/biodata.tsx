@@ -92,7 +92,6 @@ export const BioData = ({ goNext }: StepProps) => {
     mutation.mutate(payload)
   }
 
-
   return (
     <Box>
       <PageTitle title='Bio Data Form' subText='Carefully fill this form with accurate information.' fontWeight='medium' />
@@ -206,6 +205,7 @@ export const BioData = ({ goNext }: StepProps) => {
               </AccordionItemContent>
             </SectionBox>
           </AccordionItem>
+
           <AccordionItem value='health-info' mb={4}>
             <SectionBox bg='#F9FAFB'>
               <AccordionItemTrigger>
@@ -220,6 +220,7 @@ export const BioData = ({ goNext }: StepProps) => {
               </AccordionItemContent>
             </SectionBox>
           </AccordionItem>
+
           <AccordionItem value='conflict-of-interest' mb={4}>
             <SectionBox bg='#F9FAFB'>
               <AccordionItemTrigger>
@@ -237,11 +238,17 @@ export const BioData = ({ goNext }: StepProps) => {
                   />
                   <EmployeeDataItem label='Relationship with the concerned party/entity' value='' />
                   <Divider />
-                  <FileUploadInput label='I confirm that I am not conflicted in any of the above situations' w='500px' />
+                  <HStack justify={'space-between'}>
+                    <Text>
+                      I confirm that I am not conflicted in any of the above situations
+                    </Text>
+                    <FileUploadInput w='500px' />
+                  </HStack>
                 </Box>
               </AccordionItemContent>
             </SectionBox>
           </AccordionItem>
+
           <AccordionItem value='conviction' mb={4}>
             <SectionBox bg='#F9FAFB'>
               <AccordionItemTrigger>
@@ -259,6 +266,7 @@ export const BioData = ({ goNext }: StepProps) => {
               </AccordionItemContent>
             </SectionBox>
           </AccordionItem>
+
           <AccordionItem value='referees' mb={4}>
             <SectionBox bg='#F9FAFB'>
               <AccordionItemTrigger>
@@ -348,6 +356,7 @@ export const BioData = ({ goNext }: StepProps) => {
             </SectionBox>
           </AccordionItem>
         </AccordionRoot>
+
         <Flex justify='flex-end' gap={3} mt={4}>
           <Button
             children='Next'

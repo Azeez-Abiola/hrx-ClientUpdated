@@ -158,7 +158,7 @@ const Login: React.FC = () => {
                               borderWidth={1}
                               borderColor="gray.450"
                               checked={!!field.value}
-                              onCheckedChange={(checked) => field.onChange(checked as unknown as boolean)}
+                              onCheckedChange={(e) => field.onChange(e.checked)}
                               colorPalette='purple'
                               css={{
                                 '& [data-part="control"]': {

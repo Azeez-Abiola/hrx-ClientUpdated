@@ -9,6 +9,7 @@ import {
   Stack,
   mergeRefs,
   useControllableState,
+  Field,
 } from '@chakra-ui/react';
 import { Control, FieldPath, FieldValues, useController } from 'react-hook-form';
 import React, { forwardRef, useRef } from 'react';
@@ -45,7 +46,7 @@ const PasswordInputInner = <T extends FieldValues>(
     ...rest
   } = props;
 
-  const { field } = useController({
+  const { field, fieldState } = useController({
     name,
     control,
     defaultValue: rest.defaultValue as any,
@@ -60,40 +61,45 @@ const PasswordInputInner = <T extends FieldValues>(
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <InputGroup
-      width='full'
-      endElement={
-        <VisibilityTrigger
-          disabled={rest.disabled}
-          onPointerDown={(e) => {
-            if (rest.disabled) return;
-            if (e.button !== 0) return;
-            e.preventDefault();
-            setVisible(!visible);
-          }}
-          className='absolute top-4 right-1'
-        >
-          {visible ? visibilityIcon.off : visibilityIcon.on}
-        </VisibilityTrigger>
-      }
-      {...rootProps}
-    >
-      <Stack w='full'>
-        {label && (
-          <label className='font-medium text-sm'>{label}</label>
-        )}
-        <Input
-          {...rest}
-          {...field}
-          ref={mergeRefs(ref, inputRef, field.ref)}
-          type={visible ? "text" : "password"}
-          placeholder='••••••••'
-          aria-label='Password'
-          border={'1px solid #D0D5DD'}
-          className='shadow-[0px_1px_2px_0px_#1018280D] rounded-[8px] p-2 h-[3rem]'
-        />
-      </Stack>
-    </InputGroup>
+    <Field.Root w='full' invalid={!!fieldState.error}>
+      <InputGroup
+        width='full'
+        endElement={
+          <VisibilityTrigger
+            disabled={rest.disabled}
+            onPointerDown={(e) => {
+              if (rest.disabled) return;
+              if (e.button !== 0) return;
+              e.preventDefault();
+              setVisible(!visible);
+            }}
+            className='absolute top-4 right-1'
+          >
+            {visible ? visibilityIcon.off : visibilityIcon.on}
+          </VisibilityTrigger>
+        }
+        {...rootProps}
+      >
+        <Stack w='full'>
+          {label && (
+            <Field.Label className='font-medium text-sm'>{label}</Field.Label>
+          )}
+          <Input
+            {...rest}
+            {...field}
+            ref={mergeRefs(ref, inputRef, field.ref)}
+            type={visible ? "text" : "password"}
+            placeholder='••••••••'
+            aria-label='Password'
+            border={'1px solid #D0D5DD'}
+            className='shadow-[0px_1px_2px_0px_#1018280D] rounded-[8px] p-2 h-[3rem]'
+          />
+          {fieldState.error && (
+            <Field.ErrorText>{fieldState.error.message}</Field.ErrorText>
+          )}
+        </Stack>
+      </InputGroup>
+    </Field.Root>
   );
 };
 
